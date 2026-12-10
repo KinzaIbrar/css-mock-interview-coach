@@ -1,6 +1,46 @@
 # Project Status
 
-## Upgrade Phase 3 — Current Affairs batch 1, draft + AI fact-check (latest, 2026-12-10)
+## Upgrade Phase 3 — Current Affairs follow-ups (latest, 2026-12-10)
+
+Two follow-ups to the Current Affairs batch above.
+
+**1. Backend test count investigation (806 → 805).** Not a lost/mistakenly-removed test. Diffed
+`pytest --collect-only -q` between the previous commit (`8cd91da`, 808 collected) and the Current Affairs
+batch commit (807 collected) using a disposable `git worktree`. The one-test difference is entirely inside
+`tests/test_start_validation.py::test_exact_count_from_the_questions_endpoint_matches_what_start_accepts`, a
+single test function `@pytest.mark.parametrize`d over `_combos()`, which samples a **deterministic stride
+slice** of the dataset's distinct `(subject, topic, difficulty)` triples: `seen[:: max(1, len(seen) // 14)]`.
+That is content-driven by design (its own comment: "a deterministic spread across subjects, topics and
+levels"), not a fixed case count. Before the Current Affairs batch there were 115 distinct triples → step 8 →
+15 sampled cases; the batch added many new topics, so distinct triples rose to 140 → step 10 → 14 sampled
+cases. `140 // 14 == 10` landing exactly on a step that yields 14 (not 15) is pure integer-division rounding,
+not a bug introduced by this phase's edits — no test code in that file was touched by the Current Affairs
+batch at all (only the hardcoded-total files listed below were). Nothing to restore; total test count
+fluctuating by ±1 per content batch is an accepted side effect of this test's design, same as it would be for
+any future batch.
+
+**2. `ca-028` rewritten to use only officially confirmed facts.** The previous version leaned on an
+unconfirmed, anonymously-sourced Bloomberg report about a planned Turkish drone-assembly facility in
+Pakistan, flagged as such in the answer but still central to the question. Replaced it with a broader
+question on Pakistan-Turkiye defence-industrial cooperation built entirely from confirmed, dated, official-
+record facts: the Pakistan Navy's MILGEM-class corvette programme (July 2018 Pakistan MoDP-ASFAT contract
+for four corvettes, co-produced between Istanbul Shipyard and Karachi Shipyard; PNS Babur delivered September
+2023; PNS Khaibar delivered December 2025 in an Istanbul ceremony; two ships still pending) and the 21 October
+2026 "Badr" memorandum of understanding signed in Doha by the defence ministers of Pakistan, Turkiye, Qatar
+and Indonesia. Dropped the drone-acquisition/drone-factory material entirely rather than keep a weaker,
+hedged version of it. Added two real `source_refs` to sources opened directly (Arab News Pakistan on the PNS
+Khaibar handover; Radio Pakistan — Pakistan's own state broadcaster — on the Badr MoU signing). Set
+`time_sensitive=true`/`valid_as_of="2026-12-10"` since the corvette delivery count and the MoU's newness are
+current-state facts expected to keep changing; kept `review_status="draft"`. `ai_check_notes` rewritten to
+record exactly what was checked and why the earlier claims were dropped rather than kept hedged.
+- **Verification performed this session**: re-ran `python -m app.rag.validate` → 162 valid records, 0 errors
+  (unchanged count — only `ca-028`'s content changed). Re-exported
+  `research/review/current_affairs_batch1.csv`. Backend `pytest -q` → **805 passed, 2 skipped** (same as
+  before this follow-up, confirming the parametrize-count explanation above — no further change).
+- **Not done in this phase**: no test code changed (the count difference needed explaining, not fixing); no
+  other question edited; `review_status` stays `draft`.
+
+## Upgrade Phase 3 — Current Affairs batch 1, draft + AI fact-check (2026-12-10)
 
 Ran `python -m app.rag.coverage` first: Current Affairs stood at 16/40 against the `specs/dataset.md` §2
 target, the largest compulsory-subject gap after Pakistan Affairs (already closed). Wrote 25 new
