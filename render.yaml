@@ -6,7 +6,11 @@ services:
     plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt
-    # One worker on purpose: the Gemini cooldown/quota state is held in process memory.
+    # One worker on purpose: the Gemini cooldown/quota state, and the login-throttle state, are held in
+    # process memory. --forwarded-allow-ips='*' trusts X-Forwarded-For from any immediate peer at the
+    # uvicorn level; per-IP login throttling additionally does its own trusted-hop extraction
+    # (TRUSTED_PROXY_COUNT below; the app defaults it to 0/fail-closed, so this must be set explicitly
+    # for this single-edge-proxy topology, or IP-scoped throttling would trust nothing from this proxy).
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
     healthCheckPath: /api/health
     autoDeploy: false
@@ -29,3 +33,7 @@ services:
         sync: false
       - key: GEMINI_MODEL
         value: gemini-3.8-flash
+      # Matches this blueprint's single edge-proxy topology (see the startCommand comment above).
+      # The app defaults TRUSTED_PROXY_COUNT to 0 (fail closed); this is what turns proxy trust on here.
+      - key: TRUSTED_PROXY_COUNT
+        value: "1"

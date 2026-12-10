@@ -97,7 +97,7 @@ describe('Register', () => {
     renderApp(<Register />, { route: '/register', path: '/register' })
     await userEvent.click(screen.getByRole('button', { name: 'Create account' }))
     expect(await screen.findByText('Enter your name')).toBeInTheDocument()
-    expect(screen.getByText('Use at least 8 characters')).toBeInTheDocument()
+    expect(screen.getByText('Use at least 10 characters')).toBeInTheDocument()
     expect(auth.signUp).not.toHaveBeenCalled()
   })
 

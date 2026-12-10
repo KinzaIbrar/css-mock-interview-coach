@@ -17,7 +17,7 @@ from sqlalchemy import create_engine, inspect, text
 from app.database.migrate import run_migrations
 
 PG_URL = os.environ.get("TEST_POSTGRES_URL")
-HEAD = "0005"  # keep in sync with tests/test_migrations.py's HEAD
+HEAD = "0006"  # keep in sync with tests/test_migrations.py's HEAD
 
 pytestmark = pytest.mark.skipif(not PG_URL, reason="set TEST_POSTGRES_URL to run migrations against a real Postgres")
 
@@ -55,6 +55,9 @@ def test_fresh_postgres_database_migrates_to_head():
     assert {"constitutional_understanding", "analytical_depth", "subject_expertise", "policy_awareness", "legacy_scores"} <= _columns(
         "evaluations"
     )
+    assert {"token_version", "consent"} <= _columns("users")
+    assert "password_reset_tokens" in tables
+    assert {"user_id", "token_hash", "expires_at", "used_at"} <= _columns("password_reset_tokens")
     assert _version() == HEAD
 
 

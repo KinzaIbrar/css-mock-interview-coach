@@ -13,6 +13,7 @@ from app.models.interview import Interview
 from app.models.question import Question
 from app.models.user import User
 from app.schemas.interview import (
+    AbandonAck,
     AnswerAck,
     AnswerRequest,
     ConversationTurn,
@@ -316,6 +317,18 @@ def complete_interview(db: Session, user: User, interview_id: int) -> ReportOut:
         return report_service.build_report(db, interview)
     db.refresh(interview)
     return report_service.build_report(db, interview)
+
+
+def abandon_interview(db: Session, user: User, interview_id: int) -> AbandonAck:
+    """For interviews with zero or some answers; excluded from dashboard/progress stats (both already
+    filter on the explicit "completed"/"in_progress" status values -- see dashboard_service.py /
+    progress_service.py, unchanged)."""
+    interview = get_owned_interview(db, user, interview_id)
+    if interview.status != "in_progress":
+        raise HTTPException(status.HTTP_409_CONFLICT, "Only an in-progress interview can be abandoned")
+    interview.status = "abandoned"
+    db.commit()
+    return AbandonAck(interview_id=interview.id, status=interview.status)
 
 
 def list_history(db: Session, user: User, limit: int, offset: int):

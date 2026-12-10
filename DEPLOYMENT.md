@@ -69,7 +69,14 @@ Option B – manual: **New → Web Service** → pick the repo, then:
 
 Deploy, then open `https://<service>.onrender.com/api/health` – expect `{"status":"ok","environment":"production",...}`. The first
 start applies the migrations and loads the 112-question dataset into Postgres. Keep **one** instance/worker (the Gemini cooldown
-state is in process memory).
+state, and login-throttle state, are in process memory).
+
+**Proxy trust**: the start command's `--proxy-headers --forwarded-allow-ips='*'` tells uvicorn to accept `X-Forwarded-For` from
+any immediate peer and rewrite `request.client`, but Render's edge can still leave that unreliable in practice. Per-IP login
+throttling (`app/core/network.py`) does its own trusted-hop extraction instead, controlled by `TRUSTED_PROXY_COUNT`
+(`backend/.env.example`). The app defaults this to `0` (fail closed: with no trusted proxy, `X-Forwarded-For` is
+attacker-controlled and must be ignored). `render.yaml` explicitly sets it to `1` for Render's single edge-proxy topology --
+only change it if the deployment topology changes.
 
 ## Step 3 – Vercel (frontend)
 1. **Add New → Project** → import the repo.

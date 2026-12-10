@@ -17,6 +17,17 @@ from app.services.question_service import seed_questions  # noqa: E402
 
 
 @pytest.fixture(autouse=True)
+def _reset_login_throttle():
+    """Login-attempt throttling state is a module-level dict (app/core/throttle.py), so it would
+    otherwise leak between tests that share a process."""
+    from app.core import throttle
+
+    throttle._reset_for_tests()
+    yield
+    throttle._reset_for_tests()
+
+
+@pytest.fixture(autouse=True)
 def no_real_llm(monkeypatch):
     """Tests are hermetic: never call the real Gemini API (the developer's .env holds a live key).
 

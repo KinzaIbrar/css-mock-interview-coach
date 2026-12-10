@@ -1,5 +1,6 @@
 import { aiRequest, http } from './client'
 import type {
+  AbandonResponse,
   AgentInfo, AnswerAck, AnswerRequest, FollowUpAck, IntroductionAck, InterviewDetail, InterviewOut, NextResponse, ObservationsIn, Report,
   StartInterviewRequest, StartInterviewResponse,
 } from './types'
@@ -33,3 +34,6 @@ export const saveObservations = (body: ObservationsIn) =>
   http.post<{ interview_id: number; saved: boolean }>('/interviews/observations', body).then((r) => r.data)
 
 export const listAgents = () => http.get<AgentInfo[]>('/agents').then((r) => r.data)
+
+export const abandonInterview = (interviewId: number) =>
+  http.post<AbandonResponse>(`/interviews/${interviewId}/abandon`).then((r) => r.data)

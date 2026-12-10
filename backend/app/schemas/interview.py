@@ -134,6 +134,11 @@ class InterviewRef(BaseModel):
     interview_id: int
 
 
+class AbandonAck(BaseModel):
+    interview_id: int
+    status: str
+
+
 class NextResponse(BaseModel):
     interview_id: int
     finished: bool
