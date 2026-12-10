@@ -30,6 +30,11 @@ def test_production_refuses_a_weak_jwt_secret(monkeypatch):
 
     monkeypatch.setattr(main.settings, "app_env", "production")
     monkeypatch.setattr(main.settings, "jwt_secret", "short")
+    # A valid DATABASE_URL, so check_production_database() (which runs first in lifespan) passes through
+    # and this test exercises only the JWT_SECRET guard -- without this, the result depends on whether
+    # DATABASE_URL happens to be set in the ambient environment (e.g. a developer's backend/.env), which
+    # is exactly what made this test flaky between a local run and CI (no .env there).
+    monkeypatch.setattr(main.settings, "database_url", "postgresql+psycopg://u:p@h:5432/db")
     with pytest.raises(RuntimeError, match="JWT_SECRET"):
         with TestClient(main.app):
             pass
