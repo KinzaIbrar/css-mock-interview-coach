@@ -1165,40 +1165,55 @@
       "review_status": "draft",
       "reviewed_by": null,
       "reviewed_on": null,
-      "source_refs": [],
-      "time_sensitive": false,
-      "valid_as_of": null,
+      "source_refs": [
+        {
+          "title": "Turkiye hands over second MILGEM corvette warship to Pakistan amid deepening defense ties",
+          "publisher": "Arab News Pakistan",
+          "url": "https://www.arabnews.pk/pakistan/trkiye-hands-over-second-milgem-corvette-warship-to-pakistan-amid-deepening-defense-ties-2626998",
+          "page": "",
+          "accessed": "2026-12-10"
+        },
+        {
+          "title": "Pakistan, Qatar, Indonesia, Turkiye sign Badr MoU",
+          "publisher": "Radio Pakistan",
+          "url": "https://radio.gov.pk/21-10-2026/pakistan-qatar-indonesia-turkiye-sign-badr-mou",
+          "page": "",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "time_sensitive": true,
+      "valid_as_of": "2026-12-10",
       "ai_checked_on": "2026-12-10",
       "id": "ca-028",
       "topic": "Pakistan-Turkiye Relations",
       "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Pakistan's External Affairs (40 marks) -- Pakistan's relations with the Muslim World (Iran, Saudi Arabia, Indonesia, Turkey)\"",
       "difficulty": "hard",
-      "question": "Assess the depth and limits of the Pakistan-Turkiye defence partnership, using recent cooperation on drones and naval technology as evidence.",
-      "expected_answer": "Key points: the partnership has grown from cultural and diplomatic closeness into substantial defence-industrial cooperation: Pakistan acquired Bayraktar TB2 and later Akinci armed drones from Turkiye's Baykar, the two air forces have repeatedly described 'growing strategic convergence', Turkish-designed MILGEM-class corvettes have been built for the Pakistan Navy, and in 2025-26 there were reports (not all officially confirmed) of plans for a Turkish-linked drone-assembly facility in Pakistan and of expanded talks on unmanned systems, electronic warfare and aerospace cooperation, including a multi-country defence-industry memorandum involving Turkiye, Qatar and Indonesia. Limits: much of this cooperation (e.g. the assembly-plant reports) rests on unofficial or anonymously sourced reporting rather than confirmed government announcements; Turkiye's own defence-export capacity and geopolitical balancing (including its relations with other regional states) constrain how far it can prioritise Pakistan; and the relationship remains smaller in scale and strategic weight than Pakistan's ties with China. A balanced answer treats the drone-factory reports as credible but not fully confirmed.",
+      "question": "Using only officially confirmed programmes, assess what sustains Pakistan-Turkiye defence-industrial cooperation and what still limits it.",
+      "expected_answer": "Key points, restricted to officially confirmed facts: in July 2018 Pakistan's Ministry of Defence Production signed a government-to-government contract with Turkiye's state shipbuilder ASFAT for four customised MILGEM-class corvettes, with construction split between Istanbul Shipyard and Pakistan's own Karachi Shipyard -- a genuine co-production arrangement, not a simple purchase. The first ship, PNS Babur, was delivered in September 2023; the second, PNS Khaibar, was delivered in a state ceremony in Istanbul in December 2025; as of late 2026 the remaining two ships are still pending delivery, having slipped from their original schedule. Separately, Pakistan's air forces and Turkiye's have repeatedly held official exchanges -- reported via Pakistan's own military media wing (ISPR) -- describing 'growing strategic convergence' in defence matters. Most recently, on 21 October 2026 the defence ministers of Pakistan, Turkiye, Qatar and Indonesia signed the 'Badr' memorandum of understanding in Doha, aimed at cooperation in defence manufacturing, joint research and development, technical training and industrial capacity-building. What sustains the partnership: a track record of delivered, co-produced hardware (not just talks); cost-sharing through shared production; and Pakistan's interest in diversifying defence-industrial partners. What limits it: the corvette programme's delivery delays show execution is slower than announced; the Badr MoU is a broad framework agreement with stated aims rather than a binding programme with confirmed deliverables or timelines; and the relationship remains smaller in scale and strategic weight than Pakistan's defence ties with China.",
       "important_concepts": [
-        "bayraktar drones",
-        "baykar",
-        "milgem corvettes",
-        "defence-industrial cooperation",
-        "strategic convergence"
+        "milgem corvette programme",
+        "asfat",
+        "co-production",
+        "badr mou",
+        "defence-industrial cooperation"
       ],
       "evaluation_criteria": [
-        "cites at least two concrete cooperation examples (drones, naval)",
-        "distinguishes confirmed cooperation from reported-but-unconfirmed plans",
-        "assesses scale/limits rather than only praising the partnership"
+        "cites at least two specific, dated, officially confirmed programmes (e.g. the MILGEM corvette contract/deliveries, the Badr MoU), not rumoured or anonymously-sourced plans",
+        "distinguishes a delivered/signed programme from a broad aspirational memorandum",
+        "assesses genuine limits (delivery delays, scale relative to China, the MoU's non-binding nature) rather than only praising the partnership"
       ],
       "follow_up_seeds": [
-        "Why might governments decline to confirm reports of a joint drone-production facility even if talks are advanced?",
-        "How does this partnership compare in scale to Pakistan's defence ties with China?"
+        "Why would Pakistan value a co-production arrangement like the MILGEM programme more than a simple purchase?",
+        "What would turn the Badr MoU from a framework agreement into a binding programme with deliverables?"
       ],
       "tags": [
         "turkiye",
         "defence-cooperation",
-        "drones",
+        "naval-shipbuilding",
         "foreign-policy"
       ],
-      "explanation": "A harder evaluative question requiring the candidate to weigh confirmed facts against unconfirmed media reports -- a realistic board-level skill.",
-      "ai_check_notes": "Checked against Dawn/ISPR reporting on 'growing strategic convergence' statements, a December 2025 Bloomberg-sourced report (via multiple outlets) on a planned drone-assembly facility that neither government confirmed on record, and a May 2026 report of the Pakistani air chief's visit and talks on unmanned systems/electronic warfare, plus an October 2026 multi-country 'Badr' defence MoU. Flagged the assembly-plant reports explicitly as unconfirmed/anonymously sourced in the answer rather than stated as settled fact."
+      "explanation": "Tests whether the candidate can build a complete evaluative answer entirely from confirmed, dated, official-record facts rather than leaning on media reports of unconfirmed plans.",
+      "ai_check_notes": "Rewritten per follow-up request to remove reliance on unconfirmed reporting (the prior version's drone-assembly-factory claim). Checked the MILGEM corvette programme against Naval News/Jane's/Arab News Pakistan reporting and the EDR Magazine programme history: July 2018 ASFAT contract for four corvettes split between Istanbul and Karachi Shipyard; PNS Babur delivered Sept 2023; PNS Khaibar delivered Dec 2025 in an Istanbul ceremony; two ships still pending as of this check, with the schedule having slipped from earlier plans. Checked the Badr MoU against Radio Pakistan (opened directly) plus Turkiye Today/Shafaq/Qatar Tribune: signed 21 Oct 2026 in Doha by the named defence ministers of Pakistan, Turkiye, Qatar and Indonesia; its aims (manufacturing cooperation, joint R&D, training, capacity-building) are confirmed, but no binding commitments or deliverables were found in any report. Removed the drone-acquisition and drone-assembly-plant claims entirely since they could not be anchored to an official confirmation as cleanly as the two programmes kept here. Marked time_sensitive=true because the corvette delivery count and the MoU's newness are current-state facts that will keep changing (more deliveries, possible follow-on agreements)."
     },
     {
       "domain": "css",
