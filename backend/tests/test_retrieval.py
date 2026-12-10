@@ -20,7 +20,7 @@ def ids(result):
 # ---- filtering ----------------------------------------------------------------------------------
 def test_no_filters_returns_everything_unscored(retriever):
     r = retriever.search(RetrievalQuery(limit=None))
-    assert r.total == 187 and len(r.items) == 187
+    assert r.total == 212 and len(r.items) == 212
     assert all(sq.score is None for sq in r.items)
 
 

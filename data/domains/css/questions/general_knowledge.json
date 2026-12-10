@@ -666,6 +666,1133 @@
       "reviewed_by": null,
       "reviewed_on": null,
       "generated_with_ai": false
+    },
+    {
+      "id": "gk-017",
+      "subject": "General Knowledge",
+      "topic": "Physical Sciences",
+      "difficulty": "easy",
+      "question": "Explain how solar and lunar eclipses occur, and why they do not happen every month.",
+      "expected_answer": "A solar eclipse occurs when the Moon passes between the Sun and the Earth, blocking some or all of the Sun's light from a narrow path on Earth's surface; a lunar eclipse occurs when the Earth passes between the Sun and the Moon, casting its shadow on the Moon, which is visible from the whole night side of Earth. Eclipses do not occur every month because the Moon's orbit around the Earth is tilted by about 5 degrees relative to Earth's orbit around the Sun, so the three bodies are usually not exactly aligned; a true alignment (syzygy) happens only a few times a year.",
+      "important_concepts": [
+        "solar eclipse",
+        "lunar eclipse",
+        "moon's orbit",
+        "tilted orbit",
+        "syzygy",
+        "earth-moon-sun alignment"
+      ],
+      "evaluation_criteria": [
+        "Correctly distinguishes the Sun-Moon-Earth order for each eclipse type",
+        "Explains the orbital-tilt reason eclipses are not monthly",
+        "Uses accurate basic terminology"
+      ],
+      "tags": [
+        "astronomy",
+        "eclipse",
+        "solar-system"
+      ],
+      "explanation": "A standard astronomy recall-and-explain question from the syllabus's 'Process of Nature: Solar and Lunar Eclipses' heading.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Physical Sciences",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Why is a total solar eclipse visible only from a narrow path, while a lunar eclipse is visible more widely?",
+        "What is the difference between a partial and an annular solar eclipse?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Standard, well-established astronomy content (orbital mechanics of eclipses); no disputed facts requiring a web source."
+    },
+    {
+      "id": "gk-018",
+      "subject": "General Knowledge",
+      "topic": "Physical Sciences",
+      "difficulty": "medium",
+      "question": "Distinguish between ionic and covalent chemical bonding, and explain why this distinction matters for a real-world material such as a semiconductor.",
+      "expected_answer": "An ionic bond forms when one atom transfers electrons to another, creating oppositely charged ions held together by electrostatic attraction (e.g. sodium chloride); a covalent bond forms when atoms share electron pairs (e.g. the carbon-carbon bonds in diamond, or silicon-silicon bonds in silicon crystals). Semiconductors such as silicon rely on covalent bonding in a crystal lattice; their usefulness comes from controlling how easily electrons can be freed from these bonds (via heat, light, or deliberately added impurities called dopants) to conduct electricity, which is the basis of transistors and modern electronics -- a property that a purely ionic or metallic structure would not give in the same tunable way.",
+      "important_concepts": [
+        "ionic bond",
+        "covalent bond",
+        "electron sharing",
+        "silicon",
+        "semiconductor",
+        "doping"
+      ],
+      "evaluation_criteria": [
+        "Correctly defines and contrasts ionic and covalent bonding with an example each",
+        "Connects covalent bonding specifically to how semiconductors work",
+        "Mentions doping or controlled conductivity as the practical payoff"
+      ],
+      "tags": [
+        "chemical-bonding",
+        "atomic-structure",
+        "semiconductors"
+      ],
+      "explanation": "Moves from the syllabus's 'Atomic Structure, Chemical Bonding' heading to a real-world application (modern materials/electronics) rather than a bare definition.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Physical Sciences",
+      "domain": "css",
+      "follow_up_seeds": [
+        "What does 'doping' a semiconductor mean, and why is it done?",
+        "Why is silicon, rather than a metal, used as the base material for most computer chips?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Standard chemistry/materials-science content covered in secondary-level textbooks; no disputed facts requiring a web source."
+    },
+    {
+      "id": "gk-019",
+      "subject": "General Knowledge",
+      "topic": "Physical Sciences",
+      "difficulty": "medium",
+      "question": "What weather variables does a meteorological department monitor to forecast monsoon flooding, and how is Pakistan trying to improve its flood early-warning capability?",
+      "expected_answer": "Forecasting flood-producing weather draws on variables such as atmospheric pressure, humidity, temperature, wind circulation and precipitation intensity, combined with river discharge and (in the north) glacier/glacial-lake monitoring. The Pakistan Meteorological Department (PMD) issues monsoon outlooks and urban-flood, flash-flood and landslide alerts, and coordinates with NDMA and provincial disaster authorities. It also runs a Glacial Lake Outburst Flood (GLOF) early-warning system in the north -- which, for example, detected and gave advance warning of a GLOF at Hispar Glacier in 2026 -- and, together with international partners, is upgrading its network under a hydromet-modernisation project (adding automatic weather stations and weather radars) after several consecutive severe monsoon seasons exposed gaps, including areas with no early-warning coverage at all during the 2025 floods.",
+      "important_concepts": [
+        "pmd",
+        "monsoon forecasting",
+        "glof",
+        "flood early warning",
+        "ndma coordination",
+        "hydromet modernisation"
+      ],
+      "evaluation_criteria": [
+        "Names at least three relevant weather variables monitored for flood forecasting",
+        "Correctly identifies PMD's role and its coordination with NDMA",
+        "Gives a concrete, current example of early-warning capability (e.g. GLOF monitoring)",
+        "Notes a real limitation, not only PMD's stated mandate"
+      ],
+      "tags": [
+        "pmd",
+        "weather",
+        "flood-forecasting"
+      ],
+      "explanation": "Covers the syllabus's 'Weather Variables' heading with a real-world Pakistan application, per the extra rule preferring applied questions over memorised definitions.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Physical Sciences",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Why are glacial lake outburst floods (GLOFs) a distinct forecasting challenge from ordinary monsoon floods?",
+        "What gap did the 2025 monsoon season expose in early-warning coverage, and why?"
+      ],
+      "source_refs": [],
+      "time_sensitive": true,
+      "valid_as_of": "2026-12-11",
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Checked via web search against recent (2025-2026) PMD/Al Jazeera/Geo News/Dawn reporting: the Hispar Glacier GLOF early-warning success, the hydromet-modernisation project, and the 2025-season coverage gaps in areas like Ghizer/Diamer/Hunza were corroborated across multiple sources, though no single page was opened in full, so no source_ref was added. Marked time_sensitive since PMD's infrastructure and warning record keep changing year to year."
+    },
+    {
+      "id": "gk-020",
+      "subject": "General Knowledge",
+      "topic": "Physical Sciences",
+      "difficulty": "hard",
+      "question": "Why is Pakistan considered an earthquake-prone country, and how has its disaster-management institutional framework changed since the 2005 earthquake?",
+      "expected_answer": "Pakistan sits across a web of active geological fault lines, including the boundary zone where the Indian Plate pushes against the Eurasian Plate, which produces frequent seismic activity, especially in the north and west; a 2005 earthquake centred near Muzaffarabad killed over 70,000 people, exposing how unprepared the country's building stock and institutions were. Since then, Pakistan created the National Disaster Management Authority (NDMA) at the federal level, with Provincial Disaster Management Authorities (PDMAs) and District Disaster Management Authorities (DDMAs) below it, shifting the stated approach from a largely reactive, post-disaster response toward risk assessment and preparedness. Significant vulnerability remains: a large share of the building stock is unreinforced brick masonry rather than reinforced concrete, and local building-code enforcement is often weak, so a repeat of a major earthquake could still cause proportionally larger damage than in 2005 given the growth in exposed population and property since then.",
+      "important_concepts": [
+        "active fault lines",
+        "indian plate",
+        "2005 earthquake",
+        "ndma",
+        "pdma",
+        "ddma",
+        "building codes",
+        "seismic vulnerability"
+      ],
+      "evaluation_criteria": [
+        "Explains the tectonic reason for Pakistan's seismic exposure",
+        "Correctly names the three-tier disaster-management structure (NDMA/PDMA/DDMA) and that it followed the 2005 earthquake",
+        "Identifies a concrete remaining vulnerability (e.g. building stock/code enforcement)",
+        "Avoids treating the pre-2005 and post-2005 situations as identical"
+      ],
+      "tags": [
+        "ndma",
+        "earthquake",
+        "disaster-risk-management"
+      ],
+      "explanation": "The hardest of the Physical Sciences questions; requires both the scientific cause and an accurate account of the institutional response, matching the syllabus's 'Natural Hazards and Disasters' heading plus 'Disaster Risk Management'.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Physical Sciences",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Why does the World Bank say a repeat of the 2005 earthquake could now cost nearly twice as much in property damage?",
+        "What practical steps would improve building-code enforcement at the local level?"
+      ],
+      "source_refs": [
+        {
+          "title": "Building seismic resilience in Pakistan: 15 years after the 2005 earthquake",
+          "publisher": "World Bank Blogs",
+          "url": "https://blogs.worldbank.org/en/endpovertyinsouthasia/building-seismic-resilience-pakistan-15-years-after-2005-earthquake",
+          "page": "",
+          "accessed": "2026-12-11"
+        }
+      ],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Opened the World Bank blog directly: confirms Pakistan 'traverses a web of active geological fault lines' with increasing seismic risk, the NDMA/PDMA/DDMA structure established since the 2005 earthquake, roughly two-thirds brick-masonry building stock vs. 8% reinforced concrete, and weak local code enforcement, plus the ~$2.8bn repeat-damage estimate. Did not cite a specific NDMA founding year or a specific seismic-zone city list in the answer, since search results on those specifics (an NSMC zone classification) disagreed across sources."
+    },
+    {
+      "id": "gk-021",
+      "subject": "General Knowledge",
+      "topic": "Biological Sciences",
+      "difficulty": "easy",
+      "question": "Describe the structure and function of the nucleus, mitochondria and ribosomes in a human cell.",
+      "expected_answer": "The nucleus is the cell's control centre: it is enclosed by a membrane and houses the DNA (genetic material), directing the cell's activities and reproduction. Mitochondria are often called the 'powerhouse' of the cell because they carry out cellular respiration, converting nutrients and oxygen into usable chemical energy (ATP). Ribosomes, found free in the cytoplasm or attached to the endoplasmic reticulum, are the sites of protein synthesis, translating genetic instructions into the proteins the cell needs to function.",
+      "important_concepts": [
+        "nucleus",
+        "dna",
+        "mitochondria",
+        "atp",
+        "cellular respiration",
+        "ribosomes",
+        "protein synthesis"
+      ],
+      "evaluation_criteria": [
+        "Correctly states the function of each of the three organelles",
+        "Uses the term 'powerhouse' or equivalent correctly for mitochondria",
+        "Connects ribosomes to protein synthesis specifically"
+      ],
+      "tags": [
+        "cell-biology",
+        "organelles",
+        "basics"
+      ],
+      "explanation": "A foundational recall question from the syllabus's 'Cell Structures and Functions (Subcellular Organelles)' heading.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Biological Sciences",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Why do muscle cells typically contain more mitochondria than other cell types?",
+        "What is the difference between a ribosome attached to the endoplasmic reticulum and a free-floating one?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Standard, well-established cell-biology content from secondary-level textbooks; no disputed facts requiring a web source."
+    },
+    {
+      "id": "gk-022",
+      "subject": "General Knowledge",
+      "topic": "Biological Sciences",
+      "difficulty": "medium",
+      "question": "What are the four major classes of biomolecules, and why does a balanced diet need all of them rather than just one?",
+      "expected_answer": "The four major classes are proteins (built from amino acids; used for growth, repair and as enzymes), lipids/fats (energy storage, cell membranes, hormone production), carbohydrates (the body's primary and most quickly available energy source) and enzymes, which are specialised proteins that speed up the body's biochemical reactions (such as digestion) without being consumed themselves. A diet relying on only one class would fail: carbohydrates alone give energy but not the amino acids needed to repair tissue; fat alone lacks the readily available energy carbohydrates provide and, in excess, raises health risks; and without enzymes (which the body makes from proteins and micronutrients) digestion and metabolism itself would slow or fail, so the classes work together rather than substitute for each other.",
+      "important_concepts": [
+        "proteins",
+        "lipids",
+        "carbohydrates",
+        "enzymes",
+        "amino acids",
+        "metabolism",
+        "balanced diet"
+      ],
+      "evaluation_criteria": [
+        "Correctly names and describes all four biomolecule classes",
+        "Explains at least one specific functional role for two of them",
+        "Gives a concrete reason a single-class diet would fail, not just a general statement"
+      ],
+      "tags": [
+        "biomolecules",
+        "nutrition",
+        "metabolism"
+      ],
+      "explanation": "Moves beyond definitions to the applied 'why does this matter' framing the extra rule for this batch asks for.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Biological Sciences",
+      "domain": "css",
+      "follow_up_seeds": [
+        "What is the difference between a 'complete' and an 'incomplete' protein source?",
+        "Why are some fats described as 'essential' and unable to be made by the body itself?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Standard biochemistry/nutrition content from secondary-level textbooks; no disputed facts requiring a web source."
+    },
+    {
+      "id": "gk-023",
+      "subject": "General Knowledge",
+      "topic": "Biological Sciences",
+      "difficulty": "medium",
+      "question": "How is dengue transmitted, and what does the World Health Organization recommend for its prevention and control?",
+      "expected_answer": "Dengue is caused by a virus transmitted mainly by the Aedes aegypti mosquito (with Aedes albopictus playing a smaller role), which bites mainly during the day, especially early morning and before dusk, and breeds largely in small man-made water containers in and around homes. WHO states dengue is not spread directly from person to person; the virus moves from an infected person to a mosquito and then to another person. WHO-recommended prevention combines personal protection (repellents, long sleeves, window screens, insecticide-treated materials) with breeding-site control (covering, emptying and cleaning water-storage containers weekly, proper solid-waste disposal, and insecticide use on outdoor containers); a vaccine (QDenga) is licensed in some countries but WHO currently recommends it mainly for ages 6-16 in high-transmission settings, not as a general substitute for vector control. In Pakistan, seasonal surges (often alongside monsoon rains) typically prompt provincial health-department fumigation and larviciding drives alongside public awareness campaigns, since there is no broadly available treatment beyond supportive care.",
+      "important_concepts": [
+        "dengue",
+        "aedes aegypti",
+        "vector control",
+        "breeding sites",
+        "qdenga vaccine",
+        "who guidance"
+      ],
+      "evaluation_criteria": [
+        "Correctly names the vector species and its biting/breeding pattern",
+        "States that dengue is not transmitted directly person-to-person",
+        "Lists both personal-protection and breeding-site-control measures",
+        "Notes the limited scope of the current vaccine rather than overstating it"
+      ],
+      "tags": [
+        "dengue",
+        "public-health",
+        "vector-borne-disease"
+      ],
+      "explanation": "A disease question framed for real-world public-health application (seasonal outbreaks in Pakistan) rather than a bare definition, as the extra rule for this batch asks.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Biological Sciences",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Why does WHO recommend QDenga only for certain age groups and transmission settings?",
+        "What provincial-level measures are typically used in Pakistan during a dengue surge?"
+      ],
+      "source_refs": [
+        {
+          "title": "Dengue and severe dengue",
+          "publisher": "World Health Organization",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+          "page": "",
+          "accessed": "2026-12-11"
+        }
+      ],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Opened the WHO fact sheet directly: vector (Aedes aegypti, secondarily Ae. albopictus), daytime/dawn-dusk biting pattern, breeding in man-made containers, 'not spread directly from person to person' wording, personal/breeding-site prevention measures, and QDenga's age-16/high-transmission-setting restriction all confirmed against the live page. Pakistan-specific provincial-response description kept general (fumigation/larviciding/awareness) since it was not tied to a specific, opened source."
+    },
+    {
+      "id": "gk-024",
+      "subject": "General Knowledge",
+      "topic": "Biological Sciences",
+      "difficulty": "hard",
+      "question": "Why does polio remain endemic in Pakistan when most of the world has eliminated it, and what makes eradication difficult?",
+      "expected_answer": "Polio is caused by a virus transmitted mainly through the faecal-oral route (and less often via contaminated food or water), which spreads easily where sanitation and clean water access are poor; WHO's current guidance states that wild poliovirus transmission continues only in Pakistan and Afghanistan, making them the last two endemic countries. Eradication there has been difficult for several interlinked reasons: population movement across the Pakistan-Afghanistan border that can re-seed transmission in either direction, gaps in reaching every child with the oral and inactivated polio vaccines (due to insecurity in some areas, parental refusal linked to misinformation or distrust, and the logistics of repeated campaign rounds for a disease that needs very high coverage to break transmission), and the fact that even a single surviving transmission chain can reintroduce the virus into areas previously free of it. Case counts have fluctuated rather than fallen steadily to zero -- for example, cases dropped from 74 in 2024 to 31 in 2025 -- illustrating that progress has not yet been a one-way trend.",
+      "important_concepts": [
+        "poliovirus",
+        "faecal-oral transmission",
+        "endemic countries",
+        "vaccine coverage",
+        "opv",
+        "ipv",
+        "eradication challenges"
+      ],
+      "evaluation_criteria": [
+        "Correctly explains the transmission route",
+        "Correctly names Pakistan and Afghanistan as the only remaining endemic countries",
+        "Identifies at least two distinct, concrete obstacles to eradication (not just 'lack of awareness')",
+        "Avoids claiming eradication is close to complete or that case counts have steadily fallen to zero"
+      ],
+      "tags": [
+        "polio",
+        "public-health",
+        "vaccination"
+      ],
+      "explanation": "The hardest of the Biological Sciences questions; requires both correct virology and an honest, multi-causal account of why eradication has stalled, matching the syllabus's disease-prevention focus and this batch's public-health-application rule.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Biological Sciences",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Why is cross-border population movement between Pakistan and Afghanistan specifically significant for polio transmission?",
+        "What is the practical difference between the oral polio vaccine and the inactivated polio vaccine?"
+      ],
+      "source_refs": [
+        {
+          "title": "Poliomyelitis",
+          "publisher": "World Health Organization",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/poliomyelitis",
+          "page": "",
+          "accessed": "2026-12-11"
+        }
+      ],
+      "time_sensitive": true,
+      "valid_as_of": "2026-12-11",
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Opened the WHO fact sheet directly for the transmission route and the Pakistan/Afghanistan endemic-country statement. The 2024-2025 case-count figures (74 to 31) were cross-checked via web search against 2025-2026 news reporting (Dawn, Arab News) but no single case-count source page was opened in full, so that specific figure is not separately source-refed. Marked time_sensitive since case counts and endemic status are actively changing (a 2026 case was already reported in Sindh by search results seen this session)."
+    },
+    {
+      "id": "gk-025",
+      "subject": "General Knowledge",
+      "topic": "Environmental Science",
+      "difficulty": "easy",
+      "question": "Name the four main 'spheres' that make up the Earth's environment, and briefly describe what each covers.",
+      "expected_answer": "The atmosphere is the layered gaseous envelope around the Earth (including the stratosphere, where the ozone layer sits). The hydrosphere covers all of Earth's water -- oceans, rivers, lakes, groundwater and ice -- and includes the water cycle. The biosphere is the sum of all living organisms and the ecosystems (biomes) they form. The lithosphere is the solid outer part of the Earth, made of rocks and minerals, and is shaped over long timescales by plate tectonics.",
+      "important_concepts": [
+        "atmosphere",
+        "hydrosphere",
+        "biosphere",
+        "lithosphere",
+        "water cycle",
+        "plate tectonics"
+      ],
+      "evaluation_criteria": [
+        "Names all four spheres correctly",
+        "Gives an accurate one-line description of each",
+        "Mentions at least one specific example or sub-concept (e.g. water cycle, ozone layer, plate tectonics)"
+      ],
+      "tags": [
+        "environmental-science",
+        "earth-systems",
+        "basics"
+      ],
+      "explanation": "A foundational recall question from the syllabus's 'Environment' heading (Atmosphere, Hydrosphere, Biosphere, Lithosphere).",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Environmental Science",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Which layer of the atmosphere contains the ozone layer, and why does that matter?",
+        "How do human activities affect each of the four spheres differently?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Standard, well-established earth-science content from secondary-level textbooks; no disputed facts requiring a web source."
+    },
+    {
+      "id": "gk-026",
+      "subject": "General Knowledge",
+      "topic": "Environmental Science",
+      "difficulty": "medium",
+      "question": "What are the main sources of urban air pollution in Pakistan, using Lahore's seasonal smog as an example, and what measures are commonly proposed to address it?",
+      "expected_answer": "Major sources include vehicle exhaust (especially older, poorly maintained vehicles and two-stroke engines), industrial and brick-kiln emissions, crop-residue (stubble) burning in surrounding agricultural areas, and construction dust, with the pollutants of concern including particulate matter (PM2.5/PM10), nitrogen oxides and ground-level ozone. Lahore's severe autumn-winter smog results from these emissions combining with seasonal temperature inversions -- cooler surface air trapped under a warmer layer above -- which traps pollutants close to the ground, worsened by low wind speeds and cross-border crop burning in the wider Punjab region. Commonly proposed measures include stricter vehicle-emission standards and fitness testing, converting or regulating brick kilns (such as zig-zag kiln technology), enforcing penalties on open crop-residue burning while offering farmers alternatives, and improving public transport to reduce vehicle numbers; implementation is often limited by enforcement capacity and the cross-border/cross-provincial nature of some sources.",
+      "important_concepts": [
+        "smog",
+        "particulate matter",
+        "temperature inversion",
+        "crop-residue burning",
+        "brick kilns",
+        "vehicle emissions"
+      ],
+      "evaluation_criteria": [
+        "Identifies at least three distinct pollution sources",
+        "Explains the temperature-inversion mechanism that worsens seasonal smog",
+        "Proposes at least two concrete, realistic mitigation measures",
+        "Notes a real implementation limitation rather than presenting measures as simply solved"
+      ],
+      "tags": [
+        "air-pollution",
+        "smog",
+        "lahore"
+      ],
+      "explanation": "An applied Environmental Science question built around a well-known, recurring Pakistani public-health/environmental issue, per this batch's extra rule favouring real-world application.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Environmental Science",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Why is a temperature inversion particularly bad for trapping pollution, compared to normal atmospheric conditions?",
+        "What role, if any, does cross-border crop-residue burning play in Lahore's smog, and why is that a harder problem to solve domestically?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "General environmental-science content (pollution sources, temperature inversion mechanism) that is well-established and widely reported in Pakistani media year after year; no single recent source opened, since the underlying mechanism and source list are not seasonally disputed facts."
+    },
+    {
+      "id": "gk-027",
+      "subject": "General Knowledge",
+      "topic": "Environmental Science",
+      "difficulty": "hard",
+      "question": "Distinguish the Montreal Protocol from the Kyoto Protocol, and explain why the Montreal Protocol is also credited with climate benefits despite targeting a different problem.",
+      "expected_answer": "The Montreal Protocol (1987) targets substances that deplete the stratospheric ozone layer, such as chlorofluorocarbons (CFCs), and is widely regarded as one of the most successful environmental treaties, having phased out the large majority of ozone-depleting substance production and consumption. The Kyoto Protocol (1997) targets greenhouse gases (carbon dioxide and five other gases) responsible for global warming, and does not cover ozone-depleting substances at all. The overlap is that many ozone-depleting substances are also potent greenhouse gases, so phasing them out under Montreal produced a substantial, almost incidental climate benefit -- one widely cited scientific estimate holds that the climate protection already achieved through the Montreal Protocol is larger than the emissions-reduction target set for Kyoto's first commitment period. This climate side-benefit has been shrinking as the original ozone-depleting gases are phased out, which is part of why the 2016 Kigali Amendment extended the Montreal Protocol to also phase down HFCs (which do not harm the ozone layer but are strong greenhouse gases), deliberately folding a climate goal into the ozone treaty's framework.",
+      "important_concepts": [
+        "montreal protocol",
+        "cfcs",
+        "ozone layer",
+        "kyoto protocol",
+        "greenhouse gases",
+        "kigali amendment",
+        "hfcs"
+      ],
+      "evaluation_criteria": [
+        "Correctly distinguishes what each protocol targets (ozone vs. greenhouse gases) and its approximate date",
+        "Explains the mechanism by which Montreal produced a climate benefit (ozone-depleting substances are also greenhouse gases)",
+        "Mentions the Kigali Amendment or an equivalent link between the two policy areas"
+      ],
+      "tags": [
+        "montreal-protocol",
+        "kyoto-protocol",
+        "international-environmental-law"
+      ],
+      "explanation": "The hardest of the Environmental Science questions; it requires both an accurate contrast and the less obvious cross-over point between two commonly confused treaties.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Environmental Science",
+      "domain": "css",
+      "follow_up_seeds": [
+        "What is an HFC, and why does it harm the climate but not the ozone layer?",
+        "Why is the Montreal Protocol often cited as more successful than climate treaties at achieving its stated goal?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Checked via web search across multiple sources (a PNAS-linked climate-science summary, a Science News piece, and UNEP/UNFCCC-adjacent material): the ozone-vs-greenhouse-gas target distinction, the overlap via ozone-depleting substances' radiative forcing, and the Kigali Amendment's HFC phase-down are each corroborated by more than one source. No single primary UNEP/UNFCCC page was opened directly, so no source_ref was added, and the specific 'equivalent to 135 billion tons of CO2' figure one source gave was deliberately left out of the answer as an unverified advocacy estimate."
+    },
+    {
+      "id": "gk-028",
+      "subject": "General Knowledge",
+      "topic": "Environmental Science",
+      "difficulty": "hard",
+      "question": "What role do remote sensing and GIS (Geographic Information Systems) play in managing floods and agriculture in Pakistan?",
+      "expected_answer": "Remote sensing uses satellite or airborne sensors (including radar, which can see through cloud cover and operate at night, making it well suited to monitoring during monsoon weather) to observe large areas quickly and repeatedly, while GIS organises that imagery together with maps of roads, settlements, embankments and farmland into layers that can be analysed together. In Pakistan, the national space agency has used this combination during major flood events to produce near-daily inundation and flood-extent maps for affected districts, map river discharge and pre-flood conditions for provincial disaster authorities, and feed flood information into national disaster-information platforms; in agriculture, the same tools support estimating crop area and yield and assessing flood-damaged cropland after a disaster, which helps target relief and plan recovery. The main value is speed and coverage: these tools can assess damage across a wide area within days, which ground survey alone could not match, though cloud cover, resolution limits and the need for timely ground validation remain practical constraints.",
+      "important_concepts": [
+        "remote sensing",
+        "gis",
+        "satellite imagery",
+        "radar/sar",
+        "flood mapping",
+        "crop monitoring"
+      ],
+      "evaluation_criteria": [
+        "Explains what remote sensing and GIS each contribute, and how they work together",
+        "Gives a concrete flood-management application",
+        "Gives a concrete agriculture application",
+        "Notes a real limitation (e.g. cloud cover for optical imagery, need for ground validation)"
+      ],
+      "tags": [
+        "remote-sensing",
+        "gis",
+        "disaster-management"
+      ],
+      "explanation": "Matches the syllabus's explicit 'Role of Remote Sensing and GIS in Environmental Science' heading with Pakistan-specific applications, as this batch's extra rule on real-world application asks.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Environmental Science",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Why is radar (SAR) imagery particularly useful for flood mapping compared to ordinary optical satellite images?",
+        "What are the practical limits of satellite-based crop-yield estimation compared to ground surveys?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Checked via web search against UN-SPIDER/UNOOSA conference materials describing SUPARCO's (Pakistan Space & Upper Atmosphere Research Commission) 2010/2014/2018 flood-mapping and crop-monitoring work (daily inundation maps for affected districts, SAR-based rapid damage assessment, crop area/yield estimation with the agriculture ministry). Direct attempts to open the primary UN-SPIDER page failed (TLS certificate error), so the answer describes the general, multiply-corroborated pattern of SUPARCO's work rather than one specific dated claim, and no source_ref was added. SUPARCO is not named in the answer by acronym alone without context, to keep the claim general rather than tied to unverified current-year specifics."
+    },
+    {
+      "id": "gk-029",
+      "subject": "General Knowledge",
+      "topic": "Food Science",
+      "difficulty": "easy",
+      "question": "What makes a diet 'balanced', and why does child stunting remain a significant public-health problem in Pakistan?",
+      "expected_answer": "A balanced diet supplies the right proportions of carbohydrates, proteins, fats, vitamins, minerals and fibre to meet a person's energy and nutrient needs, rather than being heavy in one group and deficient in others. Stunting (low height for age, from chronic undernutrition, especially in the first two years of life) remains a major problem in Pakistan: the 2018 National Nutrition Survey found that about four in ten children under five were stunted, with close to one in five also suffering from wasting (low weight for height, a sign of acute undernutrition), figures driven by factors such as poor maternal nutrition, inadequate complementary feeding practices, food insecurity, and limited access to clean water and sanitation that increases infection and nutrient loss.",
+      "important_concepts": [
+        "balanced diet",
+        "macronutrients",
+        "micronutrients",
+        "stunting",
+        "wasting",
+        "national nutrition survey"
+      ],
+      "evaluation_criteria": [
+        "Correctly defines a balanced diet with its main components",
+        "States the approximate scale of child stunting in Pakistan from a real survey",
+        "Identifies at least two underlying causes of stunting, not just the statistic"
+      ],
+      "tags": [
+        "nutrition",
+        "stunting",
+        "public-health"
+      ],
+      "explanation": "Pairs the syllabus's 'Concept of Balance Diet' heading with a real, significant Pakistani public-health application, per this batch's extra rule.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Food Science",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Why is the first two years of a child's life described as the most critical window for preventing stunting?",
+        "What policy interventions are commonly proposed to reduce stunting rates?"
+      ],
+      "source_refs": [
+        {
+          "title": "4 out of 10 under 5 children are stunted, says National Nutrition Survey 2018",
+          "publisher": "UNICEF Pakistan",
+          "url": "https://www.unicef.org/pakistan/press-releases/4-out-10-under-5-children-are-stunted-says-national-nutrition-survey-2018",
+          "page": "",
+          "accessed": "2026-12-11"
+        }
+      ],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Opened the UNICEF Pakistan press release directly: confirms 'four in ten under five children are stunted' and 'nearly two out of ten children suffer from wasting'. Deliberately used the rounded 'about four in ten'/'close to one in five' phrasing from the opened source rather than the more precise 40.2%/19.6% figures seen only in an unopened search snippet, to cite only what was verified directly."
+    },
+    {
+      "id": "gk-030",
+      "subject": "General Knowledge",
+      "topic": "Information Technology",
+      "difficulty": "easy",
+      "question": "What are the practical differences between mobile (cellular), satellite and fibre-optic communication, and when is each the right choice?",
+      "expected_answer": "Mobile (cellular) networks use a grid of ground-based towers to connect handheld devices and are the common choice for everyday personal communication and internet access wherever tower coverage exists. Satellite communication relays signals via orbiting satellites and does not depend on ground infrastructure, so it is the practical choice for remote or disaster-affected areas where towers and cables are absent or have been knocked out, though it typically costs more and can have higher latency. Fibre-optic cables carry data as pulses of light through glass fibres and offer very high bandwidth and low latency over long distances with minimal signal loss, making them the backbone choice for connecting cities, data centres and the core of mobile and internet networks, even though laying fibre is costly and impractical in very remote or disaster-struck terrain. In practice, these technologies are complementary rather than substitutes for each other: a mobile network's towers are often themselves connected back to the internet via fibre, with satellite as a backup when ground links fail.",
+      "important_concepts": [
+        "cellular network",
+        "satellite communication",
+        "fibre-optic",
+        "bandwidth",
+        "latency",
+        "backbone network"
+      ],
+      "evaluation_criteria": [
+        "Correctly describes the basic mechanism of each technology",
+        "Identifies a realistic use-case where each is the better choice",
+        "Notes that the three typically work together rather than in isolation"
+      ],
+      "tags": [
+        "telecommunications",
+        "connectivity",
+        "it-fundamentals"
+      ],
+      "explanation": "Covers the syllabus's 'Telecommunications' heading (wireless, satellite, fibre optic) with a practical comparison rather than bare definitions.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Information Technology",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Why might satellite communication be the only option in a flood-affected area where towers are down?",
+        "Why do mobile networks still rely heavily on fibre-optic infrastructure behind the scenes?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "General, well-established telecommunications engineering concepts; no disputed facts or current statistics used, so no web source needed."
+    },
+    {
+      "id": "gk-031",
+      "subject": "General Knowledge",
+      "topic": "Information Technology",
+      "difficulty": "medium",
+      "question": "What is meant by 'artificial intelligence' at a basic level, and what are some realistic applications and risks of using it in governance and agriculture in a country like Pakistan?",
+      "expected_answer": "At a basic level, artificial intelligence refers to computer systems designed to perform tasks that normally require human judgement, such as recognising patterns in data, making predictions, or processing natural language, typically by learning from examples (data) rather than following only fixed, hand-written rules. Realistic governance applications include faster processing of citizen applications and complaints, fraud or anomaly detection in welfare disbursements, and chatbots for basic public queries; in agriculture, AI-assisted satellite or sensor analysis can help predict crop yields, detect pest or water stress early, and support more efficient irrigation scheduling. Realistic risks include errors or bias if the underlying data is incomplete or unrepresentative (which could unfairly disadvantage some citizens or farmers), privacy concerns around the data collected, and the practical challenge that many of these benefits depend on reliable electricity, internet connectivity and digital literacy, which are unevenly available, so AI tools need to be designed to work alongside -- not replace -- existing systems during the transition.",
+      "important_concepts": [
+        "artificial intelligence",
+        "machine learning",
+        "e-governance",
+        "precision agriculture",
+        "algorithmic bias",
+        "digital divide"
+      ],
+      "evaluation_criteria": [
+        "Gives a correct, basic definition of AI distinguishing it from simple fixed rules",
+        "Gives at least one realistic governance application and one agriculture application",
+        "Identifies at least one genuine risk or limitation, not just benefits"
+      ],
+      "tags": [
+        "artificial-intelligence",
+        "e-governance",
+        "precision-agriculture"
+      ],
+      "explanation": "Addresses the syllabus's 'Fundamentals of artificial intelligence' line with real-world Pakistani application and risk, per this batch's extra rule favouring applied questions.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Information Technology",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Why might an AI fraud-detection system trained on incomplete data unfairly flag some legitimate welfare recipients?",
+        "What minimum digital infrastructure would a rural AI-assisted irrigation-advisory service depend on?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "General, non-controversial conceptual content (what AI is, generic application/risk categories); deliberately avoided citing a specific current Pakistani AI programme or statistic that would need verification, and kept the examples illustrative."
+    },
+    {
+      "id": "gk-032",
+      "subject": "General Knowledge",
+      "topic": "Quantitative Reasoning",
+      "difficulty": "easy",
+      "question": "A candidate's score on a practice test rose from 60 out of 100 in the first mock test to 75 out of 100 in the second. What is the percentage increase? Show your calculation.",
+      "expected_answer": "The increase in marks is 75 - 60 = 15. Percentage increase is calculated relative to the original (first) score: (increase / original) x 100 = (15 / 60) x 100 = 25%. So the candidate's score improved by 25 percent between the two mock tests.",
+      "important_concepts": [
+        "percentage increase",
+        "base value",
+        "arithmetic",
+        "mock test scores"
+      ],
+      "evaluation_criteria": [
+        "Correctly computes the absolute increase (15 marks)",
+        "Divides by the original value, not the new value, before converting to a percentage",
+        "States the final answer as 25 percent with the formula shown"
+      ],
+      "tags": [
+        "percentage",
+        "quantitative-ability",
+        "worked-example"
+      ],
+      "explanation": "A basic worked percentage problem from the syllabus's 'Basic Arithmetic ... Percentage' heading, framed around a mock-interview-coach-relevant scenario; the calculation was double-checked (15/60 = 0.25 = 25%).",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Quantitative Ability/Reasoning",
+      "domain": "css",
+      "follow_up_seeds": [
+        "What percentage increase would a rise from 60 to 90 represent instead?",
+        "Why must the increase be divided by the original value rather than the new value?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Self-contained arithmetic problem; recalculated independently (15/60 x 100 = 25%) to confirm correctness before writing."
+    },
+    {
+      "id": "gk-033",
+      "subject": "General Knowledge",
+      "topic": "Quantitative Reasoning",
+      "difficulty": "easy",
+      "question": "A mock interview panel has 48 minutes available and splits it between introductory remarks and question-and-answer time in the ratio 1:5. How many minutes are allocated to each part? Show your calculation.",
+      "expected_answer": "The ratio 1:5 has 1 + 5 = 6 total parts, and each part is worth 48 / 6 = 8 minutes. Introductory remarks get 1 part = 1 x 8 = 8 minutes, and question-and-answer time gets 5 parts = 5 x 8 = 40 minutes. Check: 8 + 40 = 48 minutes, which matches the total available time.",
+      "important_concepts": [
+        "ratio and proportion",
+        "parts of a whole",
+        "arithmetic",
+        "verification"
+      ],
+      "evaluation_criteria": [
+        "Correctly finds the total number of parts (6) and the value of one part (8 minutes)",
+        "Correctly allocates 8 minutes and 40 minutes to the two parts",
+        "Verifies that the two allocations sum back to the original total"
+      ],
+      "tags": [
+        "ratio",
+        "quantitative-ability",
+        "worked-example"
+      ],
+      "explanation": "A basic ratio/proportion problem from the syllabus's 'Basic Arithmetic ... Ratios, Rates' heading; the calculation was double-checked (48/6=8; 1x8=8; 5x8=40; 8+40=48).",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Quantitative Ability/Reasoning",
+      "domain": "css",
+      "follow_up_seeds": [
+        "How would the allocation change if the ratio were 1:3 instead of 1:5, for the same 48 minutes?",
+        "Why is checking that the parts sum to the original total a useful habit in ratio problems?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Self-contained arithmetic problem; recalculated independently (48/6=8, 8x1=8, 8x5=40, 8+40=48) to confirm correctness before writing."
+    },
+    {
+      "id": "gk-034",
+      "subject": "General Knowledge",
+      "topic": "Quantitative Reasoning",
+      "difficulty": "medium",
+      "question": "A candidate scores 6.2, 7.0, 6.8, 7.5 and 7.0 (out of 10) across five mock interview sessions. What is the average score? If a sixth session scores 8.0, what is the new average? Show your calculation.",
+      "expected_answer": "Sum of the first five scores: 6.2 + 7.0 + 6.8 + 7.5 + 7.0 = 34.5. Average of five sessions = 34.5 / 5 = 6.9. Adding the sixth score: new sum = 34.5 + 8.0 = 42.5, and the new average = 42.5 / 6 = 7.08 (rounded to two decimal places). So the average rose from 6.9 to approximately 7.08 after the sixth session.",
+      "important_concepts": [
+        "average",
+        "mean",
+        "arithmetic",
+        "mock interview scores"
+      ],
+      "evaluation_criteria": [
+        "Correctly sums the five scores to 34.5 and divides by 5 to get 6.9",
+        "Correctly updates the sum to 42.5 and divides by 6 (not 5) for the new average",
+        "States the final rounded average (approximately 7.08)"
+      ],
+      "tags": [
+        "average",
+        "quantitative-ability",
+        "worked-example"
+      ],
+      "explanation": "A basic average/mean problem from the syllabus's 'Basic Arithmetic' heading; the calculation was double-checked (34.5/5=6.9; 34.5+8.0=42.5; 42.5/6=7.0833...≈7.08).",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Quantitative Ability/Reasoning",
+      "domain": "css",
+      "follow_up_seeds": [
+        "What score would a seventh session need to raise the average to exactly 7.2?",
+        "Why does one unusually low or high score affect the average more when there are fewer total sessions?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Self-contained arithmetic problem; recalculated independently (sum=34.5, avg=6.9; new sum=42.5, new avg=7.0833...) to confirm correctness before writing."
+    },
+    {
+      "id": "gk-035",
+      "subject": "General Knowledge",
+      "topic": "Quantitative Reasoning",
+      "difficulty": "medium",
+      "question": "The three angles of a triangle are in the ratio 2:3:4. Find each angle, showing your calculation.",
+      "expected_answer": "The angles of any triangle sum to 180 degrees. The ratio 2:3:4 has 2 + 3 + 4 = 9 total parts, so each part is worth 180 / 9 = 20 degrees. The three angles are therefore 2 x 20 = 40 degrees, 3 x 20 = 60 degrees, and 4 x 20 = 80 degrees. Check: 40 + 60 + 80 = 180 degrees, confirming the answer is consistent with the triangle-angle-sum rule.",
+      "important_concepts": [
+        "triangle angle sum",
+        "ratio",
+        "geometry",
+        "verification"
+      ],
+      "evaluation_criteria": [
+        "Correctly applies the 180-degree triangle angle-sum rule",
+        "Correctly finds the value of one part (20 degrees) and the three angles (40, 60, 80)",
+        "Verifies the three angles sum to 180 degrees"
+      ],
+      "tags": [
+        "geometry",
+        "triangles",
+        "worked-example"
+      ],
+      "explanation": "A basic geometry/ratio problem from the syllabus's 'Basic ... Geometry (Angles, Triangles)' heading; the calculation was double-checked (180/9=20; 2x20=40, 3x20=60, 4x20=80; 40+60+80=180).",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Quantitative Ability/Reasoning",
+      "domain": "css",
+      "follow_up_seeds": [
+        "What type of triangle (acute, right or obtuse) results from these three angles, and how can you tell?",
+        "How would the answer change if the ratio were 1:2:3 instead of 2:3:4?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Self-contained geometry problem; recalculated independently (180/9=20; angles 40/60/80; sum=180) to confirm correctness before writing. Note for the follow-up: 80 degrees is the largest angle and is less than 90, so the triangle is acute."
+    },
+    {
+      "id": "gk-036",
+      "subject": "General Knowledge",
+      "topic": "Quantitative Reasoning",
+      "difficulty": "hard",
+      "question": "Pakistan's 2023 census recorded a population of roughly 241.5 million, growing at an average annual rate of about 2.55%. Using compound growth, estimate the population after 5 years (rounded to the nearest million), and show your calculation.",
+      "expected_answer": "Compound growth is calculated as Final = Initial x (1 + rate)^years. Here, Initial = 241.5 million, rate = 0.0255, years = 5, so Final = 241.5 x (1.0255)^5. Calculating (1.0255)^5 step by step: 1.0255^2 = 1.05165, 1.0255^3 = 1.07847, 1.0255^4 = 1.10597, 1.0255^5 = 1.13417 (each step multiplies the previous result by 1.0255 and rounds to five decimal places). So Final = 241.5 x 1.13417 = approximately 273.9 million, which rounds to about 274 million after 5 years. This is an illustrative projection only: real population growth rates change over time (Pakistan's own rate rose from 2.4% in 2017 to 2.55% in 2023), so the actual 2028-29 figure will depend on the growth rate recorded in the next census, not on holding 2.55% constant.",
+      "important_concepts": [
+        "compound growth",
+        "exponents",
+        "population projection",
+        "census",
+        "growth rate"
+      ],
+      "evaluation_criteria": [
+        "Correctly applies the compound-growth formula Final = Initial x (1+rate)^years",
+        "Shows the intermediate powers of 1.0255 (or an equivalent correct method) rather than only a final number",
+        "Arrives at approximately 274 million",
+        "Notes that holding the growth rate constant is a simplification, not a real forecast"
+      ],
+      "tags": [
+        "compound-growth",
+        "population",
+        "worked-example"
+      ],
+      "explanation": "The hardest quantitative question in the batch, combining a real demographic figure with a compound-growth calculation, per the syllabus's quantitative-reasoning heading and this batch's rule to show worked reasoning and double-check the arithmetic.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Quantitative Ability/Reasoning",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Why does a compound-growth projection become less reliable the further into the future it is extended?",
+        "How much lower would the 5-year projection be if the growth rate were 2.0% instead of 2.55%?"
+      ],
+      "source_refs": [],
+      "time_sensitive": true,
+      "valid_as_of": "2026-12-11",
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "The 241.5 million population and 2.55% annual growth rate figures are cross-checked via web search against multiple 2023-census news reports (Dawn, Gulf News, The Express Tribune) citing Pakistan Bureau of Statistics (PBS) data; the PBS primary press release PDF itself returned a 404 when fetched directly this session, so no source_ref was added and the figures are flagged as approximate ('roughly'/'about') in the question itself. The compound-growth arithmetic was independently recalculated digit-by-digit (1.0255^5 = 1.13417; 241.5 x 1.13417 = 273.9) to confirm the final answer of approximately 274 million. Marked time_sensitive since both the base population and the growth rate will be superseded by the next census."
+    },
+    {
+      "id": "gk-037",
+      "subject": "General Knowledge",
+      "topic": "Logical Reasoning",
+      "difficulty": "easy",
+      "question": "Given: (1) All civil servants must pass a written exam. (2) Ahmed is a civil servant. What can you validly conclude about Ahmed, and why would concluding the reverse -- that everyone who passed a written exam is a civil servant -- be a logical error?",
+      "expected_answer": "From the two statements, it validly follows that Ahmed has passed a written exam, since statement (1) applies the requirement to every civil servant and statement (2) places Ahmed in that category. However, concluding that everyone who has passed a written exam is a civil servant would be invalid: this reverses (converts) the original statement, and many other things require passing a written exam (university admission tests, driving theory tests, professional licensing exams) without making the person a civil servant. The original statement only says civil servants must pass an exam; it says nothing about who else might also pass an exam, so the converse does not follow.",
+      "important_concepts": [
+        "deductive reasoning",
+        "valid conclusion",
+        "converse error",
+        "logical fallacy"
+      ],
+      "evaluation_criteria": [
+        "Correctly states the valid conclusion (Ahmed passed a written exam)",
+        "Correctly identifies that reversing the statement is a logical error (converse/illicit conversion)",
+        "Gives at least one concrete counter-example showing why the converse fails"
+      ],
+      "tags": [
+        "syllogism",
+        "deductive-reasoning",
+        "logical-fallacy"
+      ],
+      "explanation": "A basic deductive-reasoning question from the syllabus's 'Logical Reasoning' heading, chosen for its relevance to a civil-service exam context.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Logical Reasoning and Analytical Reasoning/Ability",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Can you think of another everyday example of this same converse-error fallacy?",
+        "What additional premise would be needed to validly conclude the reverse statement?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Standard, self-contained logic problem (modus ponens vs. converse error); independently re-checked the reasoning before writing, no external facts involved."
+    },
+    {
+      "id": "gk-038",
+      "subject": "General Knowledge",
+      "topic": "Logical Reasoning",
+      "difficulty": "medium",
+      "question": "What is the next number in the series: 2, 6, 12, 20, 30, ? Show the pattern you used.",
+      "expected_answer": "The differences between consecutive terms are 4, 6, 8, 10, increasing by 2 each time, so the next difference should be 12, giving 30 + 12 = 42. This matches a simpler underlying pattern: each term equals n x (n+1) for n = 1, 2, 3, ...: 1x2=2, 2x3=6, 3x4=12, 4x5=20, 5x6=30, and the next term is 6x7=42. The answer is 42.",
+      "important_concepts": [
+        "number series",
+        "pattern recognition",
+        "sequences",
+        "arithmetic"
+      ],
+      "evaluation_criteria": [
+        "Identifies either the increasing-difference pattern or the n(n+1) formula correctly",
+        "Shows the reasoning step rather than only stating the final number",
+        "Arrives at the correct answer, 42"
+      ],
+      "tags": [
+        "number-series",
+        "pattern-recognition",
+        "worked-example"
+      ],
+      "explanation": "A basic number-series question from the syllabus's 'Logical Reasoning' heading; the pattern was verified two ways (difference progression and the n(n+1) formula) to confirm 42 is correct.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Logical Reasoning and Analytical Reasoning/Ability",
+      "domain": "css",
+      "follow_up_seeds": [
+        "What would the 8th term of this series be, using the n(n+1) formula?",
+        "Can you describe a different series where the differences themselves form a more complex pattern?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Self-contained number-series problem; verified the answer two independent ways (difference pattern and n(n+1) formula) and both gave 42, confirming correctness."
+    },
+    {
+      "id": "gk-039",
+      "subject": "General Knowledge",
+      "topic": "Logical Reasoning",
+      "difficulty": "medium",
+      "question": "Complete the analogy and name the type of relationship it uses: Thermometer is to Temperature as Barometer is to ____?",
+      "expected_answer": "Barometer is to Pressure (specifically atmospheric pressure). The relationship used is 'instrument to the quantity it measures': a thermometer is a device that measures temperature, and in the same way a barometer is a device that measures atmospheric pressure, so the two pairs share the same underlying logical structure even though the specific instruments and quantities differ.",
+      "important_concepts": [
+        "analogy",
+        "instrument-to-quantity relationship",
+        "barometer",
+        "atmospheric pressure"
+      ],
+      "evaluation_criteria": [
+        "Correctly fills in 'pressure' (or 'atmospheric pressure')",
+        "Correctly names the relationship type (instrument measures a specific quantity)",
+        "Explains why the two pairs share the same structure"
+      ],
+      "tags": [
+        "analogy",
+        "verbal-reasoning",
+        "worked-example"
+      ],
+      "explanation": "A basic analogy/verbal-reasoning question from the syllabus's 'Analytical Reasoning/Ability' heading.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Logical Reasoning and Analytical Reasoning/Ability",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Can you construct a similar instrument-to-quantity analogy using a different pair of instruments?",
+        "What other types of relationships (besides 'instrument to quantity') commonly appear in analogy questions?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Standard, self-contained verbal-reasoning analogy using well-established facts (what a barometer measures); no disputed facts requiring a web source."
+    },
+    {
+      "id": "gk-040",
+      "subject": "General Knowledge",
+      "topic": "Logical Reasoning",
+      "difficulty": "hard",
+      "question": "Five candidates A, B, C, D and E sit in a row of five numbered seats (1 to 5, left to right) for a mock panel. The rules are: B sits immediately to the right of A; D sits at one of the two end seats; E sits to the left of C; and C is not adjacent to E. Is the arrangement 'A, B, D, E, C' (seat 1 to seat 5, in that order) valid? Show your reasoning by checking it against every rule, and if it is not valid, give one arrangement that is.",
+      "expected_answer": "Checking 'A, B, D, E, C' (seat1=A, seat2=B, seat3=D, seat4=E, seat5=C) against each rule: (1) B immediately right of A -- A is seat 1, B is seat 2, so this holds. (2) D at one of the two end seats (seat 1 or seat 5) -- D is in seat 3, which is neither end, so this rule FAILS. Since one rule already fails, the arrangement is invalid regardless of the remaining two rules. A valid arrangement is 'D, E, A, B, C' (seat1=D, seat2=E, seat3=A, seat4=B, seat5=C): (1) A is seat 3, B is seat 4, so B is immediately right of A -- holds. (2) D is seat 1, an end seat -- holds. (3) E (seat 2) is to the left of C (seat 5) -- holds. (4) E and C are in seats 2 and 5, three seats apart, so they are not adjacent -- holds. All four rules are satisfied, so 'D, E, A, B, C' is a valid arrangement.",
+      "important_concepts": [
+        "analytical reasoning",
+        "constraint satisfaction",
+        "seating arrangement",
+        "logical deduction"
+      ],
+      "evaluation_criteria": [
+        "Correctly identifies that the given arrangement fails specifically because D is not at an end seat",
+        "Checks each rule individually and explicitly rather than jumping to a conclusion",
+        "Produces an alternative arrangement and verifies it against all four rules"
+      ],
+      "tags": [
+        "analytical-reasoning",
+        "seating-puzzle",
+        "worked-example"
+      ],
+      "explanation": "The hardest Logical/Analytical Reasoning question, requiring systematic constraint-checking rather than guesswork, matching the syllabus's 'Analytical Reasoning/Ability' heading; every clue in both arrangements was independently re-verified before writing.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Logical Reasoning and Analytical Reasoning/Ability",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Can you find a second, different valid arrangement satisfying all four rules?",
+        "Which single rule, if removed, would allow the originally given arrangement to become valid?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Self-contained analytical-reasoning puzzle; both the given arrangement (found invalid on rule 2) and the proposed valid alternative were independently re-checked against all four rules before writing, confirming the reasoning in expected_answer."
+    },
+    {
+      "id": "gk-041",
+      "subject": "General Knowledge",
+      "topic": "Mental Abilities",
+      "difficulty": "medium",
+      "question": "The syllabus mentions 'Mental Abilities Scales' measuring verbal, mechanical, numerical and social ability. What does each of these four constructs assess, with one example item type for each?",
+      "expected_answer": "Verbal ability assesses understanding and use of language -- for example, vocabulary, analogies, or reading-comprehension questions. Mechanical ability assesses understanding of physical and mechanical principles -- for example, questions about how gears, pulleys or levers behave under given conditions. Numerical ability assesses facility with numbers and basic quantitative reasoning -- for example, arithmetic word problems or interpreting a simple data table. Social ability (sometimes called social or interpersonal judgement) assesses understanding of social situations and appropriate responses -- for example, situational-judgement items asking what the most suitable response would be to a workplace or public-service scenario. Together, these scales are meant to give a broader picture of a candidate's practical aptitude beyond subject-matter knowledge alone.",
+      "important_concepts": [
+        "verbal ability",
+        "mechanical ability",
+        "numerical ability",
+        "social ability",
+        "aptitude testing"
+      ],
+      "evaluation_criteria": [
+        "Correctly describes what each of the four constructs measures",
+        "Gives one plausible, correctly-matched example item type for each construct",
+        "Explains the overall purpose of using multiple mental-ability scales together"
+      ],
+      "tags": [
+        "mental-abilities",
+        "aptitude",
+        "verbal-reasoning"
+      ],
+      "explanation": "A conceptual question directly addressing the syllabus's 'Mental Abilities' heading, asking for understanding of what these aptitude scales assess rather than a single calculation.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability, §Mental Abilities",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Why might a civil-service exam test social/interpersonal judgement alongside purely academic ability?",
+        "How does a mechanical-ability item differ in approach from a numerical-ability item?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Conceptual content describing standard aptitude-test construct categories named directly in the syllabus heading; no disputed facts requiring a web source."
     }
   ]
 }

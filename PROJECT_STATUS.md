@@ -1,6 +1,67 @@
 # Project Status
 
-## Upgrade Phase 3 — Islamic Studies batch 1, draft + AI fact-check (latest, 2026-12-11)
+## Upgrade Phase 3 — General Science & Ability batch 1, draft + AI fact-check (latest, 2026-12-11)
+
+Ran `python -m app.rag.coverage` first: General Knowledge (the dataset's stored subject name for the
+syllabus's "General Science & Ability" paper) stood at 16/40 against the `specs/dataset.md` §2 target, tied
+with English as the only compulsory subjects still below target. The existing 16 `gk-` questions leaned
+heavily toward general-interest topics (world history, international organisations, global economy, heritage)
+that are not actually on the syllabus's General Science & Ability paper, so almost the entire real syllabus
+was uncovered. Wrote 25 new hand-authored questions (`gk-017`-`gk-041`, no Gemini call) covering previously-
+uncovered topics from `data/domains/css/syllabus.json`'s General Science & Ability section, split
+proportionally to the syllabus's own 60/40 Part-I/Part-II marks split: **General Science (15 questions)** --
+Physical Sciences (solar/lunar eclipses, atomic structure & chemical bonding/semiconductors, weather variables
+& PMD flood early-warning, earthquakes & NDMA disaster-risk management), Biological Sciences (cell structure,
+biomolecules & nutrition, dengue transmission/prevention, polio eradication challenges), Environmental
+Science (the four "spheres", Lahore smog/air pollution, Montreal vs. Kyoto Protocol, remote sensing/GIS in
+flood and crop monitoring), Food Science (balanced diet & child stunting in Pakistan), Information Technology
+(mobile/satellite/fibre-optic connectivity, AI fundamentals & governance/agriculture applications); and
+**General Ability (10 questions)** -- Quantitative Reasoning (percentage, ratio, average, geometry, compound-
+growth population projection, all five with full worked arithmetic), Logical Reasoning (a syllogism/converse-
+error question, a number series, an analogy, a seating-arrangement constraint puzzle), and Mental Abilities
+(what the verbal/mechanical/numerical/social scales assess). Brings General Knowledge from 16/40 to 41/40.
+Schema v2, `review_status="draft"`, `generated_with_ai=true`, `is_sample=true`; every question carries a
+`syllabus_ref` quoting the real syllabus heading and 1-3 `follow_up_seeds`; `expected_answer` is key points
+(with full worked reasoning for every quantitative/logical item), not a model essay.
+
+Per the extra General Science & Ability rule in this session's task: both syllabus parts are covered in
+roughly the syllabus's own 60:40 proportion (15 General Science : 10 General Ability questions); most
+questions are framed around real-world understanding/application (Pakistan's seismic risk and NDMA's
+response, dengue and polio public-health realities, Lahore's seasonal smog, SUPARCO's flood/crop remote-
+sensing work, AI in governance and agriculture) rather than memorised definitions; every quantitative or
+logical question shows its worked reasoning step by step in `expected_answer`, and every calculation was
+independently re-checked before writing (e.g. `gk-036`'s compound-growth figure: 241.5 x 1.0255^5 = 273.9,
+confirmed two ways).
+
+- **AI fact-check pass, same session**: every question was checked before being written, not against memory.
+  For the highest-risk public-health/science claims, actual pages were opened and read directly this session
+  (not just search snippets): the WHO fact sheets on dengue (`gk-023`) and poliomyelitis (`gk-024`), the World
+  Bank blog on Pakistan's post-2005 seismic-resilience programme (`gk-020`), and the UNICEF Pakistan press
+  release on the 2018 National Nutrition Survey's stunting/wasting figures (`gk-029`) -- each carries a real
+  `source_ref` to that opened page. Three further questions (`gk-019` PMD flood early-warning, `gk-027`
+  Montreal vs. Kyoto, `gk-028` remote sensing/GIS) were checked via web search across multiple independent
+  sources that agreed on the core facts, but no single primary page was opened in full (one direct fetch
+  attempt, UN-SPIDER on SUPARCO, failed with a TLS certificate error), so no `source_ref` was added and each
+  question's `ai_check_notes` records that distinction. `gk-036`'s population/growth-rate figures are
+  cross-checked via multiple 2023-census news reports citing Pakistan Bureau of Statistics data, since the
+  PBS primary press-release PDF itself 404'd when fetched directly; the figures are hedged as "roughly"/
+  "about" in the question text. Every question's `ai_checked_on="2026-12-11"` and `ai_check_notes` records
+  exactly what was and was not verified live.
+- **Test-count maintenance** (same pattern as prior Phase 3 batches): hardcoded dataset totals bumped from
+  187 to **212** in `test_backward_compat.py`, `test_e2e_backend.py`, `test_question_loading.py`,
+  `test_questions_api.py`, `test_retrieval.py`. Unlike the Islamic Studies batch, no General-Knowledge-
+  specific hardcoded subject-filter count needed a separate fix (no test asserted an exact `General
+  Knowledge` subject count), so the generic total-count bump was sufficient and the full suite passed on the
+  first run.
+- **Verification performed this session**: `python -m app.rag.validate` → **212 valid records, 0 errors**
+  (0 duplicates/near-duplicates against the whole bank). `python -m app.rag.coverage` → General Knowledge
+  41/40; overall 212/890 (24%); difficulty mix 31%/42%/27% (target 30/45/25). Exported
+  `research/review/general_science_batch1.csv` (41 rows). Backend `pytest -q` → **806 passed, 2 skipped**
+  (passed cleanly on the first run). Frontend not touched, so not re-run. All 41 General Knowledge questions
+  remain `review_status="draft"`; no other subject file was touched; the original `gk-001`-`gk-016` are
+  unchanged.
+
+## Upgrade Phase 3 — Islamic Studies batch 1, draft + AI fact-check (2026-12-11)
 
 Ran `python -m app.rag.coverage` first: Islamic Studies stood at 16/40 against the `specs/dataset.md` §2
 target, the only compulsory subject besides English/General Knowledge still below target. Wrote 25 new
