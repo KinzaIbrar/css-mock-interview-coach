@@ -16,6 +16,10 @@ class StartInterviewRequest(BaseModel):
     topic: str | None = Field(default=None, max_length=128)  # optional: restrict to one topic
     # Conversational opening: greeting + "Tell me about yourself" before question 1 (off by default = legacy flow)
     with_introduction: bool = False
+    # Tri-state (specs/dataset.md §3, Phase 2 plan §6): False = reviewed/verified only (400 if too few);
+    # True = always include drafts; None (default) = prefer reviewed/verified, auto-fall-back to drafts
+    # only when there isn't enough reviewed content yet for this subject/difficulty.
+    practice_drafts: bool | None = None
 
     @field_validator("subject")
     @classmethod
@@ -77,6 +81,9 @@ class StartInterviewResponse(BaseModel):
     question_number: int
     total_questions: int
     notice: str = SAMPLE_DATA_NOTICE
+    # True when one or more chosen questions are still `draft` (unreviewed) -- see practice_drafts above.
+    contains_draft_questions: bool = False
+    practice_drafts_notice: str | None = None
     # None when no Gemini key is configured at all (the separately-labelled dev-mode case).
     ai_availability: AiAvailabilityOut | None = None
 
@@ -184,3 +191,4 @@ class InterviewDetail(BaseModel):
     introduction_prompt: IntroductionPrompt | None = None
     conversation: list[ConversationTurn] = []  # full dialogue so far (resume without losing state)
     main_questions_answered: int = 0  # follow-ups are NOT counted
+    contains_draft_questions: bool = False

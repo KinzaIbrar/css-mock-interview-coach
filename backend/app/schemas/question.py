@@ -22,6 +22,7 @@ class QuestionOut(BaseModel):
     tags: list[str] = []
     explanation: str = ""
     is_sample: bool
+    review_status: str = "draft"
     score: float | None = None  # relevance score; only set for keyword searches
 
 
@@ -54,6 +55,7 @@ class SubjectMeta(BaseModel):
     subject: str
     count: int
     difficulties: dict[str, int]
+    review_statuses: dict[str, int] = {}
     topics: list[TopicMeta]
 
 

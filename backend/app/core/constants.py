@@ -12,6 +12,15 @@ QUESTION_DIFFICULTIES = ["easy", "medium", "hard"]
 INTERVIEW_DIFFICULTIES = QUESTION_DIFFICULTIES + ["mixed"]
 INTERVIEW_MODES = ["mock", "practice"]
 
+# Dataset schema v2 (specs/dataset.md §3)
+DOMAINS = ["css"]
+CATEGORIES = ["viva_personal", "viva_situational", "compulsory_subject", "governance", "ir", "optional_subject"]
+SUBJECT_RESTRICTED_CATEGORIES = ["compulsory_subject", "governance", "ir"]  # subject must be in SUBJECTS
+SYLLABUS_REF_REQUIRED_CATEGORIES = ["compulsory_subject", "governance", "ir", "optional_subject"]
+REVIEW_STATUSES = ["draft", "reviewed", "verified"]
+REVIEWED_OR_VERIFIED = frozenset({"reviewed", "verified"})
+TIME_SENSITIVE_EXPIRY_DAYS = 183  # ~6 months; a time_sensitive question past this drops back to draft
+
 CRITERIA = ["constitutional_understanding", "analytical_depth", "subject_expertise", "policy_awareness"]
 
 DEV_EVAL_NOTICE = (
@@ -29,4 +38,8 @@ MIXED_EVAL_NOTICE = (
 SAMPLE_DATA_NOTICE = (
     "Sample question bank: questions and reference answers are unverified study aids, "
     "not official CSS material."
+)
+PRACTICE_DRAFTS_NOTICE = (
+    "This session includes unverified sample questions (practice drafts) that have not been reviewed "
+    "yet. Reference answers are study aids, not official CSS material."
 )

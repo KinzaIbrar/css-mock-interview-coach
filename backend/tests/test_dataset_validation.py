@@ -22,6 +22,8 @@ def good(**overrides) -> dict:
         "evaluation_criteria": ["Mentions the validator", "Mentions the record"],
         "tags": ["Testing"],
         "explanation": "Used only by the test-suite to build valid and invalid records.",
+        "category": "compulsory_subject",
+        "syllabus_ref": "FPSC CE-2016+ syllabus — English",
     }
     base.update(overrides)
     return base
@@ -81,7 +83,7 @@ def test_valid_record_passes_and_tags_are_lowercased():
 @pytest.mark.parametrize(
     "field",
     ["id", "question", "subject", "topic", "difficulty", "expected_answer",
-     "important_concepts", "evaluation_criteria", "tags", "explanation"],
+     "important_concepts", "evaluation_criteria", "tags", "explanation", "category"],
 )
 def test_missing_required_field(field):
     item = good()
@@ -157,6 +159,101 @@ def test_all_problems_reported_in_one_pass_with_record_labels():
 
 def test_non_object_record_reported():
     assert validate_records(["not a dict"]).errors
+
+
+# ---- schema v2 rules (specs/dataset.md §3) -------------------------------------------------------
+@pytest.mark.parametrize("bad", ["", "invalid_category", "Compulsory_Subject"])
+def test_invalid_category_rejected(bad):
+    assert any("category" in e for e in errors_for(good(category=bad)))
+
+
+def test_invalid_domain_rejected():
+    assert any("domain" in e for e in errors_for(good(domain="not-a-domain")))
+
+
+def test_subject_restricted_only_for_subject_bound_categories():
+    # compulsory_subject/governance/ir must still use a real SUBJECTS value.
+    assert any("subject" in e for e in errors_for(good(category="governance", subject="Not A Real Subject")))
+    # viva_personal/viva_situational/optional_subject: any non-blank subject is accepted.
+    assert errors_for(good(category="viva_personal", subject="Service group preference", syllabus_ref="")) == []
+    assert any(
+        "subject" in e
+        for e in errors_for(good(category="viva_personal", subject="  ", syllabus_ref=""))
+    )
+
+
+def test_syllabus_ref_required_except_for_viva_categories():
+    assert any("syllabus_ref" in e for e in errors_for(good(category="governance", syllabus_ref="")))
+    assert any("syllabus_ref" in e for e in errors_for(good(category="ir", syllabus_ref="")))
+    assert errors_for(good(category="viva_situational", subject="Integrity dilemma", syllabus_ref="")) == []
+
+
+def test_follow_up_seeds_rules():
+    assert errors_for(good(follow_up_seeds=["Can you expand on X?"])) == []
+    assert any("follow_up_seeds" in e for e in errors_for(good(follow_up_seeds=["a", "b", "c", "d"])))
+    assert any("follow_up_seeds" in e for e in errors_for(good(follow_up_seeds=["same", "same"])))
+    assert any("follow_up_seeds" in e for e in errors_for(good(follow_up_seeds=["ok", "  "])))
+
+
+def test_time_sensitive_requires_valid_as_of():
+    assert any("valid_as_of" in e for e in errors_for(good(time_sensitive=True)))
+    assert errors_for(good(time_sensitive=True, valid_as_of="2026-06-01")) == []
+
+
+def test_valid_as_of_must_be_iso_date():
+    assert any("valid_as_of" in e for e in errors_for(good(valid_as_of="06/01/2026")))
+
+
+def test_time_sensitive_expiry_warning_only_not_an_error():
+    from datetime import date
+
+    old_record = good(time_sensitive=True, valid_as_of="2020-01-01")
+    report = validate_records([old_record])
+    assert report.ok  # never a hard error
+    assert any("zz-001" in w and "re-review" in w for w in report.warnings)
+    recent = good(time_sensitive=True, valid_as_of=date.today().isoformat())
+    recent_warnings = validate_records([recent]).warnings
+    assert not any("re-review" in w for w in recent_warnings)
+
+
+def test_reviewed_requires_reviewed_by_and_reviewed_on():
+    assert any("reviewed_by" in e for e in errors_for(good(review_status="reviewed")))
+    assert any(
+        "reviewed_on" in e for e in errors_for(good(review_status="reviewed", reviewed_by="Ayesha"))
+    )
+    assert errors_for(good(review_status="reviewed", reviewed_by="Ayesha", reviewed_on="2026-12-01")) == []
+
+
+def test_verified_requires_at_least_one_source_ref():
+    base = dict(review_status="verified", reviewed_by="Ayesha", reviewed_on="2026-12-01")
+    assert any("source_ref" in e for e in errors_for(good(**base)))
+    assert errors_for(
+        good(**base, source_refs=[{"title": "FPSC Rules 2019", "publisher": "FPSC"}])
+    ) == []
+
+
+def test_verified_rejects_a_blank_source_ref():
+    base = dict(review_status="verified", reviewed_by="Ayesha", reviewed_on="2026-12-01")
+    assert any("source_ref" in e for e in errors_for(good(**base, source_refs=[{}])))
+    assert any(
+        "source_ref" in e
+        for e in errors_for(good(**base, source_refs=[{"page": "12", "accessed": "2026-12-01"}]))
+    )
+
+
+def test_pipe_character_rejected_in_list_fields_reserved_by_csv_round_trip():
+    assert any(
+        "|" in e or "reserved" in e
+        for e in errors_for(good(important_concepts=["federalism", "separation | of powers", "judiciary"]))
+    )
+    assert any(
+        "|" in e or "reserved" in e
+        for e in errors_for(good(follow_up_seeds=["why does this | matter"]))
+    )
+
+
+def test_invalid_review_status_rejected():
+    assert any("review_status" in e for e in errors_for(good(review_status="approved")))
 
 
 def test_coverage_warnings_do_not_fail_validation():

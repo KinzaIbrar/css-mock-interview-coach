@@ -50,6 +50,7 @@ class RetrievalQuery:
     difficulty: str | None = None  # easy | medium | hard (None = any)
     tag: str | None = None
     exclude_ids: frozenset[int] = field(default_factory=frozenset)
+    review_statuses: frozenset[str] | None = None  # None = any; e.g. frozenset({"reviewed", "verified"})
     limit: int | None = 20  # None = no limit
     offset: int = 0
 
@@ -80,6 +81,8 @@ class KeywordRetriever:
             stmt = stmt.where(Question.subject == q.subject)
         if q.difficulty:
             stmt = stmt.where(Question.difficulty == q.difficulty)
+        if q.review_statuses:
+            stmt = stmt.where(Question.review_status.in_(q.review_statuses))
         rows = list(self.db.scalars(stmt.order_by(Question.subject, Question.id)))
         if q.topic:
             rows = [r for r in rows if r.topic.lower() == q.topic.strip().lower()]

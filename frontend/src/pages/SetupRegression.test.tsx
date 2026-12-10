@@ -21,11 +21,11 @@ const iv = vi.mocked(interviews)
 
 const meta: QuestionMeta = {
   total: 16, tags: [], notice: 'Sample question bank.',
-  subjects: [{ subject: 'English', count: 16, difficulties: { easy: 5, medium: 7, hard: 4 }, topics: [{ topic: 'Grammar', count: 6 }] }],
+  subjects: [{ subject: 'English', count: 16, difficulties: { easy: 5, medium: 7, hard: 4 }, review_statuses: {}, topics: [{ topic: 'Grammar', count: 6 }] }],
 }
 const listOf = (total: number): QuestionList => ({ items: [], total, limit: 1, offset: 0, notice: '' })
 
-const started = () => ({ interview: interviewOut({ id: 9 }), question: { id: 1, subject: 'English', topic: 'Grammar', difficulty: 'hard', text: 'Q?' }, question_number: 1, total_questions: 1, notice: '', introduction_required: false, introduction_prompt: null, ai_availability: null })
+const started = () => ({ interview: interviewOut({ id: 9 }), question: { id: 1, subject: 'English', topic: 'Grammar', difficulty: 'hard', text: 'Q?' }, question_number: 1, total_questions: 1, notice: '', introduction_required: false, introduction_prompt: null, contains_draft_questions: false, practice_drafts_notice: null, ai_availability: null })
 
 beforeEach(() => {
   vi.resetAllMocks()

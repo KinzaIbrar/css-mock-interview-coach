@@ -1,4 +1,12 @@
-from app.rag.dataset import DatasetError, QuestionRecord, ValidationReport, load_dataset, validate_records
+from app.rag.dataset import (
+    DatasetError,
+    QuestionRecord,
+    SourceRef,
+    ValidationReport,
+    is_expired,
+    load_dataset,
+    validate_records,
+)
 from app.rag.retriever import (
     KeywordRetriever,
     QuestionRetriever,
@@ -17,8 +25,10 @@ __all__ = [
     "RetrievalQuery",
     "RetrievalResult",
     "ScoredQuestion",
+    "SourceRef",
     "ValidationReport",
     "get_retriever",
+    "is_expired",
     "load_dataset",
     "select_questions",
     "validate_records",

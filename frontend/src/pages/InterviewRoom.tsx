@@ -62,6 +62,7 @@ export default function InterviewRoom() {
   const [followUpText, setFollowUpText] = useState<string | null>(null)
   const [followUpAnswer, setFollowUpAnswer] = useState('')
   const [ack, setAck] = useState<AckInfo | null>(null)
+  const [containsDraftQuestions, setContainsDraftQuestions] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [loadError, setLoadError] = useState<ApiError | null>(null)
   const [advancing, setAdvancing] = useState(false)
@@ -88,6 +89,7 @@ export default function InterviewRoom() {
     setConversation(d.conversation)
     setQuestionNumber(d.question_number)
     setTotal(d.total_questions)
+    setContainsDraftQuestions(d.contains_draft_questions)
     setHasNext(d.interview.current_index + 1 < d.total_questions)
     const answered = d.answered_indexes.includes(d.interview.current_index)
     if (d.introduction_pending) {
@@ -419,6 +421,9 @@ export default function InterviewRoom() {
             </div>
             <ProgressBar value={completedCount} max={Math.max(total, 1)} label={`Interview progress: ${completedCount} of ${total} questions answered`} />
           </div>
+          {containsDraftQuestions && (
+            <p className="text-xs text-muted">This session includes unverified sample questions (practice drafts) that have not been reviewed yet.</p>
+          )}
         </div>
 
         <Card className="border-l-4 border-l-accent">

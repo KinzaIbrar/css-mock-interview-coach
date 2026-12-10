@@ -6,9 +6,9 @@ from fastapi import HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.core.constants import QUESTION_DIFFICULTIES, SUBJECTS
+from app.core.constants import QUESTION_DIFFICULTIES, REVIEW_STATUSES, SUBJECTS
 from app.models.question import Question
-from app.rag import RetrievalQuery, get_retriever, load_dataset
+from app.rag import RetrievalQuery, get_retriever, is_expired, load_dataset
 from app.schemas.question import QuestionMeta, QuestionOut, SubjectMeta, TopicMeta
 
 logger = logging.getLogger("app")
@@ -40,6 +40,23 @@ def seed_questions(db: Session, path: Path) -> int:
         q.tags = rec.tags
         q.explanation = rec.explanation
         q.is_sample = rec.is_sample
+        q.domain = rec.domain
+        q.category = rec.category
+        q.syllabus_ref = rec.syllabus_ref
+        q.follow_up_seeds = rec.follow_up_seeds
+        q.source_refs = [s.model_dump() for s in rec.source_refs]
+        q.time_sensitive = rec.time_sensitive
+        q.valid_as_of = rec.valid_as_of
+        q.reviewed_by = rec.reviewed_by
+        q.reviewed_on = rec.reviewed_on
+        q.generated_with_ai = rec.generated_with_ai
+        # A time-sensitive question past its ~6-month expiry is treated as draft here even if the JSON
+        # file still says reviewed/verified -- a human has to re-check and bump valid_as_of before it
+        # counts as reviewed again; the source JSON is never auto-edited.
+        if rec.time_sensitive and is_expired(rec.valid_as_of):
+            q.review_status = "draft"
+        else:
+            q.review_status = rec.review_status
     db.commit()
     return len(records)
 
@@ -86,6 +103,7 @@ def get_meta(db: Session) -> QuestionMeta:
                 subject=subject,
                 count=len(qs),
                 difficulties={d: sum(1 for q in qs if q.difficulty == d) for d in QUESTION_DIFFICULTIES},
+                review_statuses={s: sum(1 for q in qs if q.review_status == s) for s in REVIEW_STATUSES},
                 topics=[TopicMeta(topic=t, count=c) for t, c in sorted(topic_counts.items())],
             )
         )

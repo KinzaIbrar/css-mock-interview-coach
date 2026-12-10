@@ -18,6 +18,56 @@ def test_seed_loads_every_record_with_all_fields(full_db_session):
         assert "objectives resolution" in q.keywords  # important_concepts
         assert len(q.evaluation_criteria) >= 2 and q.tags and q.explanation
         assert q.is_sample is True
+        # schema v2 fields (specs/dataset.md §3)
+        assert q.domain == "css"
+        assert q.category == "compulsory_subject"
+        assert q.syllabus_ref == "FPSC CE-2016+ syllabus — Pakistan Affairs"
+        assert q.review_status == "draft"
+        assert q.generated_with_ai is False
+        assert q.follow_up_seeds == [] and q.source_refs == []
+
+
+def test_seed_maps_every_v2_field(db_session, tmp_path):
+    f = tmp_path / "q.json"
+    item = good(
+        category="governance",
+        syllabus_ref="FPSC CE-2016+ syllabus — Pakistan Affairs §I",
+        follow_up_seeds=["Can you give an example?"],
+        source_refs=[{"title": "Constitution of Pakistan 1973", "publisher": "National Assembly"}],
+        review_status="verified",
+        reviewed_by="Ayesha",
+        reviewed_on="2026-12-01",
+        generated_with_ai=True,
+    )
+    f.write_text(json.dumps({"questions": [item]}), encoding="utf-8")
+    with db_session() as db:
+        seed_questions(db, f)
+        q = db.query(Question).filter_by(source_id="zz-001").one()
+        assert q.category == "governance"
+        assert q.syllabus_ref == "FPSC CE-2016+ syllabus — Pakistan Affairs §I"
+        assert q.follow_up_seeds == ["Can you give an example?"]
+        assert q.source_refs == [{"title": "Constitution of Pakistan 1973", "publisher": "National Assembly", "url": "", "page": "", "accessed": ""}]
+        assert q.review_status == "verified"
+        assert q.reviewed_by == "Ayesha" and q.reviewed_on == "2026-12-01"
+        assert q.generated_with_ai is True
+
+
+def test_expired_time_sensitive_row_downgrades_to_draft_at_seed_time(db_session, tmp_path):
+    f = tmp_path / "q.json"
+    item = good(
+        time_sensitive=True,
+        valid_as_of="2020-01-01",  # far more than 6 months old
+        review_status="reviewed",
+        reviewed_by="Ayesha",
+        reviewed_on="2020-01-01",
+    )
+    f.write_text(json.dumps({"questions": [item]}), encoding="utf-8")
+    with db_session() as db:
+        seed_questions(db, f)
+        q = db.query(Question).filter_by(source_id="zz-001").one()
+        # The JSON still says "reviewed" but the DB row is downgraded -- the source file is never
+        # auto-edited; a human has to re-check and bump valid_as_of.
+        assert q.review_status == "draft"
 
 
 def test_seed_is_idempotent(full_db_session):

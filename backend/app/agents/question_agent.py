@@ -14,10 +14,20 @@ class QuestionAgent:
     def __init__(self, db: Session):
         self.db = db
 
-    def candidates(self, subject: str, difficulty: str, topic: str | None) -> list[Question]:
+    def candidates(
+        self,
+        subject: str,
+        difficulty: str,
+        topic: str | None,
+        review_statuses: frozenset[str] | None = None,
+    ) -> list[Question]:
         result = get_retriever(self.db).search(
             RetrievalQuery(
-                subject=subject, topic=topic, difficulty=None if difficulty == "mixed" else difficulty, limit=None
+                subject=subject,
+                topic=topic,
+                difficulty=None if difficulty == "mixed" else difficulty,
+                review_statuses=review_statuses,
+                limit=None,
             )
         )
         return [sq.question for sq in result.items]

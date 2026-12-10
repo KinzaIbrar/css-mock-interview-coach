@@ -38,7 +38,7 @@ def file_db(tmp_path):
     Base.metadata.create_all(engine)
     Session = sessionmaker(bind=engine, autoflush=False, autocommit=False)
     with Session() as s:
-        seed_questions(s, settings.questions_path.parent / "questions")  # full curated dataset
+        seed_questions(s, settings.questions_path)  # full curated dataset
     yield Session
     engine.dispose()
 

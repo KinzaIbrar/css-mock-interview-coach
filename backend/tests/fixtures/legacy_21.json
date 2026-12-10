@@ -1,6 +1,6 @@
 {
  "meta": {
-  "note": "Frozen copy of the original 21-question Phase 3 sample set, used by the legacy tests."
+  "note": "Frozen copy of the original 21-question Phase 3 sample set, used by the legacy tests. Migrated to dataset schema v2 (category/syllabus_ref added) in Phase 2; every other field is unchanged."
  },
  "questions": [
   {
@@ -27,7 +27,9 @@
     "pakistan-affairs"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "compulsory_subject",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — Pakistan Affairs"
   },
   {
    "id": "pa-002",
@@ -55,7 +57,9 @@
     "pakistan-affairs"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "compulsory_subject",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — Pakistan Affairs"
   },
   {
    "id": "pa-003",
@@ -84,7 +88,9 @@
     "pakistan-affairs"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "compulsory_subject",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — Pakistan Affairs"
   },
   {
    "id": "ca-001",
@@ -112,7 +118,9 @@
     "current-affairs"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "compulsory_subject",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — Current Affairs"
   },
   {
    "id": "ca-002",
@@ -141,7 +149,9 @@
     "current-affairs"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "compulsory_subject",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — Current Affairs"
   },
   {
    "id": "ca-003",
@@ -170,7 +180,9 @@
     "current-affairs"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "compulsory_subject",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — Current Affairs"
   },
   {
    "id": "is-001",
@@ -197,7 +209,9 @@
     "islamic-studies"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "compulsory_subject",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies"
   },
   {
    "id": "is-002",
@@ -225,7 +239,9 @@
     "islamic-studies"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "compulsory_subject",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies"
   },
   {
    "id": "is-003",
@@ -254,7 +270,9 @@
     "islamic-studies"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "compulsory_subject",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies"
   },
   {
    "id": "gk-001",
@@ -281,7 +299,9 @@
     "general-knowledge"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "compulsory_subject",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability"
   },
   {
    "id": "gk-002",
@@ -309,7 +329,9 @@
     "general-knowledge"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "compulsory_subject",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability"
   },
   {
    "id": "gk-003",
@@ -338,7 +360,9 @@
     "general-knowledge"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "compulsory_subject",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — General Science & Ability"
   },
   {
    "id": "en-001",
@@ -364,7 +388,9 @@
     "english"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "compulsory_subject",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — English Essay / English (Precis & Composition)"
   },
   {
    "id": "en-002",
@@ -391,7 +417,9 @@
     "english"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "compulsory_subject",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — English Essay / English (Precis & Composition)"
   },
   {
    "id": "en-003",
@@ -419,7 +447,9 @@
     "english"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "compulsory_subject",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — English Essay / English (Precis & Composition)"
   },
   {
    "id": "ir-001",
@@ -446,7 +476,9 @@
     "international-relations"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "ir",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — International Relations"
   },
   {
    "id": "ir-002",
@@ -475,7 +507,9 @@
     "international-relations"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "ir",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — International Relations"
   },
   {
    "id": "ir-003",
@@ -504,7 +538,9 @@
     "international-relations"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "ir",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — International Relations"
   },
   {
    "id": "gc-001",
@@ -532,7 +568,9 @@
     "governance-and-constitutional-studies"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "governance",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — Pakistan Affairs §I / Constitution of Pakistan 1973"
   },
   {
    "id": "gc-002",
@@ -560,7 +598,9 @@
     "governance-and-constitutional-studies"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "governance",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — Pakistan Affairs §I / Constitution of Pakistan 1973"
   },
   {
    "id": "gc-003",
@@ -588,7 +628,9 @@
     "governance-and-constitutional-studies"
    ],
    "explanation": "Legacy fixture entry kept for regression tests.",
-   "is_sample": true
+   "is_sample": true,
+   "category": "governance",
+   "syllabus_ref": "FPSC CE-2016+ syllabus — Pakistan Affairs §I / Constitution of Pakistan 1973"
   }
  ]
 }

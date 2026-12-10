@@ -78,8 +78,8 @@ describe('Dashboard', () => {
 const meta: QuestionMeta = {
   total: 32, tags: [], notice: 'Sample question bank: unverified study aids.',
   subjects: [
-    { subject: 'English', count: 16, difficulties: { easy: 5, medium: 7, hard: 4 }, topics: [{ topic: 'Grammar', count: 6 }, { topic: 'Composition', count: 4 }] },
-    { subject: 'Islamic Studies', count: 16, difficulties: { easy: 5, medium: 6, hard: 5 }, topics: [{ topic: 'Seerah', count: 3 }] },
+    { subject: 'English', count: 16, difficulties: { easy: 5, medium: 7, hard: 4 }, review_statuses: {}, topics: [{ topic: 'Grammar', count: 6 }, { topic: 'Composition', count: 4 }] },
+    { subject: 'Islamic Studies', count: 16, difficulties: { easy: 5, medium: 6, hard: 5 }, review_statuses: {}, topics: [{ topic: 'Seerah', count: 3 }] },
   ],
 }
 
@@ -130,7 +130,7 @@ describe('InterviewSetup', () => {
   })
 
   it('starts the interview with the chosen settings and opens the room', async () => {
-    iv.startInterview.mockResolvedValue({ interview: interviewOut({ id: 42 }), question: { id: 1, subject: 'English', topic: 'Grammar', difficulty: 'easy', text: 'Q?' }, question_number: 1, total_questions: 3, notice: '', introduction_required: false, introduction_prompt: null, ai_availability: null })
+    iv.startInterview.mockResolvedValue({ interview: interviewOut({ id: 42 }), question: { id: 1, subject: 'English', topic: 'Grammar', difficulty: 'easy', text: 'Q?' }, question_number: 1, total_questions: 3, notice: '', introduction_required: false, introduction_prompt: null, contains_draft_questions: false, practice_drafts_notice: null, ai_availability: null })
     await open()
     await userEvent.selectOptions(screen.getByLabelText('Subject'), 'English')
     await userEvent.selectOptions(screen.getByLabelText('Topic (optional)'), 'Grammar')

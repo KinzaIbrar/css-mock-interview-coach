@@ -1,21 +1,37 @@
 """Curated question dataset: record schema, validation and loading.
 
-The dataset lives in `data/questions/*.json` (one file per subject) as
+The dataset lives in `data/domains/css/questions/*.json` (one file per subject) as
 `{"meta": {...}, "questions": [ {...}, ... ]}`. Validation is strict so that mistakes in hand-written
 content (typos in field names, duplicate ids, empty answers, invalid subjects) fail loudly at load time.
 
 Dataset field -> database column: id->source_id, question->text, expected_answer->reference_answer,
 important_concepts->keywords. The other fields keep their names.
+
+Schema v2 (specs/dataset.md §3) adds domain/category/syllabus_ref/follow_up_seeds/source_refs/
+time_sensitive/valid_as_of/review_status/reviewed_by/reviewed_on/generated_with_ai to the v1 record.
+Every v1 field is unchanged; a v1 file is not auto-upgraded by this module -- it must be migrated once
+(see `backend/scripts/migrate_dataset_v2.py`) so `review_status`, `category` etc. are real, reviewed values
+rather than guessed defaults every time the file is loaded.
 """
 
 import json
 import re
 from dataclasses import dataclass, field
+from datetime import date, datetime
 from pathlib import Path
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
-from app.core.constants import QUESTION_DIFFICULTIES, SUBJECTS
+from app.core.constants import (
+    CATEGORIES,
+    DOMAINS,
+    QUESTION_DIFFICULTIES,
+    REVIEW_STATUSES,
+    SUBJECT_RESTRICTED_CATEGORIES,
+    SUBJECTS,
+    SYLLABUS_REF_REQUIRED_CATEGORIES,
+    TIME_SENSITIVE_EXPIRY_DAYS,
+)
 
 ID_PATTERN = re.compile(r"^[a-z][a-z0-9]{1,5}-\d{3}$")  # e.g. pa-001
 NEAR_DUPLICATE_JACCARD = 0.85
@@ -30,10 +46,37 @@ class DatasetError(Exception):
         super().__init__(f"Question dataset is invalid ({len(errors)} problem(s)):\n- " + "\n- ".join(errors[:20]))
 
 
+class SourceRef(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    title: str = ""
+    publisher: str = ""
+    url: str = ""
+    page: str = ""
+    accessed: str = ""
+
+
+def is_expired(valid_as_of: str | None, today: date | None = None) -> bool:
+    """True once a time-sensitive record's `valid_as_of` is more than ~6 months old."""
+    if not valid_as_of:
+        return False
+    today = today or date.today()
+    as_of = datetime.strptime(valid_as_of, "%Y-%m-%d").date()
+    return (today - as_of).days > TIME_SENSITIVE_EXPIRY_DAYS
+
+
 class QuestionRecord(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
     id: str
+    # Schema v2 fields (specs/dataset.md §3). `domain`/`category` are declared before `subject` so
+    # that `subject`'s validator -- which needs to know `category` -- can see it via `info.data`
+    # (pydantic validates fields in declaration order): this keeps the subject/category check a
+    # FIELD-level validator, so it is still reported even when another field on the same record is
+    # also invalid (a model-level `model_validator(mode="after")` only runs once every field already
+    # validated cleanly, which would silently swallow this check whenever anything else is wrong).
+    domain: str = "css"
+    category: str
     question: str = Field(min_length=15)
     subject: str
     topic: str = Field(min_length=2)
@@ -45,18 +88,21 @@ class QuestionRecord(BaseModel):
     explanation: str = Field(min_length=20)
     is_sample: bool = True
 
+    syllabus_ref: str = ""
+    follow_up_seeds: list[str] = Field(default_factory=list)
+    source_refs: list[SourceRef] = Field(default_factory=list)
+    time_sensitive: bool = False
+    valid_as_of: str | None = None
+    review_status: str = "draft"
+    reviewed_by: str | None = None
+    reviewed_on: str | None = None
+    generated_with_ai: bool = False
+
     @field_validator("id")
     @classmethod
     def valid_id(cls, v: str) -> str:
         if not ID_PATTERN.match(v):
             raise ValueError("id must look like 'pa-001' (lowercase prefix, hyphen, 3 digits)")
-        return v
-
-    @field_validator("subject")
-    @classmethod
-    def valid_subject(cls, v: str) -> str:
-        if v not in SUBJECTS:
-            raise ValueError(f"unknown subject {v!r}")
         return v
 
     @field_validator("difficulty")
@@ -79,6 +125,8 @@ class QuestionRecord(BaseModel):
         cleaned = [s.strip() for s in v]
         if any(not s for s in cleaned):
             raise ValueError("entries must not be empty")
+        if any("|" in s for s in cleaned):
+            raise ValueError("entries must not contain '|' (reserved by the CSV review round-trip)")
         if len({s.lower() for s in cleaned}) != len(cleaned):
             raise ValueError("entries must be unique")
         return cleaned
@@ -87,6 +135,81 @@ class QuestionRecord(BaseModel):
     @classmethod
     def lower_tags(cls, v: list[str]) -> list[str]:
         return [t.lower() for t in v]
+
+    @field_validator("follow_up_seeds")
+    @classmethod
+    def clean_follow_up_seeds(cls, v: list[str]) -> list[str]:
+        cleaned = [s.strip() for s in v]
+        if any(not s for s in cleaned):
+            raise ValueError("follow_up_seeds entries must not be empty")
+        if any("|" in s for s in cleaned):
+            raise ValueError("follow_up_seeds entries must not contain '|' (reserved by the CSV review round-trip)")
+        if len({s.lower() for s in cleaned}) != len(cleaned):
+            raise ValueError("follow_up_seeds entries must be unique")
+        if len(cleaned) > 3:
+            raise ValueError("follow_up_seeds must have at most 3 entries")
+        return cleaned
+
+    @field_validator("domain")
+    @classmethod
+    def valid_domain(cls, v: str) -> str:
+        if v not in DOMAINS:
+            raise ValueError(f"domain must be one of {DOMAINS}")
+        return v
+
+    @field_validator("category")
+    @classmethod
+    def valid_category(cls, v: str) -> str:
+        if v not in CATEGORIES:
+            raise ValueError(f"category must be one of {CATEGORIES}")
+        return v
+
+    @field_validator("subject")
+    @classmethod
+    def valid_subject(cls, v: str, info) -> str:
+        if not v.strip():
+            raise ValueError("subject must not be blank")
+        category = info.data.get("category")
+        if category in SUBJECT_RESTRICTED_CATEGORIES and v not in SUBJECTS:
+            raise ValueError(f"subject must be one of {SUBJECTS} for category {category!r}")
+        return v
+
+    @field_validator("review_status")
+    @classmethod
+    def valid_review_status(cls, v: str) -> str:
+        if v not in REVIEW_STATUSES:
+            raise ValueError(f"review_status must be one of {REVIEW_STATUSES}")
+        return v
+
+    @field_validator("valid_as_of")
+    @classmethod
+    def valid_date_format(cls, v: str | None) -> str | None:
+        if v is None:
+            return v
+        try:
+            datetime.strptime(v, "%Y-%m-%d")
+        except ValueError as exc:
+            raise ValueError("valid_as_of must be an ISO date 'YYYY-MM-DD'") from exc
+        return v
+
+    @model_validator(mode="after")
+    def cross_field_rules(self) -> "QuestionRecord":
+        if self.category in SYLLABUS_REF_REQUIRED_CATEGORIES and not self.syllabus_ref.strip():
+            raise ValueError(f"syllabus_ref is required for category {self.category!r}")
+        if self.time_sensitive and not self.valid_as_of:
+            raise ValueError("valid_as_of is required when time_sensitive is true")
+        if self.review_status in ("reviewed", "verified"):
+            if not self.reviewed_by:
+                raise ValueError(f"reviewed_by is required when review_status is {self.review_status!r}")
+            if not self.reviewed_on:
+                raise ValueError(f"reviewed_on is required when review_status is {self.review_status!r}")
+        if self.review_status == "verified" and not any(
+            ref.title.strip() or ref.publisher.strip() or ref.url.strip() for ref in self.source_refs
+        ):
+            raise ValueError(
+                "verified questions require at least one source_ref with a title, publisher or url"
+            )
+        return self
 
 
 @dataclass
@@ -150,6 +273,13 @@ def validate_records(raw_items: list[dict]) -> ValidationReport:
             n = sum(1 for r in report.records if r.subject == subject and r.difficulty == diff)
             if n < MIN_QUESTIONS_PER_SUBJECT_DIFFICULTY:
                 report.warnings.append(f"{subject} / {diff}: only {n} question(s)")
+
+    for rec in report.records:
+        if rec.time_sensitive and is_expired(rec.valid_as_of):
+            report.warnings.append(
+                f"{rec.id}: time_sensitive and valid_as_of={rec.valid_as_of} is more than "
+                f"{TIME_SENSITIVE_EXPIRY_DAYS} days old -- needs re-review (treated as draft at seed time)"
+            )
     return report
 
 

@@ -55,7 +55,7 @@ describe('schemas', () => {
 
 describe('interview helpers', () => {
   const subject: SubjectMeta = {
-    subject: 'English', count: 16, difficulties: { easy: 5, medium: 7, hard: 4 },
+    subject: 'English', count: 16, difficulties: { easy: 5, medium: 7, hard: 4 }, review_statuses: {},
     topics: [{ topic: 'Grammar', count: 6 }],
   }
   it('computes available questions per choice', () => {

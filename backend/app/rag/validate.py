@@ -1,7 +1,7 @@
 """Command-line dataset checker.
 
     cd backend
-    .venv\Scripts\python -m app.rag.validate            # validates data/questions/
+    .venv\Scripts\python -m app.rag.validate            # validates data/domains/css/questions/
     .venv\Scripts\python -m app.rag.validate path.json  # a file or directory
 
 Exit code 0 = valid, 1 = invalid.
