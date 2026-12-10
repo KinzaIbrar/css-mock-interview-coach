@@ -673,6 +673,970 @@
       "is_sample": true,
       "generated_with_ai": false,
       "explanation": "Policy-analysis question: strong answers pair each challenge with a feasible reform."
+    },
+    {
+      "id": "pa-017",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Regional Diplomatic Realignment",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Pakistan and Changing Regional Apparatus\"",
+      "difficulty": "medium",
+      "question": "South Asia's balance of power has shifted considerably since the 2000s. How has Pakistan's regional diplomatic alignment changed in response, and what has driven that change?",
+      "expected_answer": "Key points: move from a narrowly India-centric regional posture toward a wider balancing act involving China, the Gulf states and Central Asia; CPEC and the China relationship as a structural anchor; growing Gulf engagement for investment, remittances and labour markets; a cyclical US relationship tied largely to Afghanistan; SAARC's near-paralysis pushing Pakistan toward ECO and SCO instead; and the risk of over-dependence on any single partner.",
+      "important_concepts": [
+        "regional balance of power",
+        "cpec",
+        "saarc paralysis",
+        "great-power balancing",
+        "gulf engagement"
+      ],
+      "evaluation_criteria": [
+        "names at least two concrete structural drivers, not just headlines",
+        "distinguishes short-term diplomatic swings from longer structural shifts"
+      ],
+      "follow_up_seeds": [
+        "How does CPEC specifically change Pakistan's bargaining position in the region?",
+        "Is SAARC's decline permanent, in your assessment?"
+      ],
+      "tags": [
+        "foreign-policy",
+        "regional-affairs",
+        "diplomacy"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests whether the candidate can tie Pakistan's shifting regional posture to concrete structural causes rather than reciting isolated headlines."
+    },
+    {
+      "id": "pa-018",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Nuclear Programme: Safety and International Concerns",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Nuclear Program of Pakistan, its Safety and Security; International Concerns\"",
+      "difficulty": "hard",
+      "question": "What safety and security safeguards does Pakistan maintain around its nuclear programme, and why do these specific measures matter to international observers?",
+      "expected_answer": "Key points: the National Command Authority as the civilian-military oversight body; the Strategic Plans Division's physical and personnel security regime; a declared policy of credible minimum deterrence and command-and-control centralisation to prevent unauthorised use; participation in international frameworks such as IAEA cooperation on safety (while remaining outside the NPT); and why outsiders focus on command-and-control robustness and non-state-actor access risk rather than the weapons themselves.",
+      "important_concepts": [
+        "national command authority",
+        "strategic plans division",
+        "credible minimum deterrence",
+        "command and control",
+        "non-proliferation"
+      ],
+      "evaluation_criteria": [
+        "names the actual institutional safeguards, not just 'Pakistan is careful'",
+        "explains why international concern centres on custody/control rather than capability alone"
+      ],
+      "follow_up_seeds": [
+        "Why has Pakistan chosen not to sign the NPT?",
+        "How does credible minimum deterrence differ from an arms race posture?"
+      ],
+      "tags": [
+        "nuclear-policy",
+        "national-security",
+        "foreign-policy"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests precise institutional knowledge of Pakistan's nuclear command structure, not vague reassurance language."
+    },
+    {
+      "id": "pa-019",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Regional Cooperation Organisations",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Regional Cooperation Organizations (SAARC,ECO,SCO) and the Role of Pakistan\"",
+      "difficulty": "medium",
+      "question": "Compare Pakistan's role and stake in SAARC, ECO and the SCO. Why has Pakistan invested more diplomatic energy in some of these than others in recent years?",
+      "expected_answer": "Key points: SAARC -- founding member, but effectively frozen by India-Pakistan tension since 2016, limiting its usefulness; ECO -- a founding member alongside Iran and Turkiye, framed around trade and connectivity among Muslim-majority and Central/West Asian states, with comparatively low India friction; SCO -- joined in 2017, valued for security cooperation, counter-terrorism dialogue and closer ties to China and Central Asia. Overall: Pakistan shifts energy toward forums where India does not have an effective veto.",
+      "important_concepts": [
+        "saarc",
+        "eco",
+        "shanghai cooperation organisation",
+        "regional connectivity",
+        "counter-terrorism cooperation"
+      ],
+      "evaluation_criteria": [
+        "correctly distinguishes the membership/purpose of each organisation",
+        "gives a reason for the differing levels of Pakistani investment, not just a description"
+      ],
+      "follow_up_seeds": [
+        "What would it take to revive SAARC as a functioning forum?"
+      ],
+      "tags": [
+        "regional-affairs",
+        "foreign-policy",
+        "multilateralism"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Checks whether the candidate can tell these three regional bodies apart and reason about Pakistan's strategic choices among them."
+    },
+    {
+      "id": "pa-020",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Civil-Military Relations",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Civil-Military Relations in Pakistan\"",
+      "difficulty": "hard",
+      "question": "Trace the broad pattern of civil-military relations in Pakistan since independence. What structural factors, in your view, keep tilting the balance toward the military?",
+      "expected_answer": "Key points: four direct military takeovers (1958, 1969, 1977, 1999) interspersed with civilian governments of varying strength; the military's outsized institutional coherence and resource base compared to often-fragmented civilian political parties; security-first state-building logic shaped by conflicts with India and the Afghan border; a security establishment with its own strong commercial and welfare-foundation interests; and periods of judicial validation of military intervention (e.g. the doctrine of necessity) that weakened constitutional constraints.",
+      "important_concepts": [
+        "military coups",
+        "institutional coherence",
+        "doctrine of necessity",
+        "civilian political fragmentation",
+        "security establishment"
+      ],
+      "evaluation_criteria": [
+        "names concrete historical episodes, not only a general claim of military dominance",
+        "identifies structural (not just personality-driven) causes"
+      ],
+      "follow_up_seeds": [
+        "Has the 18th Amendment meaningfully shifted this balance?",
+        "What would durable civilian oversight of the military actually require?"
+      ],
+      "tags": [
+        "civil-military-relations",
+        "political-history",
+        "governance"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests structural, historically grounded analysis of a core and recurring CSS theme, not a one-line opinion."
+    },
+    {
+      "id": "pa-021",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Non-Traditional Security Threats",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Non-Traditional Security Threats in Pakistan: Role of Non-State Actors\"",
+      "difficulty": "hard",
+      "question": "What are Pakistan's main non-traditional security threats, and how does the role of non-state actors distinguish these from conventional military threats?",
+      "expected_answer": "Key points: non-traditional threats include terrorism/militancy, sectarian violence, water and food insecurity, climate-driven disasters, and economic/financial vulnerability; non-state actors (militant networks, sectarian outfits, criminal/smuggling networks) operate across porous borders and within society itself, so they cannot be deterred the way a state military can; this requires a different toolkit -- intelligence-led policing, de-radicalisation, border and madrassa-sector reform, and civilian institution-building rather than conventional defence.",
+      "important_concepts": [
+        "non-state actors",
+        "militancy",
+        "human security",
+        "counter-terrorism policy",
+        "deterrence limits"
+      ],
+      "evaluation_criteria": [
+        "clearly distinguishes non-traditional from conventional/state-based threats",
+        "names at least two policy tools suited specifically to non-state threats"
+      ],
+      "follow_up_seeds": [
+        "Why is deterrence theory a poor fit for non-state militant threats?"
+      ],
+      "tags": [
+        "national-security",
+        "counter-terrorism",
+        "governance"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests conceptual clarity on why non-state threats demand different state responses than inter-state military threats."
+    },
+    {
+      "id": "pa-022",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Pakistan's Regional Role",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Pakistan's Role in the Region\"",
+      "difficulty": "medium",
+      "question": "What roles has Pakistan played in regional affairs beyond bilateral relations with India -- for example as a mediator, a transit corridor, or a security partner?",
+      "expected_answer": "Key points: a long-standing role in Afghan peace efforts given geographic and historical ties; positioning itself as a trade and energy transit corridor between Central Asia, China and the Arabian Sea (CPEC, TAPI gas pipeline ambitions); a security partner to Gulf states through military training and personnel exchanges; and periodic mediation attempts between other regional and Muslim-majority states, with mixed and often limited success.",
+      "important_concepts": [
+        "transit corridor",
+        "afghan peace process",
+        "tapi pipeline",
+        "gulf security ties",
+        "regional mediation"
+      ],
+      "evaluation_criteria": [
+        "gives concrete examples of each role claimed, not vague assertions",
+        "acknowledges where Pakistan's regional role has had limited success"
+      ],
+      "follow_up_seeds": [
+        "Why has the TAPI pipeline project stalled repeatedly?"
+      ],
+      "tags": [
+        "regional-affairs",
+        "foreign-policy"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests whether the candidate can move past India-Pakistan framing to discuss Pakistan's other regional functions."
+    },
+    {
+      "id": "pa-023",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "The Palestine Issue",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"The Palestine Issue\"",
+      "difficulty": "easy",
+      "question": "What has been Pakistan's consistent official position on the Palestine issue, and on what grounds does Pakistan base that position?",
+      "expected_answer": "Key points: Pakistan has consistently supported the Palestinian cause and a two-state solution based on pre-1967 borders with East Jerusalem as the Palestinian capital; this position rests on the OIC consensus, broad domestic public and religious sentiment, and solidarity with the Muslim world; Pakistan does not have diplomatic relations with Israel, tying this stance to a long-standing non-recognition policy predating most other Muslim-majority states' positions.",
+      "important_concepts": [
+        "two-state solution",
+        "oic consensus",
+        "non-recognition of israel",
+        "pre-1967 borders"
+      ],
+      "evaluation_criteria": [
+        "states Pakistan's actual position accurately, not a generic 'supports Palestine'",
+        "gives at least one concrete basis for the position"
+      ],
+      "follow_up_seeds": [
+        "Has Pakistan's position shifted at all given other Muslim-majority states normalising ties with Israel?"
+      ],
+      "tags": [
+        "foreign-policy",
+        "middle-east"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests factual accuracy on a long-standing and frequently asked foreign-policy stance."
+    },
+    {
+      "id": "pa-024",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Changing Security Dynamics",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Changing Security Dynamics for Pakistan: Challenges to National Security of Pakistan\"",
+      "difficulty": "hard",
+      "question": "How has the definition of 'national security' broadened for Pakistan beyond purely military terms, and what new challenges does that broader definition bring into scope?",
+      "expected_answer": "Key points: a shift from a narrowly military/territorial conception toward a 'comprehensive national security' framing that explicitly includes economic security, water and food security, human development, and internal cohesion; this brings challenges like chronic balance-of-payments crises, climate-driven water stress, and internal militancy into the same policy conversation as border defence; it also means security planning now has to coordinate across economic, foreign and interior ministries rather than sitting solely with defence.",
+      "important_concepts": [
+        "comprehensive national security",
+        "economic security",
+        "water security",
+        "inter-ministerial coordination"
+      ],
+      "evaluation_criteria": [
+        "explains the conceptual shift, not just a list of problems",
+        "names at least one concrete non-military security challenge"
+      ],
+      "follow_up_seeds": [
+        "What would an economic-security-first national security policy actually change in practice?"
+      ],
+      "tags": [
+        "national-security",
+        "governance",
+        "policy"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests understanding of Pakistan's own stated shift toward a comprehensive national security doctrine."
+    },
+    {
+      "id": "pa-025",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Political Evolution Since 1971",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Political Evolution Since 1971\"",
+      "difficulty": "medium",
+      "question": "How has Pakistan's political system evolved in the period since the 1971 separation of East Pakistan, and what were the major turning points?",
+      "expected_answer": "Key points: the 1973 Constitution as the post-1971 settlement; Bhutto's civilian government followed by the 1977 Zia coup and over a decade of military rule with Islamisation measures; a fragile democratic decade in the 1990s marked by repeated dismissals of elected governments; the 1999 Musharraf coup; a return to civilian rule after 2008 with, notably, the first peaceful transfer of power between two full elected civilian terms in 2013 and again in 2018; and the 18th Amendment (2010) as a key structural rebalancing toward parliament and the provinces.",
+      "important_concepts": [
+        "1973 constitution",
+        "zia era",
+        "18th amendment",
+        "peaceful civilian transitions",
+        "democratic consolidation"
+      ],
+      "evaluation_criteria": [
+        "sequences the major turning points roughly correctly",
+        "names the 18th Amendment or an equivalent structural reform as a turning point, not just coups"
+      ],
+      "follow_up_seeds": [
+        "Why is the 18th Amendment considered the most significant structural change in this period?"
+      ],
+      "tags": [
+        "political-history",
+        "constitutional-history"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests command of the post-1971 political timeline and its major structural turning points, not just a list of coups."
+    },
+    {
+      "id": "pa-026",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Pakistan and the US War on Terror",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Pakistan and US War on Terror\"",
+      "difficulty": "medium",
+      "question": "What role did Pakistan play in the US-led 'War on Terror' after 2001, and what were the main costs and benefits of that role for Pakistan itself?",
+      "expected_answer": "Key points: Pakistan became a frontline logistics and intelligence partner for US operations in Afghanistan after 2001, receiving substantial military and economic aid in return; benefits included aid flows, debt relief and a renewed US relationship after the 1990s sanctions era; costs included a sharp rise in domestic militancy and blowback (including the TTP insurgency), large-scale internal displacement from military operations in the tribal areas, and lasting strain on US-Pakistan trust over differing views of the Afghan Taliban.",
+      "important_concepts": [
+        "frontline ally",
+        "ttp insurgency",
+        "internal displacement",
+        "us-pakistan aid relationship",
+        "trust deficit"
+      ],
+      "evaluation_criteria": [
+        "gives both a benefit and a cost, not a one-sided account",
+        "names a concrete consequence such as TTP militancy or displacement"
+      ],
+      "follow_up_seeds": [
+        "Why did the US-Pakistan trust deficit widen even while they were formal allies?"
+      ],
+      "tags": [
+        "foreign-policy",
+        "counter-terrorism",
+        "pakistan-us-relations"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests balanced understanding of a historically central and double-edged episode in Pakistan's foreign relations."
+    },
+    {
+      "id": "pa-027",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Foreign Policy Since 9/11",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Foreign Policy of Pakistan Post 9/11\"",
+      "difficulty": "medium",
+      "question": "In what ways did 9/11 force a reorientation of Pakistan's foreign policy, and how durable has that reorientation proven to be?",
+      "expected_answer": "Key points: an abrupt policy reversal -- from the Taliban's chief external backer to a US coalition partner -- announced within days of 9/11 under General Musharraf; a short-term surge in US military and economic engagement; a longer-term, only partial reorientation, since Pakistan continued to hedge its Afghan policy throughout the 2000s and 2010s; and a gradual re-diversification toward China and the Gulf once the US relationship cooled after roughly 2011.",
+      "important_concepts": [
+        "policy reversal",
+        "musharraf era",
+        "hedging strategy",
+        "us-pakistan alliance",
+        "strategic re-diversification"
+      ],
+      "evaluation_criteria": [
+        "identifies the specific reversal, not just 'Pakistan supported the US'",
+        "comments on how durable or partial the reorientation actually was"
+      ],
+      "follow_up_seeds": [
+        "What evidence suggests Pakistan continued to hedge on Afghanistan even as a US ally?"
+      ],
+      "tags": [
+        "foreign-policy",
+        "pakistan-us-relations"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests whether the candidate can separate the immediate 9/11 policy reversal from its longer, more ambiguous aftermath."
+    },
+    {
+      "id": "pa-028",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Evolution of Democratic Institutions",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Evolution of Democratic System in Pakistan\"",
+      "difficulty": "medium",
+      "question": "What have been the biggest institutional obstacles to democratic consolidation in Pakistan, and which reforms have had the most impact so far?",
+      "expected_answer": "Key points: recurring obstacles include weak intra-party democracy, a judiciary historically willing to validate extra-constitutional interventions, an Election Commission that long lacked full independence, and the military's persistent role as an informal veto player; reforms with real impact include the 18th Amendment's devolution of powers, stronger Election Commission independence after the 2017 Elections Act, and the normalisation of two consecutive full civilian terms (2013, 2018) despite continued friction.",
+      "important_concepts": [
+        "intra-party democracy",
+        "election commission independence",
+        "18th amendment",
+        "judicial validation of coups"
+      ],
+      "evaluation_criteria": [
+        "names concrete obstacles, not a vague 'lack of democracy'",
+        "credits at least one specific reform with measurable impact"
+      ],
+      "follow_up_seeds": [
+        "Why does intra-party democracy matter for national-level democratic consolidation?"
+      ],
+      "tags": [
+        "governance",
+        "democratic-consolidation",
+        "constitutional-history"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests ability to name specific institutional obstacles and reforms rather than offering generalities about 'weak democracy'."
+    },
+    {
+      "id": "pa-029",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Ethnic Issues and National Integration",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Ethnic Issues and National Integration\"",
+      "difficulty": "medium",
+      "question": "What have been Pakistan's main ethnic/regional integration challenges, and what policy approaches have been tried to address them?",
+      "expected_answer": "Key points: major fault lines have included Bengali grievances that culminated in 1971, recurring Baloch nationalist movements over resource-sharing and autonomy, Sindhi and Pashtun regionalist politics, and urban-rural/ethnic tension in Karachi; approaches tried include provincial autonomy through the 18th Amendment, the NFC Award formula for resource distribution, and periodic development packages for underdeveloped regions, alongside heavier security-first responses in Balochistan that have had mixed results.",
+      "important_concepts": [
+        "baloch nationalism",
+        "18th amendment autonomy",
+        "nfc award",
+        "ethnic fault lines",
+        "security-first response"
+      ],
+      "evaluation_criteria": [
+        "names at least two distinct ethnic/regional fault lines accurately",
+        "distinguishes a political/fiscal response (NFC, autonomy) from a security response"
+      ],
+      "follow_up_seeds": [
+        "Why has the NFC Award formula been politically contentious among the provinces?"
+      ],
+      "tags": [
+        "governance",
+        "federalism",
+        "political-history"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests whether the candidate can name real fault lines and policy responses rather than treating 'ethnic issues' as a single undifferentiated problem."
+    },
+    {
+      "id": "pa-030",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Hydro Politics and Water Issues",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Hydro Politics ; Water Issues in Domestic and Regional Context\"",
+      "difficulty": "medium",
+      "question": "What are Pakistan's main water-sharing disputes, both between its own provinces and with India, and why do they remain hard to resolve?",
+      "expected_answer": "Key points: domestically, the long-running dispute between Punjab and Sindh over Indus water allocation under the 1991 Water Apportionment Accord, and provincial objections to new dams; regionally, disputes with India over the Indus Waters Treaty's interpretation, particularly regarding run-of-the-river hydropower projects like Kishanganga and Ratle; resolution is hard because water is tied to agriculture-dependent livelihoods and provincial political trust, and because the IWT's dispute-resolution mechanisms (Neutral Expert, Court of Arbitration) move slowly.",
+      "important_concepts": [
+        "indus waters treaty",
+        "water apportionment accord 1991",
+        "inter-provincial water disputes",
+        "run-of-the-river projects"
+      ],
+      "evaluation_criteria": [
+        "distinguishes the domestic inter-provincial dispute from the India dispute",
+        "names a specific mechanism or project rather than speaking only in generalities"
+      ],
+      "follow_up_seeds": [
+        "What does the Indus Waters Treaty actually allow India to build on the western rivers?"
+      ],
+      "tags": [
+        "water-policy",
+        "federalism",
+        "pakistan-india-relations"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests the ability to separate two distinct water disputes (inter-provincial and international) that candidates often conflate."
+    },
+    {
+      "id": "pa-031",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Pakistan's National Interest",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Pakistan's National Interest\"",
+      "difficulty": "easy",
+      "question": "How would you summarise Pakistan's core national interests, and which institution is formally responsible for defining national security priorities?",
+      "expected_answer": "Key points: core interests commonly cited include territorial integrity and sovereignty, economic stability and growth, internal security/social cohesion, and a stable external environment (especially with India and Afghanistan); Pakistan's National Security Committee, chaired by the Prime Minister and including top civilian and military leadership, is the formal body tasked with articulating national security priorities, most visibly through the National Security Policy published in 2022.",
+      "important_concepts": [
+        "territorial integrity",
+        "economic security",
+        "national security committee",
+        "national security policy"
+      ],
+      "evaluation_criteria": [
+        "lists at least two distinct categories of national interest, not just 'defence'",
+        "correctly names the formal institutional body involved"
+      ],
+      "follow_up_seeds": [
+        "What did the 2022 National Security Policy add that was new compared to earlier doctrine?"
+      ],
+      "tags": [
+        "national-security",
+        "governance"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests basic but precise knowledge of how national interest is formally defined and by whom, not just a personal opinion."
+    },
+    {
+      "id": "pa-032",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Challenges to Sovereignty",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Challenges to Sovereignty\"",
+      "difficulty": "hard",
+      "question": "In what distinct ways has Pakistan's sovereignty been challenged -- territorially, economically and diplomatically -- and how do these different challenges interact?",
+      "expected_answer": "Key points: territorially, cross-border militancy and drone/air-space violations near the Afghan border; economically, heavy reliance on IMF programmes and external debt that constrains independent policy choices; diplomatically, pressure from great-power rivalries (US-China) forcing difficult balancing acts; these interact because economic dependence can translate into diplomatic leverage for creditors, and because weak internal security invites external actors to justify cross-border action, compounding the sovereignty pressure from multiple directions.",
+      "important_concepts": [
+        "territorial sovereignty",
+        "economic sovereignty",
+        "imf conditionality",
+        "great-power rivalry",
+        "cross-border militancy"
+      ],
+      "evaluation_criteria": [
+        "identifies sovereignty challenges in more than one dimension (not only military)",
+        "explains at least one way the different dimensions reinforce each other"
+      ],
+      "follow_up_seeds": [
+        "How does IMF conditionality specifically constrain Pakistan's policy sovereignty?"
+      ],
+      "tags": [
+        "national-security",
+        "foreign-policy",
+        "economic-policy"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests whether the candidate sees sovereignty as a multi-dimensional concept rather than purely a territorial/military one."
+    },
+    {
+      "id": "pa-033",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Energy Problems and Their Effects",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Pakistan's Energy Problems and their Effects\"",
+      "difficulty": "easy",
+      "question": "What are the main structural problems in Pakistan's energy sector, and what economic effects do they produce?",
+      "expected_answer": "Key points: a heavy reliance on imported fuel exposing the sector to exchange-rate and oil-price shocks; chronic circular debt building up across generation, distribution and government subsidies; high transmission and distribution losses; and an underused mix of cheaper domestic resources (hydro, Thar coal, renewables) relative to costlier imported-fuel generation; effects include frequent load-shedding, high electricity tariffs that hurt industrial competitiveness, and recurring strain on the federal budget from subsidy payments.",
+      "important_concepts": [
+        "circular debt",
+        "import dependence",
+        "transmission losses",
+        "load-shedding",
+        "energy mix"
+      ],
+      "evaluation_criteria": [
+        "names circular debt or an equivalent structural cause, not just 'shortage of electricity'",
+        "connects the structural problem to a concrete economic effect"
+      ],
+      "follow_up_seeds": [
+        "Why does circular debt keep recurring even after repeated government settlements?"
+      ],
+      "tags": [
+        "energy-policy",
+        "economic-policy"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests whether the candidate understands the structural causes behind Pakistan's energy crisis, not just its visible symptom (load-shedding)."
+    },
+    {
+      "id": "pa-034",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Relations with Neighbours Excluding India",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Pakistan's Relations with Neighbors excluding India\"",
+      "difficulty": "easy",
+      "question": "Beyond India, what are the defining features of Pakistan's relationships with its other neighbours -- Afghanistan, Iran and China?",
+      "expected_answer": "Key points: Afghanistan -- deep ethnic/trade ties but a historically unresolved border (the Durand Line) and recurring friction over militant safe havens; Iran -- a long border with shared Baloch populations, periodic cross-border security incidents, and economic ties constrained by sanctions on Iran; China -- the closest and most stable of the three, anchored by CPEC, defence cooperation and consistent diplomatic backing on contested issues.",
+      "important_concepts": [
+        "durand line",
+        "pakistan-iran border",
+        "cpec",
+        "pakistan-china relationship",
+        "sanctions impact"
+      ],
+      "evaluation_criteria": [
+        "addresses all three named neighbours, not just one",
+        "names a specific point of friction or cooperation for each"
+      ],
+      "follow_up_seeds": [
+        "Why has the Durand Line remained a point of dispute between Pakistan and Afghanistan?"
+      ],
+      "tags": [
+        "foreign-policy",
+        "regional-affairs"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests breadth -- whether the candidate can speak concretely about more than one of Pakistan's land neighbours besides India."
+    },
+    {
+      "id": "pa-035",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Pakistan-India Relations Since 1947",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Pakistan and India Relations Since 1947\"",
+      "difficulty": "hard",
+      "question": "Trace the major phases of Pakistan-India relations since 1947. What, in your assessment, has most consistently prevented normalisation?",
+      "expected_answer": "Key points: major phases include the 1947-48 and 1965 wars, the 1971 war and loss of East Pakistan, the 1972 Simla Agreement framework, the 1998 nuclear tests and subsequent deterrence stability debates, the 1999 Kargil conflict, the 2003 ceasefire and 2004-08 composite dialogue, and renewed crises after 2016 (Pathankot, Uri, Balakot) culminating in the 2019 Article 370 move on Kashmir; the most consistent obstacle is the unresolved Kashmir dispute, which repeatedly derails otherwise promising dialogue phases.",
+      "important_concepts": [
+        "kashmir dispute",
+        "simla agreement",
+        "composite dialogue",
+        "nuclear deterrence stability",
+        "recurring crises"
+      ],
+      "evaluation_criteria": [
+        "sequences at least four major phases/events correctly",
+        "gives a reasoned, specific answer for what prevents normalisation, not just 'tension'"
+      ],
+      "follow_up_seeds": [
+        "Why did the 2003-08 composite dialogue ultimately fail to produce a lasting settlement?"
+      ],
+      "tags": [
+        "pakistan-india-relations",
+        "political-history",
+        "kashmir"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests command of a long, exam-favourite timeline and the ability to identify a genuine root cause rather than restating 'tensions exist'."
+    },
+    {
+      "id": "pa-036",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "The Kashmir Issue",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"The Kashmir Issue\"",
+      "difficulty": "easy",
+      "question": "What is Pakistan's official position on the Kashmir dispute, and on which international instruments does it base that position?",
+      "expected_answer": "Key points: Pakistan's official position calls for a resolution in accordance with the UN Security Council resolutions of 1948-49 calling for a plebiscite to determine Kashmiri self-determination; Pakistan considers Kashmir a disputed territory, not settled Indian territory, and has repeatedly raised India's 2019 revocation of Article 370 as unilaterally altering the status quo; Pakistan frames the issue primarily around the right of Kashmiris to self-determination rather than purely a territorial claim between the two states.",
+      "important_concepts": [
+        "un security council resolutions",
+        "plebiscite",
+        "self-determination",
+        "article 370 revocation"
+      ],
+      "evaluation_criteria": [
+        "correctly names the UN resolutions/plebiscite basis for Pakistan's position",
+        "distinguishes the self-determination framing from a simple territorial claim"
+      ],
+      "follow_up_seeds": [
+        "Why does Pakistan frame Kashmir around self-determination rather than a bilateral territorial dispute?"
+      ],
+      "tags": [
+        "kashmir",
+        "pakistan-india-relations",
+        "foreign-policy"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests precise knowledge of the official basis of Pakistan's Kashmir position, a frequently asked and frequently answered vaguely topic."
+    },
+    {
+      "id": "pa-037",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Afghanistan Since 1979",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"The war in Afghanistan since 1979 and its impact on, and challenges to Pakistan in the Post 2014 era.\"",
+      "difficulty": "medium",
+      "question": "How has the long war in Afghanistan since 1979 shaped Pakistan, and what specific challenges has the post-2014 (post-NATO-drawdown) period brought?",
+      "expected_answer": "Key points: the 1979-89 Soviet-Afghan war drew Pakistan into hosting millions of refugees and backing mujahideen factions, embedding militant networks in its border regions; the 1990s civil war and Taliban rise deepened those ties; the post-2001 US-led war made Pakistan a frontline state again; after the 2014 NATO drawdown and especially the 2021 Taliban return to power, Pakistan has faced a resurgent TTP operating from Afghan soil, a renewed refugee-return/ repatriation challenge, and a strained relationship with a Taliban government it once backed but can no longer fully control.",
+      "important_concepts": [
+        "soviet-afghan war",
+        "refugee hosting",
+        "ttp resurgence",
+        "taliban relationship",
+        "post-nato drawdown"
+      ],
+      "evaluation_criteria": [
+        "connects the decades-long history to the specific post-2014/post-2021 challenges",
+        "names TTP resurgence or an equivalent concrete post-2014 consequence"
+      ],
+      "follow_up_seeds": [
+        "Why has the Afghan Taliban's return to power complicated rather than resolved Pakistan's TTP problem?"
+      ],
+      "tags": [
+        "afghanistan",
+        "counter-terrorism",
+        "foreign-policy"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests the ability to link a long historical relationship to its most recent, concrete policy consequences rather than stopping at the 1980s."
+    },
+    {
+      "id": "pa-038",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Proxy Wars and External Elements",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Proxy Wars: Role of External Elements\"",
+      "difficulty": "medium",
+      "question": "What does it mean to describe some of Pakistan's internal conflicts as 'proxy wars', and what evidence is typically cited for external involvement?",
+      "expected_answer": "Key points: a 'proxy war' framing describes internal militancy (e.g. in Balochistan or the former tribal areas) as partly sustained by external state or non-state sponsors pursuing their own rivalries through local actors rather than direct confrontation; evidence typically cited includes captured weapons/funding of foreign origin, intelligence assessments, and the timing of unrest coinciding with regional diplomatic tensions; this framing is contested and evidence quality varies, so a careful answer should flag that claims are often disputed rather than treating every allegation as proven fact.",
+      "important_concepts": [
+        "proxy conflict",
+        "external sponsorship",
+        "balochistan insurgency",
+        "contested evidence"
+      ],
+      "evaluation_criteria": [
+        "explains the proxy-war concept accurately, not just 'other countries are involved'",
+        "notes that evidence for specific external-involvement claims is often contested"
+      ],
+      "follow_up_seeds": [
+        "Why is it often hard to verify specific claims of external state sponsorship in these conflicts?"
+      ],
+      "tags": [
+        "national-security",
+        "balochistan",
+        "foreign-policy"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests conceptual care: whether the candidate can discuss proxy-war claims analytically rather than asserting unverified allegations as settled fact."
+    },
+    {
+      "id": "pa-039",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Recent Economic Conditions and the Budget Cycle",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Economic Conditions of Pakistan, the Most Recent Economic Survey, the Previous and Current Budgets, and the Problems and Performance of Major Sectors of Economy.\"",
+      "difficulty": "easy",
+      "question": "How should a candidate approach a question on 'Pakistan's current economic conditions' in the viva, given that these figures change every year?",
+      "expected_answer": "Key points: structure the answer around the recurring framework (growth, inflation, fiscal deficit, current-account balance, reserves, IMF programme status) rather than memorising one year's exact figures; explicitly state which year's Economic Survey and Budget the answer is based on, since boards expect candidates to reference the most recent official survey/budget available at interview time; acknowledge sectoral performance (agriculture, industry, services) separately rather than giving one aggregate number; and flag that specific figures should be checked against the latest Ministry of Finance Economic Survey before the actual interview.",
+      "important_concepts": [
+        "economic survey of pakistan",
+        "federal budget cycle",
+        "fiscal deficit",
+        "current account balance",
+        "sectoral performance"
+      ],
+      "evaluation_criteria": [
+        "names the correct recurring framework/indicators rather than guessing numbers",
+        "explicitly acknowledges that exact figures must be checked against the latest official survey"
+      ],
+      "follow_up_seeds": [
+        "Where would you look to find the latest official Economic Survey figures before your interview?"
+      ],
+      "tags": [
+        "economy",
+        "current-affairs",
+        "budget"
+      ],
+      "source_refs": [],
+      "time_sensitive": true,
+      "valid_as_of": "2026-12-10",
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests exam strategy for a structurally recurring, year-sensitive topic rather than asking the candidate to guess at specific figures."
+    },
+    {
+      "id": "pa-040",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Recent Constitutional and Legal Debates",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"The Recent Constitutional and Legal Debates, the Latest Constitutional Amendments and Important Legislations, Legal Cases and the Role of Higher Courts.\"",
+      "difficulty": "easy",
+      "question": "How should a candidate prepare to discuss 'recent constitutional amendments and important court cases' for the Pakistan Affairs viva?",
+      "expected_answer": "Key points: focus preparation on the recurring structural themes -- the balance of power between parliament and the judiciary, provincial autonomy questions tied to the 18th Amendment, and the superior courts' evolving role in politically sensitive cases -- rather than trying to memorise every amendment number; identify and be ready to name whichever amendment and landmark case are most recent at interview time, with their core holding in one or two sentences; and be explicit that specific recent amendments/cases should be verified against the latest National Assembly and Supreme Court records before the interview, since this area changes frequently.",
+      "important_concepts": [
+        "constitutional amendments",
+        "judicial role",
+        "parliament-judiciary balance",
+        "landmark cases",
+        "provincial autonomy"
+      ],
+      "evaluation_criteria": [
+        "names the recurring structural themes rather than only isolated case names",
+        "explicitly notes the need to verify the latest specific amendment/case before the interview"
+      ],
+      "follow_up_seeds": [
+        "Why does the balance between parliament and the judiciary keep resurfacing as a live constitutional debate?"
+      ],
+      "tags": [
+        "constitutional-law",
+        "current-affairs",
+        "judiciary"
+      ],
+      "source_refs": [],
+      "time_sensitive": true,
+      "valid_as_of": "2026-12-10",
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests preparation strategy for a deliberately open-ended, year-sensitive topic rather than requiring the candidate to recite unverified case details."
+    },
+    {
+      "id": "pa-041",
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Pakistan Affairs",
+      "topic": "Prevailing Social Problems",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"The Prevailing Social Problems of Pakistan and the Strategies to Deal with Them, Poverty, Education, Health and Sanitation.\"",
+      "difficulty": "easy",
+      "question": "What are Pakistan's most persistent social-development problems, and what broad strategies are generally proposed to address them?",
+      "expected_answer": "Key points: persistent problems include high multidimensional poverty rates, low education enrolment and learning outcomes (especially for girls and in rural areas), weak primary healthcare access, and inadequate water/sanitation infrastructure in both rural and urban informal settlements; commonly proposed strategies include targeted cash-transfer and social safety-net programmes, provincial devolution of service delivery under the 18th Amendment, public-private partnerships in health and education, and donor-supported sanitation and nutrition programmes, though implementation capacity is widely cited as the main bottleneck.",
+      "important_concepts": [
+        "multidimensional poverty",
+        "education access",
+        "primary healthcare",
+        "social safety nets",
+        "implementation capacity"
+      ],
+      "evaluation_criteria": [
+        "names at least three distinct social-development problem areas",
+        "connects at least one problem to a specific strategy rather than listing generic 'more funding needed'"
+      ],
+      "follow_up_seeds": [
+        "Why is implementation capacity, rather than funding alone, often the binding constraint on these strategies?"
+      ],
+      "tags": [
+        "social-policy",
+        "development",
+        "governance"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "is_sample": true,
+      "generated_with_ai": true,
+      "explanation": "Tests whether the candidate can move beyond naming problems to connecting them with concrete, commonly proposed policy strategies."
     }
   ]
 }

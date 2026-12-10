@@ -107,8 +107,8 @@ def test_a_400_for_too_few_questions_does_not_consume_an_interview_slot(client, 
 
 def test_answers_per_minute_limit_fires_at_the_real_configured_default(full_client, monkeypatch):
     """Not the generous conftest test override (1000): restores the production default (10/min) and proves
-    the 429 + Retry-After contract actually fires there, using the real curated dataset (16 Pakistan Affairs
-    questions) so a single interview can hold enough questions to reach the cap."""
+    the 429 + Retry-After contract actually fires there, using the real curated dataset (41 Pakistan
+    Affairs questions as of Phase 3 batch 1) so a single interview can hold enough questions to reach the cap."""
     monkeypatch.setattr(settings, "max_answers_per_minute", DEFAULT_ANSWERS_PER_MINUTE)
     headers = auth(register(full_client, "default-rate@example.com", "Default Rate"))
     s = start(full_client, headers, n=DEFAULT_ANSWERS_PER_MINUTE + 1)
