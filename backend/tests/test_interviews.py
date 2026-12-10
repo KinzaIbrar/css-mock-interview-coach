@@ -1,6 +1,8 @@
 import pytest
 
+from app.agents import runtime
 from tests.conftest import GOOD_ANSWER, run_full_interview, start
+from tests.fakes import FakeProvider
 
 
 def test_start_creates_interview_with_first_question(client, user_a):
@@ -12,6 +14,36 @@ def test_start_creates_interview_with_first_question(client, user_a):
     assert q["subject"] == "Pakistan Affairs"
     # the reference answer / keywords must never be shown during the interview
     assert "reference_answer" not in q and "keywords" not in q
+
+
+def test_start_reports_ai_availability_none_when_unconfigured(client, user_a):
+    """No provider at all (the default in tests) is the separately-labelled dev-mode case, not the
+    quota/rate-limit signal this flag is for -- it must stay None, not False."""
+    s = start(client, user_a, n=1)
+    assert s["ai_availability"] is None
+
+
+def test_start_always_succeeds_even_when_gemini_quota_is_exhausted(client, user_a, monkeypatch):
+    """backend.md §3: starting an interview is never blocked by Gemini's quota state -- it always
+    succeeds, and instead reports the real availability so the frontend can warn the user up front."""
+
+    class _QuotaExhaustedProvider(FakeProvider):
+        def status(self):
+            return {"available": False, "reason": "quota_exhausted", "retry_after_seconds": 120}
+
+    monkeypatch.setattr(runtime, "get_provider", lambda: _QuotaExhaustedProvider())
+    s = start(client, user_a, n=1)
+    assert s["ai_availability"] == {"available": False, "reason": "quota_exhausted", "retry_after_seconds": 120}
+
+
+def test_start_reports_ai_available_true_when_provider_is_healthy(client, user_a, monkeypatch):
+    class _HealthyProvider(FakeProvider):
+        def status(self):
+            return {"available": True, "reason": None, "retry_after_seconds": None}
+
+    monkeypatch.setattr(runtime, "get_provider", lambda: _HealthyProvider())
+    s = start(client, user_a, n=1)
+    assert s["ai_availability"] == {"available": True, "reason": None, "retry_after_seconds": None}
 
 
 def test_start_validation(client, user_a):

@@ -21,3 +21,15 @@ export function AiNotice({ source, notice, unknown }: { source: string | null; n
   }
   return null
 }
+
+/** Shown whenever something that looked like a personal ID number, phone number, or email was masked
+ * before this answer was sent to the AI. Independent of AiNotice: masking can happen either way the
+ * answer was evaluated, so this is rendered alongside it, not as one more branch inside it. */
+export function PiiMaskedNotice({ masked }: { masked?: boolean }) {
+  if (!masked) return null
+  return (
+    <Alert tone="info" live="off">
+      We noticed what looked like a personal ID number, phone number, or email in your answer and masked it before sending anything to the AI. Your saved answer is unchanged.
+    </Alert>
+  )
+}

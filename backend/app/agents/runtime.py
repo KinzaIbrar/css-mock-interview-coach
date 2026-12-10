@@ -46,3 +46,11 @@ def get_provider() -> LLMProvider | None:
         _provider = providers[0] if len(providers) == 1 else GeminiProviderPool(providers)
         _provider_fingerprint = fingerprint
     return _provider
+
+
+def ai_availability() -> dict | None:
+    """Whether the configured provider(s) can be used right now. None when unconfigured (the normal,
+    separately-labelled dev-mode case). Never calls Google -- reads the provider's own cooldown state."""
+    provider = get_provider()
+    status = getattr(provider, "status", None)
+    return status() if callable(status) else None

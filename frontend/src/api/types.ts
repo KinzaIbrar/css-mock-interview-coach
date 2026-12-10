@@ -91,6 +91,8 @@ export interface StartInterviewResponse {
   question_number: number
   total_questions: number
   notice: string
+  /** Whether Gemini can be used right now; null when no key is configured at all (separate dev-mode case). */
+  ai_availability: AiAvailability | null
 }
 export interface AnswerRequest { interview_id: number; answer_text: string; time_taken_seconds?: number | null }
 export interface AnswerAck {
@@ -104,6 +106,8 @@ export interface AnswerAck {
   follow_up_question: string | null
   ai_notice: string | null
   fallback_reason: string | null
+  /** True when a CNIC, phone number or email in this answer was masked before it was sent to the AI. */
+  pii_masked: boolean
   trace: AgentStep[]
 }
 export interface FollowUpAck {
@@ -114,6 +118,7 @@ export interface FollowUpAck {
   is_ai_generated: boolean
   ai_notice: string | null
   fallback_reason: string | null
+  pii_masked: boolean
   trace: AgentStep[]
 }
 export interface IntroductionAck { interview_id: number; introduction_saved: boolean; trace: AgentStep[] }

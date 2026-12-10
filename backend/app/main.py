@@ -8,6 +8,7 @@ import app.models  # noqa: F401  (registers all tables on Base.metadata)
 from app.api.routes import agents, auth, dashboard, domains, health, interviews, progress, questions, reports
 from app.core.config import check_production_database, settings
 from app.core.errors import register_error_handlers
+from app.core.middleware import BodySizeLimitMiddleware, SecurityHeadersMiddleware
 from app.database.migrate import run_migrations
 from app.database.session import SessionLocal
 from app.services.question_service import seed_questions
@@ -36,6 +37,10 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(title="CSS Mock Interview Coach API", version="0.2.0", lifespan=lifespan)
 
+# Registered in this order so CORS ends up outermost (Starlette: last-added middleware wraps everything
+# added before it) -- that way even a 413/429 raised by an inner layer still gets proper CORS headers.
+app.add_middleware(BodySizeLimitMiddleware)
+app.add_middleware(SecurityHeadersMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,
