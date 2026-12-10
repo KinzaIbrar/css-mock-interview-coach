@@ -1,10 +1,12 @@
 """Zero-content-loss check for the v1 -> v2 dataset migration (Phase 2 plan §3).
 
 `tests/fixtures/dataset_v1_snapshot.json` is a frozen snapshot of the original `data/questions/*.json`
-(schema v1), taken before that directory was removed in this phase. This test loads the real,
-migrated `data/domains/css/questions/` dataset and checks nothing was lost or changed except the
-new v2 fields: same ids, same question/answer text, same counts per subject/difficulty, every record
-`review_status=draft`, and the explicit category mapping from the Phase 2 plan.
+(schema v1), taken before that directory was removed in this phase. This test loads the real dataset
+under `data/domains/css/questions/` and checks every originally migrated v1 record is still present,
+unchanged except for the new v2 fields: same ids (a subset check, not set-equality -- Phase 3+ batches
+add brand-new ids on top of the migrated 112, which is expected and is not migration drift), same
+question/answer text, same counts per subject/difficulty *for the migrated records specifically*, every
+one of them still `review_status=draft`, and the explicit category mapping from the Phase 2 plan.
 """
 
 import json
@@ -37,7 +39,10 @@ def test_snapshot_fixture_has_112_records():
 def test_every_v1_id_present_unchanged_in_v2():
     snapshot = _snapshot()
     v2_by_id = {r.id: r for r in load_dataset(settings.questions_path)}
-    assert set(v2_by_id) == set(snapshot)  # set-equality: no id added, none dropped, none renamed
+    # Subset, not set-equality: every originally migrated id must still exist (none dropped, none
+    # renamed), but later phases are expected to add brand-new ids on top -- that's new content, not
+    # migration drift.
+    assert set(snapshot) <= set(v2_by_id)
 
 
 def test_every_field_byte_for_byte_unchanged():
@@ -71,17 +76,17 @@ def test_every_migrated_record_is_draft_and_matches_category_mapping():
 
 def test_counts_per_subject_and_difficulty_unchanged():
     snapshot = _snapshot()
-    v2_records = load_dataset(settings.questions_path)
+    v2_by_id = {r.id: r for r in load_dataset(settings.questions_path)}
 
     def counts(records_iter) -> dict[tuple[str, str], int]:
         out: dict[tuple[str, str], int] = {}
-        for subject, difficulty in ((r["subject"], r["difficulty"]) for r in records_iter):
+        for subject, difficulty in records_iter:
             out[(subject, difficulty)] = out.get((subject, difficulty), 0) + 1
         return out
 
-    old_counts = counts(snapshot.values())
-    new_counts = {}
-    for r in v2_records:
-        key = (r.subject, r.difficulty)
-        new_counts[key] = new_counts.get(key, 0) + 1
-    assert old_counts == new_counts
+    old_counts = counts((r["subject"], r["difficulty"]) for r in snapshot.values())
+    # Restricted to the originally migrated ids: later-phase batches are expected to change the
+    # *live* per-subject/difficulty counts (that's the point of adding content), so only the
+    # migration itself -- not subsequent additions -- must leave these counts untouched.
+    migrated_counts = counts((v2_by_id[qid].subject, v2_by_id[qid].difficulty) for qid in snapshot)
+    assert old_counts == migrated_counts
