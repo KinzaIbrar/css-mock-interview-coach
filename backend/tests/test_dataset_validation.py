@@ -256,6 +256,20 @@ def test_invalid_review_status_rejected():
     assert any("review_status" in e for e in errors_for(good(review_status="approved")))
 
 
+def test_ai_checked_on_and_notes_are_optional_and_do_not_affect_review_status():
+    assert errors_for(good()) == []  # defaults: ai_checked_on=None, ai_check_notes=""
+    records = validate_records([good(ai_checked_on="2026-12-10", ai_check_notes="Checked vs source X.")])
+    assert records.ok
+    rec = records.records[0]
+    assert rec.ai_checked_on == "2026-12-10"
+    assert rec.ai_check_notes == "Checked vs source X."
+    assert rec.review_status == "draft"  # an AI check never advances review_status on its own
+
+
+def test_ai_checked_on_must_be_iso_date():
+    assert any("ai_checked_on" in e for e in errors_for(good(ai_checked_on="10-12-2026")))
+
+
 def test_coverage_warnings_do_not_fail_validation():
     report = validate_records([good()])
     assert report.ok and report.warnings  # most subjects/difficulties are empty

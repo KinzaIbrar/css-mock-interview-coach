@@ -12,6 +12,11 @@ time_sensitive/valid_as_of/review_status/reviewed_by/reviewed_on/generated_with_
 Every v1 field is unchanged; a v1 file is not auto-upgraded by this module -- it must be migrated once
 (see `backend/scripts/migrate_dataset_v2.py`) so `review_status`, `category` etc. are real, reviewed values
 rather than guessed defaults every time the file is loaded.
+
+`ai_checked_on`/`ai_check_notes` (optional, additive) record an AI fact-check pass -- an assistant
+checking a draft record's claims against sources it actually opened and fixing what needed fixing.
+This is independent of `review_status`/`reviewed_by`/`reviewed_on`, which stay a human sign-off: an
+AI-checked record can, and typically still does, stay `review_status="draft"`.
 """
 
 import json
@@ -98,6 +103,12 @@ class QuestionRecord(BaseModel):
     reviewed_on: str | None = None
     generated_with_ai: bool = False
 
+    # AI fact-check pass (distinct from human review_status): records that an AI assistant checked a
+    # draft record's claims against sources it opened and fixed what needed fixing. This never advances
+    # review_status on its own -- a human still has to set reviewed/verified.
+    ai_checked_on: str | None = None
+    ai_check_notes: str = ""
+
     @field_validator("id")
     @classmethod
     def valid_id(cls, v: str) -> str:
@@ -181,15 +192,15 @@ class QuestionRecord(BaseModel):
             raise ValueError(f"review_status must be one of {REVIEW_STATUSES}")
         return v
 
-    @field_validator("valid_as_of")
+    @field_validator("valid_as_of", "ai_checked_on")
     @classmethod
-    def valid_date_format(cls, v: str | None) -> str | None:
+    def valid_date_format(cls, v: str | None, info) -> str | None:
         if v is None:
             return v
         try:
             datetime.strptime(v, "%Y-%m-%d")
         except ValueError as exc:
-            raise ValueError("valid_as_of must be an ISO date 'YYYY-MM-DD'") from exc
+            raise ValueError(f"{info.field_name} must be an ISO date 'YYYY-MM-DD'") from exc
         return v
 
     @model_validator(mode="after")

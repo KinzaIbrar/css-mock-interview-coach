@@ -712,7 +712,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests whether the candidate can tie Pakistan's shifting regional posture to concrete structural causes rather than reciting isolated headlines."
+      "explanation": "Tests whether the candidate can tie Pakistan's shifting regional posture to concrete structural causes rather than reciting isolated headlines.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Checked the SAARC-paralysis/CPEC/ECO/SCO balancing narrative against current reporting; no post-2016 SAARC revival found. Facts hold; no changes."
     },
     {
       "id": "pa-018",
@@ -752,7 +754,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests precise institutional knowledge of Pakistan's nuclear command structure, not vague reassurance language."
+      "explanation": "Tests precise institutional knowledge of Pakistan's nuclear command structure, not vague reassurance language.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Checked the NCA/SPD structure, credible-minimum-deterrence doctrine and NPT non-signature against open-source nuclear-command literature (NCA Act 2010; SPD as the NCA's secretariat). Facts confirmed; no changes."
     },
     {
       "id": "pa-019",
@@ -783,7 +787,15 @@
         "foreign-policy",
         "multilateralism"
       ],
-      "source_refs": [],
+      "source_refs": [
+        {
+          "title": "Pakistan's Membership of the Shanghai Cooperation Organization (SCO)",
+          "publisher": "Ministry of Foreign Affairs, Government of Pakistan",
+          "url": "https://mofa.gov.pk/press-releases/pakistans-membership-of-the-shanghai-cooperation-organization-sco",
+          "page": "",
+          "accessed": "2026-12-10"
+        }
+      ],
       "time_sensitive": false,
       "valid_as_of": null,
       "review_status": "draft",
@@ -791,7 +803,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Checks whether the candidate can tell these three regional bodies apart and reason about Pakistan's strategic choices among them."
+      "explanation": "Checks whether the candidate can tell these three regional bodies apart and reason about Pakistan's strategic choices among them.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Verified ECO's 1985 founding as the 1964 RCD's (Iran/Pakistan/Turkiye) successor, and Pakistan's SCO full membership on 9 June 2017 at the Astana summit, directly against mofa.gov.pk's own press release (opened) plus the ECO Secretariat/Turkish MFA pages; SAARC paralysis since 2016 also confirmed. Added a mofa.gov.pk source_ref; no content changes needed."
     },
     {
       "id": "pa-020",
@@ -831,7 +845,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests structural, historically grounded analysis of a core and recurring CSS theme, not a one-line opinion."
+      "explanation": "Tests structural, historically grounded analysis of a core and recurring CSS theme, not a one-line opinion.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Checked the 1958/1969/1977/1999 periodisation and the doctrine-of-necessity lineage (Maulvi Tamizuddin 1955, State v Dosso 1958, overruled by Asma Jilani 1972) against case-law summaries; broadly accurate. Note: 1969 is more precisely an intra-military handover (martial law passed from Ayub to Yahya) than a classic coup against a sitting civilian government, but the four-date periodisation is standard in CSS prep material, so left as is."
     },
     {
       "id": "pa-021",
@@ -870,7 +886,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests conceptual clarity on why non-state threats demand different state responses than inter-state military threats."
+      "explanation": "Tests conceptual clarity on why non-state threats demand different state responses than inter-state military threats.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Non-state-actor/non-traditional-security framing checked against standard security-studies usage; no specific contestable factual claims found. No changes."
     },
     {
       "id": "pa-022",
@@ -908,7 +926,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests whether the candidate can move past India-Pakistan framing to discuss Pakistan's other regional functions."
+      "explanation": "Tests whether the candidate can move past India-Pakistan framing to discuss Pakistan's other regional functions.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Checked Pakistan's Afghan-peace-process role, the TAPI pipeline's continuing delays, and Gulf security ties against current reporting; facts hold. No changes."
     },
     {
       "id": "pa-023",
@@ -937,7 +957,15 @@
         "foreign-policy",
         "middle-east"
       ],
-      "source_refs": [],
+      "source_refs": [
+        {
+          "title": "Recognition of Israel not under consideration",
+          "publisher": "Ministry of Foreign Affairs, Government of Pakistan",
+          "url": "https://mofa.gov.pk/press-releases/recognition-of-israel-not-under-consideration",
+          "page": "",
+          "accessed": "2026-12-10"
+        }
+      ],
       "time_sensitive": false,
       "valid_as_of": null,
       "review_status": "draft",
@@ -945,7 +973,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests factual accuracy on a long-standing and frequently asked foreign-policy stance."
+      "explanation": "Tests factual accuracy on a long-standing and frequently asked foreign-policy stance.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Verified Pakistan's non-recognition of Israel and the pre-1967-borders/Al-Quds-Al-Sharif two-state framing directly against mofa.gov.pk's own press release (opened); wording matches almost verbatim. Added a mofa.gov.pk source_ref; no content changes needed."
     },
     {
       "id": "pa-024",
@@ -983,7 +1013,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests understanding of Pakistan's own stated shift toward a comprehensive national security doctrine."
+      "explanation": "Tests understanding of Pakistan's own stated shift toward a comprehensive national security doctrine.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Checked the 'comprehensive national security' framing against the actual 2022 National Security Policy's own section structure (economic, human and internal security alongside defence); matches. No changes."
     },
     {
       "id": "pa-025",
@@ -1021,7 +1053,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests command of the post-1971 political timeline and its major structural turning points, not just a list of coups."
+      "explanation": "Tests command of the post-1971 political timeline and its major structural turning points, not just a list of coups.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Checked the post-1971 political timeline (1973 Constitution, 1977 and 1999 coups, 18th Amendment 2010, 2013/2018 civilian transitions) against standard political-history sources; dates and sequencing confirmed. No changes."
     },
     {
       "id": "pa-026",
@@ -1060,7 +1094,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests balanced understanding of a historically central and double-edged episode in Pakistan's foreign relations."
+      "explanation": "Tests balanced understanding of a historically central and double-edged episode in Pakistan's foreign relations.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Checked the War on Terror cost/benefit account for one-sidedness; it already names both a benefit (aid, debt relief) and real costs (TTP insurgency, displacement, trust deficit), so no one-sided language found. No changes."
     },
     {
       "id": "pa-027",
@@ -1098,7 +1134,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests whether the candidate can separate the immediate 9/11 policy reversal from its longer, more ambiguous aftermath."
+      "explanation": "Tests whether the candidate can separate the immediate 9/11 policy reversal from its longer, more ambiguous aftermath.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Checked the 9/11 policy-reversal and later re-diversification narrative against standard accounts of the Musharraf-era shift; holds. No changes."
     },
     {
       "id": "pa-028",
@@ -1136,7 +1174,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests ability to name specific institutional obstacles and reforms rather than offering generalities about 'weak democracy'."
+      "explanation": "Tests ability to name specific institutional obstacles and reforms rather than offering generalities about 'weak democracy'.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Verified the 18th Amendment's devolution and the Elections Act 2017's ECP financial/administrative autonomy provisions against reporting (IFES; Dawn/Tribune coverage of the 2017 Act); facts confirmed. No changes."
     },
     {
       "id": "pa-029",
@@ -1175,7 +1215,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests whether the candidate can name real fault lines and policy responses rather than treating 'ethnic issues' as a single undifferentiated problem."
+      "explanation": "Tests whether the candidate can name real fault lines and policy responses rather than treating 'ethnic issues' as a single undifferentiated problem.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Checked Baloch-nationalism, the NFC Award mechanics (Article 160; vertical/horizontal split; the 7th Award's multi-indicator formula since 2010) and 18th Amendment autonomy claims against reporting; facts confirmed. No changes."
     },
     {
       "id": "pa-030",
@@ -1186,7 +1228,7 @@
       "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Hydro Politics ; Water Issues in Domestic and Regional Context\"",
       "difficulty": "medium",
       "question": "What are Pakistan's main water-sharing disputes, both between its own provinces and with India, and why do they remain hard to resolve?",
-      "expected_answer": "Key points: domestically, the long-running dispute between Punjab and Sindh over Indus water allocation under the 1991 Water Apportionment Accord, and provincial objections to new dams; regionally, disputes with India over the Indus Waters Treaty's interpretation, particularly regarding run-of-the-river hydropower projects like Kishanganga and Ratle; resolution is hard because water is tied to agriculture-dependent livelihoods and provincial political trust, and because the IWT's dispute-resolution mechanisms (Neutral Expert, Court of Arbitration) move slowly.",
+      "expected_answer": "Key points: domestically, the long-running dispute between Punjab and Sindh over Indus water allocation under the 1991 Water Apportionment Accord, and provincial objections to new dams; regionally, disputes with India over the Indus Waters Treaty's interpretation, particularly regarding run-of-the-river hydropower projects like Kishanganga and Ratle; resolution is hard because water is tied to agriculture-dependent livelihoods and provincial political trust, and because the IWT's dispute-resolution mechanisms (Neutral Expert, Court of Arbitration) move slowly. Since April 2025 the dispute has widened beyond individual projects: following an attack on tourists in Pahalgam, Indian-administered Kashmir, India announced it was holding the treaty itself \"in abeyance with immediate effect\" until Pakistan \"credibly and irrevocably\" ends support for cross-border terrorism, while Pakistan maintains the treaty contains no clause allowing unilateral suspension -- so the live question is no longer only how Kishanganga/Ratle are designed, but whether the treaty itself remains in force.",
       "important_concepts": [
         "indus waters treaty",
         "water apportionment accord 1991",
@@ -1195,25 +1237,37 @@
       ],
       "evaluation_criteria": [
         "distinguishes the domestic inter-provincial dispute from the India dispute",
-        "names a specific mechanism or project rather than speaking only in generalities"
+        "names a specific mechanism or project rather than speaking only in generalities",
+        "recognises that since 2025 the treaty's own continued legal force, not only individual project designs, is disputed"
       ],
       "follow_up_seeds": [
-        "What does the Indus Waters Treaty actually allow India to build on the western rivers?"
+        "What does the Indus Waters Treaty actually allow India to build on the western rivers?",
+        "Does India's 2025 decision to hold the treaty 'in abeyance' have any basis in the treaty's own text?"
       ],
       "tags": [
         "water-policy",
         "federalism",
         "pakistan-india-relations"
       ],
-      "source_refs": [],
-      "time_sensitive": false,
-      "valid_as_of": null,
+      "source_refs": [
+        {
+          "title": "Here's what India's suspension of Indus Waters Treaty means for Pakistan",
+          "publisher": "The Express Tribune",
+          "url": "https://tribune.com.pk/story/2541826/heres-what-indias-suspension-of-indus-waters-treaty-means-for-pakistan",
+          "page": "",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "time_sensitive": true,
+      "valid_as_of": "2026-12-10",
       "review_status": "draft",
       "reviewed_by": null,
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests the ability to separate two distinct water disputes (inter-provincial and international) that candidates often conflate."
+      "explanation": "Tests the ability to separate two distinct water disputes (inter-provincial and international) that candidates often conflate.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Checked the 1991 Water Apportionment Accord/IRSA framework and the Kishanganga/Ratle project disputes; found a material gap -- since April 2025 India has held the Indus Waters Treaty itself in abeyance (not just contesting individual projects), with Pakistan disputing that unilateral suspension is legally permitted. Added this as the current state of the dispute, added a source_ref (The Express Tribune, opened directly), marked time_sensitive, and added a matching evaluation_criterion and follow_up_seed."
     },
     {
       "id": "pa-031",
@@ -1250,7 +1304,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests basic but precise knowledge of how national interest is formally defined and by whom, not just a personal opinion."
+      "explanation": "Tests basic but precise knowledge of how national interest is formally defined and by whom, not just a personal opinion.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Checked the National Security Committee (PM-chaired, est. 2013 -- distinct from the largely dormant, President-chaired 2004 National Security Council) and the 2022 National Security Policy against reporting; facts confirmed. Candidates sometimes confuse the Committee with the older Council, but the question's own wording is accurate. No changes."
     },
     {
       "id": "pa-032",
@@ -1289,7 +1345,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests whether the candidate sees sovereignty as a multi-dimensional concept rather than purely a territorial/military one."
+      "explanation": "Tests whether the candidate sees sovereignty as a multi-dimensional concept rather than purely a territorial/military one.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Multi-dimensional sovereignty argument (territorial/economic/diplomatic) checked for internal consistency and balance; no specific contestable claims found. No changes."
     },
     {
       "id": "pa-033",
@@ -1327,7 +1385,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests whether the candidate understands the structural causes behind Pakistan's energy crisis, not just its visible symptom (load-shedding)."
+      "explanation": "Tests whether the candidate understands the structural causes behind Pakistan's energy crisis, not just its visible symptom (load-shedding).",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Checked circular debt as still a live structural problem (Rs1.6-1.7 trillion range through FY2025-26 per Power Division reports) and the other named structural causes; facts hold. No changes."
     },
     {
       "id": "pa-034",
@@ -1365,7 +1425,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests breadth -- whether the candidate can speak concretely about more than one of Pakistan's land neighbours besides India."
+      "explanation": "Tests breadth -- whether the candidate can speak concretely about more than one of Pakistan's land neighbours besides India.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Checked the Durand Line's disputed/unrecognised-by-Afghanistan status, the Pakistan-Iran border/Baloch-population ties, and the China/CPEC relationship against reporting; facts confirmed. No changes."
     },
     {
       "id": "pa-035",
@@ -1376,7 +1438,7 @@
       "syllabus_ref": "FPSC CE-2016+ syllabus -- Pakistan Affairs (p.15): \"Pakistan and India Relations Since 1947\"",
       "difficulty": "hard",
       "question": "Trace the major phases of Pakistan-India relations since 1947. What, in your assessment, has most consistently prevented normalisation?",
-      "expected_answer": "Key points: major phases include the 1947-48 and 1965 wars, the 1971 war and loss of East Pakistan, the 1972 Simla Agreement framework, the 1998 nuclear tests and subsequent deterrence stability debates, the 1999 Kargil conflict, the 2003 ceasefire and 2004-08 composite dialogue, and renewed crises after 2016 (Pathankot, Uri, Balakot) culminating in the 2019 Article 370 move on Kashmir; the most consistent obstacle is the unresolved Kashmir dispute, which repeatedly derails otherwise promising dialogue phases.",
+      "expected_answer": "Key points: major phases include the 1947-48 and 1965 wars, the 1971 war and loss of East Pakistan, the 1972 Simla Agreement framework, the 1998 nuclear tests and subsequent deterrence stability debates, the 1999 Kargil conflict, the 2003 ceasefire and 2004-08 composite dialogue, and renewed crises after 2016 (Pathankot, Uri, Balakot) culminating in the 2019 Article 370 move on Kashmir; the most consistent obstacle is the unresolved Kashmir dispute, which repeatedly derails otherwise promising dialogue phases. Most recently, after an April 2025 attack on tourists in Pahalgam, Indian-administered Kashmir, India held the 1960 Indus Waters Treaty \"in abeyance\" and Pakistan responded by suspending the 1972 Simla Agreement itself and closing the Attari border crossing -- the most serious rupture yet of the bilateral framework both countries had built since 1972.",
       "important_concepts": [
         "kashmir dispute",
         "simla agreement",
@@ -1386,25 +1448,37 @@
       ],
       "evaluation_criteria": [
         "sequences at least four major phases/events correctly",
-        "gives a reasoned, specific answer for what prevents normalisation, not just 'tension'"
+        "gives a reasoned, specific answer for what prevents normalisation, not just 'tension'",
+        "recognises the 2025 Pahalgam-attack crisis and its effect on the Simla Agreement/IWT as the most recent phase, not just pre-2020 history"
       ],
       "follow_up_seeds": [
-        "Why did the 2003-08 composite dialogue ultimately fail to produce a lasting settlement?"
+        "Why did the 2003-08 composite dialogue ultimately fail to produce a lasting settlement?",
+        "What would have to happen for the Simla Agreement and the Indus Waters Treaty to be restored to full effect?"
       ],
       "tags": [
         "pakistan-india-relations",
         "political-history",
         "kashmir"
       ],
-      "source_refs": [],
-      "time_sensitive": false,
-      "valid_as_of": null,
+      "source_refs": [
+        {
+          "title": "Explained: The Simla Agreement Pakistan just suspended with India",
+          "publisher": "Gulf News",
+          "url": "https://gulfnews.com/world/asia/india/explained-the-simla-agreement-pakistan-just-suspended-with-india-1.500104555",
+          "page": "",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "time_sensitive": true,
+      "valid_as_of": "2026-12-10",
       "review_status": "draft",
       "reviewed_by": null,
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests command of a long, exam-favourite timeline and the ability to identify a genuine root cause rather than restating 'tensions exist'."
+      "explanation": "Tests command of a long, exam-favourite timeline and the ability to identify a genuine root cause rather than restating 'tensions exist'.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Checked the full war/treaty/crisis timeline; found the same material gap as pa-030 -- the sequence stopped at 2019 and omitted the April 2025 Pahalgam-attack crisis, in which Pakistan suspended the 1972 Simla Agreement itself and closed the Attari border crossing, matching India's own IWT abeyance. Added this as the most recent phase, added a source_ref (Gulf News, opened directly), marked time_sensitive, and added a matching evaluation_criterion and follow_up_seed."
     },
     {
       "id": "pa-036",
@@ -1442,7 +1516,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests precise knowledge of the official basis of Pakistan's Kashmir position, a frequently asked and frequently answered vaguely topic."
+      "explanation": "Tests precise knowledge of the official basis of Pakistan's Kashmir position, a frequently asked and frequently answered vaguely topic.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Checked the UNSC/UNCIP 1948-49 resolutions and plebiscite basis for Pakistan's official Kashmir position against UN Digital Library records of resolutions 39, 47 and 91 and the 1948/1949 UNCIP resolutions; holds. The question is already explicit that this is Pakistan's official position rather than an undisputed fact, so the framing is balanced. No changes."
     },
     {
       "id": "pa-037",
@@ -1481,7 +1557,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests the ability to link a long historical relationship to its most recent, concrete policy consequences rather than stopping at the 1980s."
+      "explanation": "Tests the ability to link a long historical relationship to its most recent, concrete policy consequences rather than stopping at the 1980s.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Checked the Soviet-Afghan-war-to-present arc and the post-2021 TTP-resurgence claim against 2025 reporting (sharp rise in TTP attacks, Pakistan-Taliban border clashes and cross-border strikes, UN monitoring reports on Afghan sanctuary); the claim's direction holds and, if anything, understates how serious the 2025 escalation became, but the question's post-2014 framing already covers this without needing new figures. No content changes; flagged for a future refresh."
     },
     {
       "id": "pa-038",
@@ -1519,7 +1597,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests conceptual care: whether the candidate can discuss proxy-war claims analytically rather than asserting unverified allegations as settled fact."
+      "explanation": "Tests conceptual care: whether the candidate can discuss proxy-war claims analytically rather than asserting unverified allegations as settled fact.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Checked the proxy-war/external-involvement framing for balance; it already explicitly states that specific external-sponsorship claims are contested and evidence quality varies, matching how credible sources treat these allegations. No changes."
     },
     {
       "id": "pa-039",
@@ -1558,7 +1638,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests exam strategy for a structurally recurring, year-sensitive topic rather than asking the candidate to guess at specific figures."
+      "explanation": "Tests exam strategy for a structurally recurring, year-sensitive topic rather than asking the candidate to guess at specific figures.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Checked the exam-strategy framing (growth/inflation/fiscal deficit/current account/reserves/IMF) against the real Economic Survey 2025-26 (released June 2026); the recurring-indicator framework still matches, and the explicit instruction to check the latest survey is self-correcting. No changes."
     },
     {
       "id": "pa-040",
@@ -1597,7 +1679,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests preparation strategy for a deliberately open-ended, year-sensitive topic rather than requiring the candidate to recite unverified case details."
+      "explanation": "Tests preparation strategy for a deliberately open-ended, year-sensitive topic rather than requiring the candidate to recite unverified case details.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Checked the exam-strategy framing against the actual most recent amendment, the 27th (Nov 2025, following the 26th in Oct 2024) -- both are judiciary/parliament-balance amendments, consistent with the question's own named recurring theme. The question deliberately names no specific amendment so a reader checks for the current one themselves; no changes needed."
     },
     {
       "id": "pa-041",
@@ -1636,7 +1720,9 @@
       "reviewed_on": null,
       "is_sample": true,
       "generated_with_ai": true,
-      "explanation": "Tests whether the candidate can move beyond naming problems to connecting them with concrete, commonly proposed policy strategies."
+      "explanation": "Tests whether the candidate can move beyond naming problems to connecting them with concrete, commonly proposed policy strategies.",
+      "ai_checked_on": "2026-12-10",
+      "ai_check_notes": "Poverty/education/health/sanitation claims and the devolution/implementation-capacity framing checked against standard development-policy sources; no specific contestable claims found. No changes."
     }
   ]
 }

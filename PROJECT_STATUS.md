@@ -1,6 +1,56 @@
 # Project Status
 
-## Upgrade Phase 2 — Dataset schema v2 and tooling (latest, 2026-12-10)
+## Upgrade Phase 3 — Pakistan Affairs batch 1 AI fact-check (latest, 2026-12-10)
+
+**Correction to the commit history:** commit `9849d15` ("phase 3: pakistan affairs batch 1 reviewed") and the
+merge commit `08cc5a2` that followed it did **not** review the 25 batch-1 questions' content — that commit
+only ran the CSV review round-trip *tooling* end to end (a field-order reshuffle, 0 real diffs), and all 25
+questions stayed `review_status="draft"` throughout, exactly as that commit's own body text said. The commit
+title alone is easy to misread as "content review happened"; it did not.
+
+This phase is an **AI fact-check pass** on those same 25 drafts (`pa-017`-`pa-041`), distinct from human
+review/verification:
+- Checked each question/expected_answer/follow_up_seeds against its `syllabus_ref` and against sources
+  actually opened this session (official Pakistani MOFA press releases for pa-019/pa-023; the Express
+  Tribune and Gulf News for the 2025 India-Pakistan treaty crisis; UN Digital Library, case-law summaries,
+  Dawn/Tribune/IFES/ISAS reporting and government survey pages for the rest) rather than from memory.
+  `review_status` is left `draft` for all 25 (no `reviewed_by`/`reviewed_on` set) — this is not a
+  human sign-off.
+- **Two real, material gaps found and fixed** (both had stopped at pre-2020 history and missed the single
+  biggest recent development in their own topic): `pa-030` (hydro-politics) and `pa-035`
+  (Pakistan-India relations since 1947) now also cover the April 2025 Pahalgam-attack crisis, in which
+  India held the 1960 Indus Waters Treaty "in abeyance" and Pakistan suspended the 1972 Simla Agreement
+  itself — both now `time_sensitive=true`, `valid_as_of="2026-12-10"`, each with one real `source_ref`
+  (Express Tribune / Gulf News, both opened directly) and a matching new `evaluation_criteria`/
+  `follow_up_seeds` entry.
+- All other 23 questions were checked and found factually sound and already appropriately balanced on the
+  sensitive topics flagged for review (Kashmir, India, Afghanistan, civil-military relations, the nuclear
+  programme) — most already hedge contested claims explicitly (e.g. `pa-038` on proxy-war allegations,
+  `pa-036` framing Kashmir as "Pakistan's official position" rather than settled fact). One soft note (not
+  a content change): `pa-020`'s "four military takeovers (1958, 1969, 1977, 1999)" periodisation is
+  standard in CSS prep material, though 1969 is more precisely an intra-military handover (Ayub to Yahya)
+  than a coup against a civilian government.
+- Two MOFA press releases were added as real `source_refs` where the question's core claim is itself an
+  official Pakistani government position (`pa-019` SCO membership, `pa-023` Israel non-recognition).
+- **New schema fields** `ai_checked_on` (ISO date, validated) and `ai_check_notes` (free text) added to
+  `QuestionRecord` (`backend/app/rag/dataset.py`) — optional and additive, independent of
+  `review_status`/`reviewed_by`/`reviewed_on`, which stay the human sign-off path. Added to the CSV review
+  round-trip's `COLUMNS` (`backend/app/rag/review.py`) so they survive export/import. No DB column/migration
+  was added — these are dataset-curation metadata the running app doesn't need to serve, consistent with
+  `question_service.seed_questions`'s existing explicit field-by-field mapping (unaffected).
+- New tests: `test_ai_checked_on_and_notes_are_optional_and_do_not_affect_review_status`,
+  `test_ai_checked_on_must_be_iso_date` (`test_dataset_validation.py`),
+  `test_ai_checked_on_and_notes_round_trip_through_csv` (`test_review_csv.py`).
+- **Verification performed this session**: `python -m app.rag.validate` → 137 valid records (unchanged
+  count; only the 25 Pakistan Affairs batch-1 records were edited). Backend `pytest -q` → **806 passed, 2
+  skipped** (up from 803 by the 3 new tests above). Frontend `npm test` → **135 passed** (unaffected; no
+  frontend files touched). `pa-017`-`pa-041` all remain `review_status="draft"`, `reviewed_by`/
+  `reviewed_on` untouched, and the original 112 pre-Phase-2 ids were not touched at all.
+- **Not done in this phase (by design)**: no `review_status` was advanced to `reviewed`/`verified` (the
+  task was an AI fact-check, not a human review); no other subject file was touched; no new questions were
+  added.
+
+## Upgrade Phase 2 — Dataset schema v2 and tooling (2026-12-10)
 
 Closes `specs/dataset.md` §1, §3, §4, §5, §6 (schema + tooling only — the ~890-question content build is
 Phase 3). Plan approved after one revision; see the git history for the exact plan. All 112 existing
