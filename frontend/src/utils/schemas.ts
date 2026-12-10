@@ -14,7 +14,7 @@ export const registerSchema = z
     email: z.string().trim().min(1, 'Enter your email address').email('Enter a valid email address'),
     password: z
       .string()
-      .min(8, 'Use at least 8 characters')
+      .min(10, 'Use at least 10 characters')
       .refine((v) => byteLength(v) <= 72, 'Password is too long (72 bytes maximum)'),
     confirm: z.string().min(1, 'Re-enter your password'),
   })

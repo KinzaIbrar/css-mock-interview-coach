@@ -1,11 +1,70 @@
 # Project Status
 
-## Upgrade Phase 1a — Dependency split and CI (latest, 2026-12-10)
+## Upgrade Phase 1b — Auth hardening and account endpoints (latest, 2026-12-10)
 
-First slice of `specs/backend.md` §5/§8, following the Phase 0 audit (`specs/AUDIT.md`). Part 1b
-(auth/account endpoints) and 1c (rate limits, PII masking, prompt-injection suite, security headers) are
-planned but not started — see `specs/backend.md`/`specs/safety.md` and the plan recorded in this
-session's conversation.
+Closes `specs/backend.md` §1 (API gaps) and §2 (auth hardening) following Phase 1a. Part 1c (per-user AI
+rate limits, PII masking, prompt-injection suite, security headers) is planned but not started.
+
+- **New account endpoints** (`backend/app/api/routes/auth.py`): `PATCH /auth/me` (name +
+  shallow-merged `preferences`), `POST /auth/change-password`, `POST /auth/forgot-password` /
+  `POST /auth/reset-password`, `POST /auth/logout`, `DELETE /auth/me`, `GET`/`PUT /auth/me/consent`
+  (camera/microphone/research flags, storage-only — does not yet gate camera capture). Plus
+  `POST /interviews/{id}/abandon` (409 unless `in_progress`; the new `"abandoned"` status needs no
+  migration and is automatically excluded from dashboard/progress aggregates, which already filter on
+  explicit `"completed"`/`"in_progress"`) and `GET /domains` (static subjects/difficulties list).
+  `GET /interviews/{id}` already returned answers/conversation/pending follow-up — nothing to build there.
+- **Token revocation**: `users.token_version` (new column) is embedded as a `"tv"` JWT claim and bumped
+  on logout, change-password and reset-password — logs out every session for that user, not just the
+  current one (no per-device denylist; a documented trade-off, not a gap). **Access-token lifetime
+  stays at 12 hours** (unchanged) — a shorter lifetime with no refresh flow would silently log a user out
+  and lose a half-typed interview answer; `token_version` already gives real, immediate revocation
+  without that cost.
+- **Login throttling** (`backend/app/core/throttle.py`, in-process, matches the existing
+  Gemini-cooldown pattern): exponential backoff after repeated failures, scoped separately by
+  normalized email (lower threshold) and by client IP (higher threshold, since real users can share one
+  IP behind NAT/a mobile carrier). Client IP is read from `X-Forwarded-For` only for the configured
+  number of trusted proxy hops (`TRUSTED_PROXY_COUNT`, defaults to **0** — fail closed, since with no
+  proxy in front the header is fully attacker-supplied; `render.yaml` explicitly sets it to `1` for
+  Render's single edge proxy) — `request.client.host` alone would be the proxy's own address, which
+  would lock out every user behind it. A dedicated test (`test_network.py`,
+  `test_login_throttle.py::test_spoofed_x_forwarded_for_is_ignored_with_no_trusted_proxy`) proves a
+  spoofed header is ignored at the default of 0. Documented in `.env.example`/`DEPLOYMENT.md`/`render.yaml`.
+- **Password policy**: new passwords (register/change-password/reset-password only — **never** login)
+  must be ≥10 characters and not one of the ~10,000 most common leaked passwords
+  (`backend/app/core/common_passwords.txt`, SecLists' MIT-licensed `10k-most-common.txt`, source +
+  licence recorded in `backend/app/core/common_passwords.README.md`). A legacy account with a
+  shorter/weaker password created before this policy keeps logging in unchanged. Frontend
+  `registerSchema` (`frontend/src/utils/schemas.ts`) matches the 10-character minimum; the backend's
+  blocklist rejection surfaces through the existing generic 422 field-error handling in `Register.tsx`
+  with no new code needed there.
+- **New migration** `0006_auth_hardening.py`: `users.token_version` (default 0), `users.consent`
+  (default `{}`), new `password_reset_tokens` table (SHA-256-hashed tokens — the raw token already has
+  256 bits of entropy, so bcrypt's slow hashing adds nothing). Verified round-trip on SQLite; a real
+  cross-dialect bug was found and fixed while writing it — SQLite returns a `DateTime(timezone=True)`
+  column as naive, Postgres as aware; a new `ensure_utc()` helper (`app/models/base.py`) normalizes
+  before comparing against `utcnow()` in the reset-token expiry check.
+- **Frontend**: typed API functions added for every new endpoint (`src/api/auth.ts`,
+  `interviews.ts`, `content.ts`) even though no new UI consumes most of them yet (later phase). `signOut`
+  now calls the real server logout (best-effort, fire-before-clear) in addition to clearing the local
+  token. `Profile.tsx`: removed the now-false "signing out on the server... coming soon" row and
+  re-homed its accurate "sessions last 12 hours" fact into the Session card's own copy, which now also
+  states that signing out revokes the session everywhere, not just this browser. No other new UI.
+- **Tests run this session**: backend `pytest -q` → **595 passed, 2 skipped** (538 Phase-1a baseline +
+  8 new test files: `test_account.py`, `test_password_reset.py`,
+  `test_logout_and_token_revocation.py`, `test_login_throttle.py` (including the IP-vs-email isolation
+  case and the spoofed-`X-Forwarded-For`-is-ignored case), `test_network.py`, `test_password_policy.py`
+  (including the legacy-short-password login case), `test_interview_abandon.py`, `test_domains.py`, plus
+  new `test_0006_...` migration tests and an updated `test_migrations_postgres.py`). Frontend
+  `npm test` → **129 passed**; `npm run build` → clean (`tsc -b` + `vite build`, no new TS errors from
+  the widened `InterviewStatus` union). A subagent review of the full diff against `specs/backend.md`
+  §1-2, `specs/safety.md` and `CLAUDE.md` found zero unmet requirements, zero rule violations and zero
+  security issues (independently re-verified token-version revocation, reset-token hashing/expiry/
+  single-use, throttle scope independence, and the `common_passwords.txt` provenance byte-for-byte
+  against the live SecLists source).
+
+## Upgrade Phase 1a — Dependency split and CI (2026-12-10)
+
+First slice of `specs/backend.md` §5/§8, following the Phase 0 audit (`specs/AUDIT.md`).
 
 - **Dependency split** (`specs/backend.md` §5): `backend/requirements.txt` is now runtime-only (no
   `faiss-cpu`/`sentence-transformers`); `backend/requirements-dev.txt` adds `pytest`, `httpx`,
@@ -221,15 +280,17 @@ Verified without changes: both LangGraph graphs are acyclic; follow-ups <=1 per 
 - Live Gemini output unverified; **prompts and scoring are uncalibrated against real model responses** and may need tuning.
 - During a Gemini outage an answer or completion can take up to ~65 s before the labelled fallback; later requests fail fast for 30 s (cooldown). The frontend needs loading states and a >=90 s client timeout.
 - The audit's design target is SQLite. **MySQL/other databases were not tested** (e.g. `server_default` on TEXT in migration 0002 would need review). There is no `Conversation` table: conversation context is derived from saved answers/evaluations (by design).
-- API gaps for the planned UI (details in `docs/frontend-integration.md`): no endpoint to update profile/preferences or change password; no abandon/cancel for an interview with zero answers (it stays `in_progress`); `GET /interviews/{id}` omits the answers already given; no refresh/logout endpoint; `duration_minutes`/`mode` not enforced server-side.
-- No per-user rate limiting on AI-backed endpoints (each answer is one Gemini call; answers are capped at 8000 chars).
+- API gaps closed in Phase 1b: profile/preferences update, change/forgot/reset password, logout/token
+  revocation, delete account, consent storage, and abandon-interview now all exist. Still open:
+  `duration_minutes`/`mode` are not enforced server-side.
+- No per-user rate limiting on AI-backed endpoints (each answer is one Gemini call; answers are capped at 8000 chars). Planned for Phase 1c.
 - Question bank is a sample, **unverified** study aid; questions are retrieved, not LLM-generated. Removed dataset questions stay in the DB.
 - `unexpected_error` fallbacks log only the exception class name.
 
 ## Phase 2 frontend (implemented)
-Details, structure, behaviours, limitations and deviations: `docs/frontend-implementation.md`. Highlights: typed API layer with a 120 s timeout for AI calls and `ApiError` normalisation; client-side token handling (no refresh/logout endpoints exist); protected/public route guards; an interview room that never double-submits and re-checks the server after any 409/timeout/network failure before retrying; follow-up flow; every AI/fallback source labelled (`gemini` / `dev_heuristic` / `mixed`, `dev_rules`, rule-based progress). Scores are shown only in the report because the backend withholds them mid-interview. Written in TypeScript (the existing stack) rather than JavaScript as the brief said.
+Details, structure, behaviours, limitations and deviations: `docs/frontend-implementation.md`. Highlights: typed API layer with a 120 s timeout for AI calls and `ApiError` normalisation; client-side token handling (a real server logout endpoint was added in Phase 1b; no refresh endpoint exists); protected/public route guards; an interview room that never double-submits and re-checks the server after any 409/timeout/network failure before retrying; follow-up flow; every AI/fallback source labelled (`gemini` / `dev_heuristic` / `mixed`, `dev_rules`, rule-based progress). Scores are shown only in the report because the backend withholds them mid-interview. Written in TypeScript (the existing stack) rather than JavaScript as the brief said.
 
-**Phase 2 limitations:** Profile is read-only (no backend endpoints); no abandon-interview; duration/mode not enforced server-side; live Gemini path unverified in the browser; voice untested with real devices; tablet width, cross-browser and automated accessibility checks not done.
+**Phase 2 limitations (as of Phase 2; profile update/change-password/abandon-interview backend support landed in Phase 1b, UI not yet built):** Profile page UI is still read-only (no edit/change-password/abandon forms yet); duration/mode not enforced server-side; live Gemini path unverified in the browser; voice untested with real devices; tablet width, cross-browser and automated accessibility checks not done.
 
 ## Phase 2 frontend readiness (backend audit, earlier): READY WITH LIMITATIONS
 The complete interview journey (auth -> setup -> room with follow-ups -> report -> dashboard/history) is available and tested end to end, on a database created by the real migrations. The Profile/Settings page cannot be fully built without the gaps above. Frontend integration checklist: `docs/frontend-integration.md`.
@@ -255,4 +316,8 @@ npm run dev                                                            # http://
 - Phase 4: provider layer, five agents, LangGraph, follow-ups, migration 0003 (280 tests), then this audit (307 tests).
 
 ## Next step
-Await review of Phase 2. Suggested next: small backend additions the UI needs (profile/preferences update + change password, abandon interview), re-run `scripts.check_gemini` and a live browser pass when Google capacity recovers, then README/final documentation (Phase 8).
+Phase 1b closed the backend account-endpoint gaps. Suggested next: Phase 1c (per-user AI rate limits,
+PII masking, prompt-injection suite, security headers), then build the Profile-page UI for the
+endpoints Phase 1b already added (edit profile, change password, forgot/reset password, delete
+account, consent, abandon interview), re-run `scripts.check_gemini` and a live browser pass when Google
+capacity recovers, then README/final documentation (Phase 8).

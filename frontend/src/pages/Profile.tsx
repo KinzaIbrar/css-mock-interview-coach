@@ -86,7 +86,10 @@ export default function Profile() {
       <Card className="transition-shadow hover:shadow-raised">
         <CardHeader title={<span className="flex items-center gap-2"><LogOut className="size-4 text-primary" aria-hidden />Session</span>} />
         <CardBody className="space-y-4">
-          <p className="text-sm text-ink-2">Signing out removes your session from this browser. Your interviews and reports stay saved on your account.</p>
+          <p className="text-sm text-ink-2">
+            Sessions last up to 12 hours. Signing out revokes this session on the server (and any other
+            browser you're signed in on) — not just this browser. Your interviews and reports stay saved on your account.
+          </p>
           <Button variant="secondary" onClick={signOut} icon={<LogOut className="size-4" aria-hidden />}>Sign out</Button>
         </CardBody>
       </Card>
@@ -97,7 +100,6 @@ export default function Profile() {
           <ul className="divide-y divide-line">
             <ComingSoonRow icon={Pencil} text="Editing your name, email or preferences" />
             <ComingSoonRow icon={KeyRound} text="Changing or resetting your password" />
-            <ComingSoonRow icon={LogOut} text="Signing out on the server (sessions last 12 hours; signing out here only clears this browser)" />
           </ul>
           <p className="mt-3 flex items-center gap-1.5 text-xs text-muted"><Info className="size-3.5 shrink-0" aria-hidden />These need new backend features — nothing on this page is simulated.</p>
         </CardBody>

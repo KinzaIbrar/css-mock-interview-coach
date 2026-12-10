@@ -34,6 +34,21 @@ class Settings(BaseSettings):
     # On a 429, Google says how long to wait (a daily quota can be hours). We honour it up to this cap, then probe again.
     gemini_quota_cooldown_cap_seconds: float = 900.0
     max_follow_ups_per_interview: int = 3
+    password_reset_token_expire_minutes: int = 30
+    # Login throttling (in-process, per backend.md §2): exponential backoff after N consecutive
+    # failures, separately scoped by normalized email and by client IP. The IP threshold is higher
+    # than the email one -- many real users can share one IP (office/university NAT, mobile carrier),
+    # so a low IP threshold would lock out innocent users sharing an address with one attacker.
+    login_throttle_email_max_failures: int = 5
+    login_throttle_ip_max_failures: int = 20
+    login_throttle_base_seconds: float = 30.0
+    login_throttle_cap_seconds: float = 900.0
+    # How many reverse-proxy hops in front of this app are trusted to have correctly appended the real
+    # client IP to X-Forwarded-For (see app/core/network.py). Defaults to 0 (fail closed): with no
+    # proxy in front, X-Forwarded-For is fully attacker-supplied and must be ignored, or IP-scoped login
+    # throttling could be bypassed entirely by spoofing the header. Render's deployment (render.yaml)
+    # explicitly sets this to 1, since its architecture is exactly one edge proxy in front of this app.
+    trusted_proxy_count: int = 0
     # A single JSON file, or a directory of *.json files (default: one file per subject).
     questions_path: Path = ROOT_DIR / "data" / "questions"
     retrieval_backend: str = "keyword"  # only 'keyword' exists today; a vector backend can be added later

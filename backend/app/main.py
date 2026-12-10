@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 import app.models  # noqa: F401  (registers all tables on Base.metadata)
-from app.api.routes import agents, auth, dashboard, health, interviews, progress, questions, reports
+from app.api.routes import agents, auth, dashboard, domains, health, interviews, progress, questions, reports
 from app.core.config import check_production_database, settings
 from app.core.errors import register_error_handlers
 from app.database.migrate import run_migrations
@@ -47,5 +47,5 @@ app.add_middleware(
 register_error_handlers(app)
 
 for router in (health.router, auth.router, questions.router, interviews.router, reports.router,
-               dashboard.router, progress.router, agents.router):
+               dashboard.router, progress.router, agents.router, domains.router):
     app.include_router(router, prefix="/api")

@@ -20,10 +20,11 @@ def get_current_user(
     )
     if creds is None:
         raise unauthorized
-    user_id = decode_access_token(creds.credentials)
-    if user_id is None:
+    decoded = decode_access_token(creds.credentials)
+    if decoded is None:
         raise unauthorized
+    user_id, token_version = decoded
     user = db.get(User, user_id)
-    if user is None or not user.is_active:
+    if user is None or not user.is_active or user.token_version != token_version:
         raise unauthorized
     return user

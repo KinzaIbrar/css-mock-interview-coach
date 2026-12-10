@@ -5,6 +5,7 @@ from app.core.deps import get_current_user
 from app.database.session import get_db
 from app.models.user import User
 from app.schemas.interview import (
+    AbandonAck,
     AnswerAck,
     AnswerRequest,
     FollowUpAck,
@@ -60,6 +61,11 @@ def next_question(req: InterviewRef, db: Session = Depends(get_db), user: User =
 @router.post("/complete", response_model=ReportOut)
 def complete(req: InterviewRef, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     return interview_service.complete_interview(db, user, req.interview_id)
+
+
+@router.post("/{interview_id}/abandon", response_model=AbandonAck)
+def abandon(interview_id: int, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    return interview_service.abandon_interview(db, user, interview_id)
 
 
 # NOTE: /history must be declared before /{interview_id}

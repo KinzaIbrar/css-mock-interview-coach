@@ -49,7 +49,7 @@ export default function Register() {
         {formError && <Alert tone="danger" live="alert">{formError}</Alert>}
         <TextInput label="Full name" autoComplete="name" error={errors.full_name?.message} {...register('full_name')} />
         <TextInput label="Email" type="email" autoComplete="email" inputMode="email" placeholder="you@example.com" error={errors.email?.message} {...register('email')} />
-        <PasswordField label="Password" autoComplete="new-password" hint="At least 8 characters." error={errors.password?.message} {...register('password')} />
+        <PasswordField label="Password" autoComplete="new-password" hint="At least 10 characters. Avoid common passwords." error={errors.password?.message} {...register('password')} />
         <PasswordField label="Confirm password" autoComplete="new-password" error={errors.confirm?.message} {...register('confirm')} />
         <Button type="submit" size="lg" className="w-full" loading={isSubmitting}>
           {isSubmitting ? 'Creating account' : 'Create account'}

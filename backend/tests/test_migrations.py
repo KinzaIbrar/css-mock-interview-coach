@@ -12,7 +12,7 @@ from app.database.session import Base
 from tests.test_dataset_validation import good
 
 
-HEAD = "0005"  # latest Alembic revision
+HEAD = "0006"  # latest Alembic revision
 
 
 @pytest.fixture()
@@ -251,3 +251,47 @@ def test_0005_downgrade_restores_old_columns_from_the_archive(url):
 
     run_migrations(url)  # and upgrading again works
     assert version(url) == HEAD
+
+
+# ---- migration 0006 (auth hardening: token_version, consent, password_reset_tokens) ------------
+def test_0006_adds_token_version_and_consent_and_password_reset_tokens_table(url):
+    run_migrations(url)
+    assert {"token_version", "consent"} <= columns(url, "users")
+    engine = create_engine(url)
+    assert "password_reset_tokens" in set(inspect(engine).get_table_names())
+    engine.dispose()
+    assert {"user_id", "token_hash", "expires_at", "used_at"} <= columns(url, "password_reset_tokens")
+    assert version(url) == HEAD
+
+
+def test_0006_existing_users_get_safe_defaults_not_fabricated_values(url):
+    """A user row created before this migration (head 0005) gets token_version=0 (matches every token
+    already issued, which has no "tv" claim) and consent={} (no fabricated consent) - never invented."""
+    command.upgrade(_config(url), "0005")
+    ts = "'2024-01-01','2024-01-01'"
+    engine = create_engine(url)
+    with engine.begin() as c:
+        c.execute(text(f"insert into users (id,email,full_name,hashed_password,is_active,preferences,created_at,updated_at) values (1,'u@x.com','U','h',1,'{{}}',{ts})"))
+    engine.dispose()
+
+    run_migrations(url)
+
+    engine = create_engine(url)
+    with engine.connect() as c:
+        row = c.execute(text("select token_version, consent from users")).one()
+    engine.dispose()
+    assert row.token_version == 0
+    assert json.loads(row.consent) == {}
+    assert version(url) == HEAD
+
+
+def test_0006_downgrade_removes_the_new_columns_and_table(url):
+    run_migrations(url)
+    command.downgrade(_config(url), "0005")
+    assert not ({"token_version", "consent"} & columns(url, "users"))
+    engine = create_engine(url)
+    assert "password_reset_tokens" not in set(inspect(engine).get_table_names())
+    engine.dispose()
+    assert version(url) == "0005"
+    run_migrations(url)  # and upgrading again works
+    assert "token_version" in columns(url, "users") and version(url) == HEAD

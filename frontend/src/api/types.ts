@@ -3,7 +3,7 @@
 export type Difficulty = 'easy' | 'medium' | 'hard'
 export type InterviewDifficulty = Difficulty | 'mixed'
 export type InterviewMode = 'mock' | 'practice'
-export type InterviewStatus = 'in_progress' | 'completed'
+export type InterviewStatus = 'in_progress' | 'completed' | 'abandoned'
 /** Where an evaluation came from. The backend sends a string; these are the values it uses. */
 export type EvaluationSource = 'gemini' | 'dev_heuristic' | 'mixed'
 export type FeedbackSource = 'gemini' | 'dev_rules'
@@ -22,6 +22,19 @@ export interface User {
 export interface TokenResponse { access_token: string; token_type: string; user: User }
 export interface RegisterRequest { email: string; password: string; full_name: string }
 export interface LoginRequest { email: string; password: string }
+
+export interface UpdateMeRequest { full_name?: string; preferences?: Record<string, unknown> }
+export interface ChangePasswordRequest { current_password: string; new_password: string }
+export interface ForgotPasswordRequest { email: string }
+/** `dev_reset_token` is only ever set in development (no email provider is configured yet). */
+export interface ForgotPasswordResponse { message: string; dev_reset_token: string | null }
+export interface ResetPasswordRequest { token: string; new_password: string }
+export interface DeleteAccountRequest { password: string }
+export interface ConsentFlag { granted: boolean; updated_at: string | null }
+export interface Consent { camera: ConsentFlag; microphone: ConsentFlag; research: ConsentFlag }
+export interface ConsentUpdateRequest { camera?: boolean; microphone?: boolean; research?: boolean }
+export interface Domains { subjects: string[]; difficulties: string[] }
+export interface AbandonResponse { interview_id: number; status: InterviewStatus }
 
 export interface AiAvailability { available: boolean; reason: string | null; retry_after_seconds: number | null }
 /** `ai_mode` says whether a key is configured; `ai_availability` says whether Gemini can be used right now. */

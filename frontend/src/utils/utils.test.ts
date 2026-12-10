@@ -40,6 +40,12 @@ describe('schemas', () => {
     expect(registerSchema.safeParse({ ...ok, email: 'nope' }).success).toBe(false)
     expect(loginSchema.safeParse({ email: '', password: 'x' }).success).toBe(false)
   })
+  it('enforces a 10-character minimum password (matches the backend policy)', () => {
+    const nine = '123456789'
+    const ten = '1234567890'
+    expect(registerSchema.safeParse({ ...ok, password: nine, confirm: nine }).success).toBe(false)
+    expect(registerSchema.safeParse({ ...ok, password: ten, confirm: ten }).success).toBe(true)
+  })
   it('counts password BYTES (bcrypt limit is 72), not characters', () => {
     const emoji = '😀'.repeat(19) // 19 chars but 76 bytes
     expect(emoji.length).toBeLessThan(72)

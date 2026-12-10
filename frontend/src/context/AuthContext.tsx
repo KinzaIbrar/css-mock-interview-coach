@@ -11,7 +11,7 @@ interface AuthValue {
   status: Status
   signIn: (body: LoginRequest) => Promise<void>
   signUp: (body: RegisterRequest) => Promise<void>
-  /** Client-side only: the backend has no logout endpoint, so this discards the token. */
+  /** Best-effort server logout (revokes the token everywhere) then discards it locally either way. */
   signOut: () => void
 }
 
@@ -23,6 +23,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<Status>(() => (tokenStore.get() ? 'loading' : 'anonymous'))
 
   const signOut = useCallback(() => {
+    // Fire before clearing: the interceptor needs the still-valid token to attach. Best-effort --
+    // network failure, or a token already revoked, must not block signing out locally.
+    if (tokenStore.get()) authApi.logout().catch(() => {})
     tokenStore.clear()
     queryClient.clear() // never keep one user's data in memory for the next
     setUser(null)
