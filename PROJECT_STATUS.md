@@ -1,5 +1,42 @@
 # Project Status
 
+## Upgrade Phase 1a — Dependency split and CI (latest, 2026-12-10)
+
+First slice of `specs/backend.md` §5/§8, following the Phase 0 audit (`specs/AUDIT.md`). Part 1b
+(auth/account endpoints) and 1c (rate limits, PII masking, prompt-injection suite, security headers) are
+planned but not started — see `specs/backend.md`/`specs/safety.md` and the plan recorded in this
+session's conversation.
+
+- **Dependency split** (`specs/backend.md` §5): `backend/requirements.txt` is now runtime-only (no
+  `faiss-cpu`/`sentence-transformers`); `backend/requirements-dev.txt` adds `pytest`, `httpx`,
+  `pip-audit`, and `faiss-cpu` (test-only — needed by `tests/test_vector_retrieval.py`'s real FAISS
+  read against a tiny fixture index; `sentence-transformers`/`torch` are never installed for tests,
+  since that test fakes `embedder._load_model`); `research/requirements.txt` now holds
+  `faiss-cpu`+`sentence-transformers` for offline Colab/researcher use only. `render.yaml`/
+  `DEPLOYMENT.md` already install `requirements.txt` alone, so Render's build no longer resolves the
+  ML packages at all (previously a install-footprint risk, not a runtime-memory one — see AUDIT.md
+  §3's Render risk note).
+- **New test** `backend/tests/test_runtime_imports.py`: poisons `sys.modules` for
+  `faiss`/`sentence_transformers`/`torch` (so `import` of any of them raises `ImportError` regardless of
+  what's actually installed) and asserts `app.main` and every `app.rag.vector.*` module still import
+  cleanly — guards against a future accidental module-level import of a research-only package.
+- **New test** `backend/tests/test_migrations_postgres.py`: runs the real Alembic chain (fresh upgrade
+  to head, idempotency, final table/column shape) against a live Postgres via `TEST_POSTGRES_URL`;
+  skipped unless that env var is set (no Postgres assumed on a dev machine). Kept separate from the
+  existing SQLite-only `tests/test_migrations.py`, whose fixtures insert raw-SQL boolean literals (bare
+  `1`/`0`) that SQLite accepts untyped but Postgres rejects — rewriting those was out of scope here.
+- **New** `.github/workflows/ci.yml`: one `backend` job (Postgres 16 service container, installs
+  `requirements.txt`+`requirements-dev.txt` only, runs the full `pytest` suite with
+  `TEST_POSTGRES_URL` set so the new Postgres migration tests execute for real, then
+  `app.rag.validate` and `pip-audit`) and one `frontend` job (`npm ci`, `npm test`, `npm run build`).
+  Triggers on push to `main` and on every pull request. `npm audit`/secret-scanning (safety.md §9) are
+  deferred to Phase 1c, not included here.
+- **Tests run this session**: backend `pytest -q` → **538 passed, 2 skipped** (the 2 skips are the new
+  Postgres tests, skipped locally with no `TEST_POSTGRES_URL`; they run for real in CI). Frontend tests
+  were not re-run this session (no frontend code changed); CI will run them on every PR going forward.
+  `python -m app.rag.validate` → 112 valid records, unchanged. `pip-audit` was not run locally (this
+  venv is `uv`-managed without `pip` itself installed); it runs in CI's plain-pip environment.
+
 ## Task 18 — Fine-tuning feasibility audit and dataset preparation (latest, 2026-11-18)
 
 Research only; no backend/RAG/FAISS/UI changes, nothing committed/pushed, no paid cloud resources used.

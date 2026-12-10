@@ -1,0 +1,13 @@
+# Tests and lint. Not installed in production (see render.yaml / DEPLOYMENT.md, which install
+# requirements.txt only) -- this file plus requirements.txt is the CI "backend tests" environment.
+-r requirements.txt
+pytest
+httpx
+pip-audit
+# faiss-cpu (not sentence-transformers/torch) is needed only to exercise app.rag.vector.loader against
+# a tiny hand-built fixture index in tests/test_vector_retrieval.py. It is CPU-only, has no torch
+# dependency of its own, and downloads no model -- unlike sentence-transformers, it does not violate the
+# "no heavy ML downloads" rule. sentence-transformers itself is never installed here: tests fake out
+# app.rag.vector.embedder._load_model instead (see tests/test_vector_retrieval.py's FakeModel), so the
+# real embedding model (and the torch it would pull in) is never required to run the test suite.
+faiss-cpu==1.16.0

@@ -1,0 +1,4 @@
+# Offline RAG knowledge-base authoring only (Colab or a researcher's own machine) -- never installed on
+# the deployed backend. See backend/requirements.txt (runtime) and backend/requirements-dev.txt (tests).
+faiss-cpu==1.16.0
+sentence-transformers==6.3.0
