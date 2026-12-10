@@ -63,6 +63,7 @@ Option B – manual: **New → Web Service** → pick the repo, then:
 | `JWT_SECRET` | a random string ≥ 32 chars, e.g. `python -c "import secrets;print(secrets.token_urlsafe(48))"` (Blueprint generates one) |
 | `CORS_ORIGINS` | your Vercel URL, no trailing slash, e.g. `https://css-coach.vercel.app` (comma-separate several) |
 | `GEMINI_API_KEY` | your key (backend only; never put it in Vercel) |
+| `GEMINI_API_KEYS` | optional, comma-separated additional keys for automatic fallback if the first hits a quota/rate limit (see `backend/.env.example`); leave unset if you only have one key |
 | `GEMINI_MODEL` | `gemini-3.8-flash` (unchanged default) |
 | `CORS_ORIGIN_REGEX` | optional, for Vercel preview URLs, e.g. `https://css-coach-.*\.vercel\.app` |
 
