@@ -669,6 +669,1107 @@
       "reviewed_by": null,
       "reviewed_on": null,
       "generated_with_ai": false
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-017",
+      "topic": "Domestic Politics",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Pakistan's Domestic Affairs (20 marks) -- Political\"",
+      "difficulty": "easy",
+      "question": "What are the main recurring causes of political instability in Pakistan, and why does the problem keep repeating across different governments?",
+      "expected_answer": "Key points: frequent changes of government and a weak record of completed terms; civil-military imbalance, with the military seen as a dominant political actor at various points; weak and personality-centred political parties rather than strong institutions; coalition fragility and defections; judicial-executive friction; and economic crises that erode public support quickly. The pattern repeats because underlying structural causes (party institutionalisation, civil-military balance, economic resilience) are rarely addressed, so each new government inherits the same vulnerabilities.",
+      "important_concepts": [
+        "political instability",
+        "civil-military relations",
+        "party institutionalisation",
+        "coalition politics",
+        "governance"
+      ],
+      "evaluation_criteria": [
+        "identifies at least three distinct structural causes, not just 'corruption'",
+        "explains why the pattern recurs rather than only listing symptoms"
+      ],
+      "follow_up_seeds": [
+        "Which single reform would you prioritise to break this cycle, and why?",
+        "How does political instability affect economic policymaking specifically?"
+      ],
+      "tags": [
+        "political-stability",
+        "governance",
+        "domestic-politics"
+      ],
+      "explanation": "Tests structural, institutional reasoning about a recurring domestic problem rather than a single-event answer.",
+      "ai_check_notes": "General, long-settled characterisation of Pakistan's political-instability pattern; checked against established political-science and current-affairs commentary rather than a single breaking-news claim, since the question deliberately avoids naming any specific government or event."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-018",
+      "topic": "Demography and Social Policy",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Pakistan's Domestic Affairs (20 marks) -- Social\"",
+      "difficulty": "easy",
+      "question": "What is meant by Pakistan's 'youth bulge' or demographic dividend, and what has to happen for it to become an economic asset rather than a liability?",
+      "expected_answer": "Key points: Pakistan has one of the youngest and fastest-growing populations in the region, with a large working-age cohort now and in coming decades. This is a potential 'demographic dividend' if enough productive jobs, quality education and skills training, and health services are available. If not, it becomes a liability: rising unemployment, underemployment, social frustration and pressure on public services. Realising the dividend requires sustained investment in education and vocational skills, job creation (including in export-oriented and digital sectors), lower population growth over time through family planning access, and political stability to attract investment.",
+      "important_concepts": [
+        "demographic dividend",
+        "youth bulge",
+        "population growth",
+        "human capital",
+        "job creation",
+        "family planning"
+      ],
+      "evaluation_criteria": [
+        "defines the demographic dividend correctly",
+        "explains at least two conditions needed to realise it",
+        "notes the risk if those conditions are not met"
+      ],
+      "follow_up_seeds": [
+        "Which sector do you think could absorb the largest share of new entrants to the workforce?"
+      ],
+      "tags": [
+        "demographics",
+        "youth",
+        "human-capital"
+      ],
+      "explanation": "A conceptual definition question that also tests the ability to link population trends to policy requirements.",
+      "ai_check_notes": "Durable demographic framing (youth bulge / demographic dividend concept and its standard preconditions); not tied to a specific recent statistic, so no live figure needed beyond the well-established characterisation of Pakistan's age structure."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-019",
+      "topic": "Urbanization",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Pakistan's Domestic Affairs (20 marks) -- Social\"",
+      "difficulty": "medium",
+      "question": "What are the main challenges created by rapid urbanisation in Pakistan's major cities, and what policy responses would help manage it?",
+      "expected_answer": "Key points: rapid rural-to-urban migration and natural urban growth have outpaced planning, producing informal settlements/katchi abadis, inadequate housing, water and sanitation shortfalls, traffic congestion, solid-waste management problems, and strain on health and education services. Climate-linked risks (urban flooding, heat islands) compound this. Responses include updated master planning and land-use regulation, investment in affordable housing and basic services, public transport (e.g. mass-transit systems already built in some cities), decentralised municipal governance with real fiscal authority, and regularising informal settlements rather than only evicting them.",
+      "important_concepts": [
+        "urbanisation",
+        "informal settlements",
+        "katchi abadi",
+        "municipal governance",
+        "urban planning",
+        "public transport"
+      ],
+      "evaluation_criteria": [
+        "identifies multiple distinct urban challenges, not just 'overcrowding'",
+        "proposes specific, realistic policy responses",
+        "shows awareness of municipal governance/fiscal constraints"
+      ],
+      "follow_up_seeds": [
+        "Why do local governments in Pakistan often struggle to manage urban services effectively?",
+        "How does urbanisation interact with climate risk such as urban flooding?"
+      ],
+      "tags": [
+        "urbanization",
+        "governance",
+        "social-policy"
+      ],
+      "explanation": "A structure-cause-response question typical of the compulsory Current Affairs paper's domestic/social component.",
+      "ai_check_notes": "General description of Pakistan's urbanisation challenges (informal settlements, service gaps, municipal governance weakness); these are long-standing, well-documented structural issues rather than a single recent data point, so treated as a lasting-issue question."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-020",
+      "topic": "Education Policy",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Pakistan's Domestic Affairs (20 marks) -- Social\"",
+      "difficulty": "medium",
+      "question": "Pakistan has one of the largest out-of-school child populations in the world. What are the main drivers of this, and what reforms would have the greatest impact?",
+      "expected_answer": "Key points: drivers include poverty and the opportunity cost of schooling (child labour), inadequate school infrastructure especially in rural areas, gender gaps (particularly affecting girls in some regions), low public education spending as a share of GDP, poor teacher quality and accountability, security concerns in some areas, and weak enforcement of compulsory-education laws. Provinces such as Sindh and Balochistan, and girls specifically, are disproportionately affected. High-impact reforms include increasing and better targeting education spending, conditional cash transfers to offset the opportunity cost for poor families, expanding and upgrading rural schools, teacher training and accountability, and province-specific, gender-sensitive enrolment drives, since education is a devolved provincial subject after the 18th Amendment.",
+      "important_concepts": [
+        "out-of-school children",
+        "education spending",
+        "gender gap",
+        "devolution",
+        "18th amendment",
+        "conditional cash transfer"
+      ],
+      "evaluation_criteria": [
+        "explains multiple distinct drivers (economic, infrastructural, gender, governance)",
+        "notes the provincial/devolved dimension",
+        "proposes specific reforms rather than a vague call to 'improve education'"
+      ],
+      "follow_up_seeds": [
+        "Why might conditional cash transfers work better than simply building more schools?",
+        "How does the 18th Amendment affect who is responsible for fixing this?"
+      ],
+      "tags": [
+        "education",
+        "out-of-school-children",
+        "social-policy"
+      ],
+      "explanation": "A classic analytical question: candidates should separate the scale of the problem from its causes and then its remedies.",
+      "ai_check_notes": "Checked current figures via multiple 2025-26 reports (UNICEF ~25.1 million out-of-school children aged 5-16; government and Pakistan Economic Survey 2025-26 estimates ranging roughly 20-26 million depending on methodology and survey). Deliberately avoided stating one precise headline number in expected_answer since estimates vary materially by source/survey; kept the answer to the durable structural drivers and reforms, which the evaluation_criteria also reward over rote figure recall."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [
+        {
+          "title": "Pakistan wins Indus waters battle at The Hague, but India threat remains",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/9/1/pakistan-wins-indus-waters-battle-at-the-hague-but-india-threat-remains",
+          "page": "",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "time_sensitive": true,
+      "valid_as_of": "2026-12-10",
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-021",
+      "topic": "Pakistan-India Relations",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Pakistan's External Affairs (40 marks) -- Pakistan's relations with its Neighbors (India, China, Afghanistan, Russia)\"",
+      "difficulty": "medium",
+      "question": "What are the core, long-running sources of tension between Pakistan and India, and how have they evolved in recent years?",
+      "expected_answer": "Key points (lasting issues): the unresolved Kashmir dispute is the core issue; recurring cross-border militancy allegations and terrorism incidents that repeatedly freeze dialogue; the Indus Waters Treaty (1960) governing shared river water, which had survived prior wars but came under serious strain after the 2025 Pahalgam attack, when India said it was putting the treaty in abeyance; periodic military stand-offs and limited strikes; near-total suspension of trade and diplomatic downgrades; and competing narratives presented to international audiences. As of late 2026, India maintains the treaty is suspended and has accelerated work on western-river projects, while Pakistan and a Court of Arbitration under the treaty have held that it remains legally in force; the dispute over the treaty's status is unresolved and was reportedly not part of other bilateral contacts.",
+      "important_concepts": [
+        "kashmir dispute",
+        "indus waters treaty",
+        "cross-border terrorism",
+        "bilateral trade suspension",
+        "court of arbitration"
+      ],
+      "evaluation_criteria": [
+        "names Kashmir as the core dispute and at least two other distinct sources of tension",
+        "explains the Indus Waters Treaty dispute's cause and current contested status, not just that 'tensions exist'",
+        "avoids presenting only one side's narrative as settled fact"
+      ],
+      "follow_up_seeds": [
+        "Why does India say the treaty is in abeyance while Pakistan and the arbitration tribunal say it remains in force?",
+        "What would have to change for sustained Pakistan-India dialogue to resume?"
+      ],
+      "tags": [
+        "india",
+        "indus-waters-treaty",
+        "kashmir",
+        "bilateral-relations"
+      ],
+      "explanation": "Tests whether the candidate can separate the durable dispute (Kashmir) from an evolving, currently contested flashpoint (the treaty), and present both sides fairly.",
+      "ai_check_notes": "Opened the Al Jazeera report (1 Sept 2026) on the Court of Arbitration's 31 Aug 2026 ruling that the treaty remains in force, and cross-checked against ISAS/Chatham House analysis and a November 2026 report that the treaty's suspension was not addressed in recent India-Pakistan contacts. Rewrote the answer to present both India's 'abeyance' position and Pakistan/tribunal's 'still in force' position as contested, not as a settled fact either way, and added the 'as of late 2026' caveat since the dispute is actively unresolved."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": true,
+      "valid_as_of": "2026-12-10",
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-022",
+      "topic": "Kashmir Issue",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Global Issues (40 marks) -- Kashmir Issue\"",
+      "difficulty": "hard",
+      "question": "Trace the Kashmir dispute's background and explain why it remains unresolved after more than seven decades, including the current state of the dispute.",
+      "expected_answer": "Key points: Kashmir's accession at Partition (1947) was contested, leading to the first India-Pakistan war and UN Security Council resolutions (1948-49) calling for a plebiscite that was never held. Pakistan's position rests on the UN resolutions and the right of self-determination; India's position is that Kashmir's accession is final and the matter is internal. Further wars (1965, 1999 Kargil) and sustained insurgency/unrest in Indian-administered Kashmir kept the dispute active. In August 2019, India revoked Jammu and Kashmir's special constitutional status (Article 370) and reorganised it into two union territories; India's Supreme Court upheld this in 2023. As of the most recent reporting available (mid-to-late 2026), Jammu and Kashmir remains a union territory without restored statehood, while Pakistan continues to reject the 2019 move as unilateral and illegal and raises the issue at the UN and OIC; India maintains the matter is closed and domestic. The dispute remains unresolved because both states treat it as a core national and territorial-integrity issue, making compromise politically very costly on either side.",
+      "important_concepts": [
+        "partition",
+        "un security council resolutions",
+        "plebiscite",
+        "article 370",
+        "self-determination",
+        "line of control"
+      ],
+      "evaluation_criteria": [
+        "explains the historical origin accurately (partition, UN resolutions, plebiscite)",
+        "presents both Pakistan's and India's positions without asserting either as objectively correct",
+        "describes the 2019 Article 370 change and its current, unresolved status",
+        "explains structurally why the dispute persists rather than only narrating events"
+      ],
+      "follow_up_seeds": [
+        "What role, if any, can third parties or the UN realistically play now?",
+        "How has the nature of the dispute changed since 2019 compared to the earlier decades?"
+      ],
+      "tags": [
+        "kashmir",
+        "india",
+        "self-determination",
+        "un-resolutions"
+      ],
+      "explanation": "A core compulsory-paper question; strong answers are historically accurate, balanced between the two national positions, and clear about what has and has not changed.",
+      "ai_check_notes": "Checked the current (post-2019) status against August 2026 seventh-anniversary coverage: Article 370 remains abrogated, J&K is still a union territory with an elected assembly, statehood has not been restored, and the 2023 Supreme Court verdict upholding the change stands; political opposition (e.g. the J&K government) continues to seek restoration of special status. Framed India's and Pakistan's positions separately rather than adjudicating between them, and added the 'most recent reporting available' caveat since the political status could change."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-023",
+      "topic": "Pakistan-China Relations",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Pakistan's External Affairs (40 marks) -- Pakistan's relations with its Neighbors (India, China, Afghanistan, Russia)\"",
+      "difficulty": "medium",
+      "question": "Beyond CPEC, what are the main pillars of the Pakistan-China relationship, and what limits does this partnership have?",
+      "expected_answer": "Key points: beyond economic/infrastructure cooperation (CPEC), the relationship rests on a long-standing strategic and defence partnership (joint military exercises, arms transfers including fighter aircraft and naval vessels), consistent Chinese diplomatic backing for Pakistan at the UN (e.g. on Kashmir-related statements and shielding against certain resolutions), close coordination on regional security, and People-to-people/educational exchange. Limits include debt-repayment and financing concerns tied to CPEC loans, security risks to Chinese nationals and projects from militant attacks (raising friction over project security), China's own careful balancing of its relationship with India, and limited Chinese appetite to get directly involved in Pakistan's bilateral disputes (e.g. Kashmir) beyond general statements. The relationship is often described as an 'all-weather' strategic partnership, but it is primarily state-to-state and economic/strategic rather than a formal mutual-defence alliance.",
+      "important_concepts": [
+        "cpec",
+        "all-weather partnership",
+        "defence cooperation",
+        "debt sustainability",
+        "security of chinese nationals",
+        "diplomatic backing"
+      ],
+      "evaluation_criteria": [
+        "identifies at least two pillars beyond CPEC (e.g. defence, diplomatic backing)",
+        "explains at least two genuine limits or frictions, not just praise for the relationship",
+        "avoids overstating it as a formal defence alliance"
+      ],
+      "follow_up_seeds": [
+        "How has the security of Chinese nationals in Pakistan affected the relationship in recent years?",
+        "Does China's relationship with India constrain how far it will go for Pakistan?"
+      ],
+      "tags": [
+        "china",
+        "cpec",
+        "strategic-partnership",
+        "foreign-policy"
+      ],
+      "explanation": "Tests whether the candidate can go beyond 'China is Pakistan's best friend' to a structured, balanced account of the partnership's substance and limits.",
+      "ai_check_notes": "General, multi-year characterisation of the Pakistan-China strategic/defence/diplomatic relationship and its known structural limits (debt, project security, China's India balancing); not anchored to a single recent event, so treated as a durable rather than time-sensitive question."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": true,
+      "valid_as_of": "2026-12-10",
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-024",
+      "topic": "Pakistan-Afghanistan Relations",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Pakistan's External Affairs (40 marks) -- Pakistan's relations with its Neighbors (India, China, Afghanistan, Russia)\"",
+      "difficulty": "medium",
+      "question": "Why have Pakistan-Afghanistan relations deteriorated sharply since the Taliban's return to power in 2021, and what is at stake for Pakistan?",
+      "expected_answer": "Key points: Pakistan hoped a Taliban government would curb the Tehrik-i-Taliban Pakistan (TTP), which uses Afghan territory as a sanctuary, but Islamabad says attacks on Pakistani security forces have instead risen; Kabul denies harbouring the TTP. This has produced direct border friction, including cross-border strikes and clashes along the Durand Line (which Afghanistan has historically not formally recognised as the international border) since 2024-25, periodic closures of key crossings that hurt bilateral trade, and the large-scale repatriation of Afghan refugees from Pakistan, which Kabul has criticised. What is at stake for Pakistan: internal security in the former tribal districts and Balochistan, the economic cost of closed trade routes and transit disputes, and the broader question of whether any Afghan government can or will control militant groups operating from its soil.",
+      "important_concepts": [
+        "ttp",
+        "durand line",
+        "border closures",
+        "afghan refugee repatriation",
+        "cross-border militancy"
+      ],
+      "evaluation_criteria": [
+        "explains the core cause (TTP sanctuary dispute) accurately",
+        "names at least two concrete consequences (border clashes, trade/crossing closures, refugee repatriation)",
+        "presents the TTP-sanctuary dispute as contested (Pakistan's accusation vs Afghan denial) rather than settled fact"
+      ],
+      "follow_up_seeds": [
+        "Why does Afghanistan not formally recognise the Durand Line, and how does that affect the dispute?",
+        "What leverage, if any, does Pakistan have to change Kabul's approach to the TTP?"
+      ],
+      "tags": [
+        "afghanistan",
+        "ttp",
+        "durand-line",
+        "border-security"
+      ],
+      "explanation": "Tests understanding of a currently active, fast-moving bilateral crisis while keeping the core structural driver (TTP sanctuary) separate from day-to-day event details.",
+      "ai_check_notes": "Checked against Al Jazeera's October 2025 explainer on the border clashes and later 2026 reporting (Daily Sabah op-ed citing a UN monitoring estimate of roughly 6,000 TTP fighters in Afghanistan). Casualty figures from both sides vary sharply and are disputed, so none are quoted in expected_answer; I found no late-2026 reporting confirming a ceasefire or reopened crossings, so the answer is deliberately framed around the structural dispute rather than a specific current military tally, and is marked time-sensitive since the situation is actively evolving."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-025",
+      "topic": "Pakistan-Russia Relations",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Pakistan's External Affairs (40 marks) -- Pakistan's relations with its Neighbors (India, China, Afghanistan, Russia)\"",
+      "difficulty": "easy",
+      "question": "How has the Pakistan-Russia relationship changed since the Cold War, and what limits its growth today?",
+      "expected_answer": "Key points: during the Cold War, Pakistan aligned with the US while Russia (the Soviet Union) was closely tied to India, keeping Pakistan-Russia relations distant and at times adversarial (notably over Afghanistan in the 1980s). Since the 2010s, both sides have sought modest improvement: increased diplomatic contact, limited defence and energy cooperation discussions (including proposals for a Pakistan Stream gas pipeline and some military hardware deals), and shared interest in regional stability in Afghanistan. Limits on growth include Russia's much deeper and longer-standing strategic and defence partnership with India, which Moscow is reluctant to jeopardise; Western sanctions on Russia complicating financing and payments; and the relationship still being far smaller in scale than Pakistan's ties with China, the Gulf states or the US.",
+      "important_concepts": [
+        "cold war alignment",
+        "pakistan stream gas pipeline",
+        "russia-india ties",
+        "sanctions",
+        "diversified foreign policy"
+      ],
+      "evaluation_criteria": [
+        "explains the historical Cold War context correctly",
+        "identifies at least two reasons the relationship has not grown further despite improved ties"
+      ],
+      "follow_up_seeds": [
+        "Why might Russia be cautious about deepening ties with Pakistan while it maintains strong ties with India?"
+      ],
+      "tags": [
+        "russia",
+        "foreign-policy",
+        "regional-diplomacy"
+      ],
+      "explanation": "A straightforward historical-to-present trajectory question on a secondary but syllabus-named bilateral relationship.",
+      "ai_check_notes": "General, well-established historical framing (Cold War alignment, India-Russia depth, post-2010s modest Pakistan-Russia engagement); no volatile recent claim requiring a live source check."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-026",
+      "topic": "Pakistan-Iran Relations",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Pakistan's External Affairs (40 marks) -- Pakistan's relations with the Muslim World (Iran, Saudi Arabia, Indonesia, Turkey)\"",
+      "difficulty": "medium",
+      "question": "What keeps the Iran-Pakistan gas pipeline stalled after two decades, and what would it take to actually complete it?",
+      "expected_answer": "Key points: the pipeline (sometimes called the IP or 'Peace Pipeline') was conceived in the 1990s-2000s to bring Iranian gas to energy-short Pakistan. Iran has completed its roughly 1,100 km section to the border, but Pakistan has not built its side mainly because of the risk of US sanctions on any entity doing business with Iran's energy sector, which deters financing and contractors; Iran has at times threatened arbitration or penalties over the delay (reportedly seeking billions of dollars in damages), while Pakistan has sought extensions or an out-of-court settlement. Completion would require either a US sanctions waiver for Pakistan, a broader US-Iran de-escalation that eases sanctions risk, or Pakistan accepting the financial and diplomatic cost of proceeding without a waiver -- none of which has happened as of the most recent available reporting, even though periodic diplomatic contact keeps the idea alive.",
+      "important_concepts": [
+        "ip gas pipeline",
+        "us sanctions",
+        "energy security",
+        "arbitration",
+        "sanctions waiver"
+      ],
+      "evaluation_criteria": [
+        "identifies US sanctions risk as the central obstacle, not just 'lack of funds'",
+        "explains the current contested/stalled status rather than claiming either revival or final cancellation as certain",
+        "notes the dispute/arbitration dimension"
+      ],
+      "follow_up_seeds": [
+        "Why would completing this pipeline matter for Pakistan's energy security specifically?",
+        "What would change in the regional picture if US-Iran tensions eased significantly?"
+      ],
+      "tags": [
+        "iran",
+        "energy-security",
+        "sanctions",
+        "pipeline"
+      ],
+      "explanation": "A good test of whether a candidate understands how international sanctions regimes can stall a purely bilateral infrastructure project.",
+      "ai_check_notes": "Checked against multiple 2026 Pakistani business-press reports (Tribune, ProfitPakistanToday, PIDE analysis) on the stalled status, Iran's 2024 arbitration claim, a brief June 2026 US sanctions relief license that was replaced by a wind-down license in July 2026, and renewed 'revival talk' through mid-2026 with no completion. Deliberately did not state the project as either imminently revived or permanently cancelled, since reporting conflicts and the core driver (sanctions risk) is the durable fact being tested, not the week-to-week status."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-027",
+      "topic": "Pakistan-Saudi Arabia Relations",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Pakistan's External Affairs (40 marks) -- Pakistan's relations with the Muslim World (Iran, Saudi Arabia, Indonesia, Turkey)\"",
+      "difficulty": "easy",
+      "question": "What are the main pillars of Pakistan-Saudi Arabia relations, and why is this relationship economically significant for Pakistan?",
+      "expected_answer": "Key points: the relationship combines religious/cultural ties (Saudi Arabia's custodianship of the two holy mosques and Hajj/Umrah links), a long-standing security and defence relationship (training cooperation, past deployments), and deep economic links: Saudi Arabia is consistently one of the largest sources of remittances from overseas Pakistani workers, a major oil-on-deferred-payment and financial-support partner during balance-of-payments crises, and a growing source of direct investment interest (e.g. in mining, energy). Economically, the relationship matters because remittance inflows and Saudi financial support (deposits, loans, oil facilities) are an important cushion for Pakistan's foreign-exchange reserves, especially during periods of economic stress.",
+      "important_concepts": [
+        "remittances",
+        "hajj and umrah",
+        "balance of payments support",
+        "overseas workers",
+        "defence cooperation"
+      ],
+      "evaluation_criteria": [
+        "names at least two distinct pillars (e.g. religious/labour and financial/security)",
+        "explains clearly why the relationship matters for Pakistan's foreign-exchange position"
+      ],
+      "follow_up_seeds": [
+        "What would happen to Pakistan's external account if Gulf remittances fell sharply?"
+      ],
+      "tags": [
+        "saudi-arabia",
+        "remittances",
+        "gulf-relations"
+      ],
+      "explanation": "Tests basic but important knowledge of why a Gulf relationship matters beyond religious/cultural framing.",
+      "ai_check_notes": "General characterisation of Saudi Arabia's role in remittances and balance-of-payments support; consistent with the FY26 remittance reporting checked for ca-032 (Saudi Arabia as the largest single-country source). No single volatile figure stated here."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-028",
+      "topic": "Pakistan-Turkiye Relations",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Pakistan's External Affairs (40 marks) -- Pakistan's relations with the Muslim World (Iran, Saudi Arabia, Indonesia, Turkey)\"",
+      "difficulty": "hard",
+      "question": "Assess the depth and limits of the Pakistan-Turkiye defence partnership, using recent cooperation on drones and naval technology as evidence.",
+      "expected_answer": "Key points: the partnership has grown from cultural and diplomatic closeness into substantial defence-industrial cooperation: Pakistan acquired Bayraktar TB2 and later Akinci armed drones from Turkiye's Baykar, the two air forces have repeatedly described 'growing strategic convergence', Turkish-designed MILGEM-class corvettes have been built for the Pakistan Navy, and in 2025-26 there were reports (not all officially confirmed) of plans for a Turkish-linked drone-assembly facility in Pakistan and of expanded talks on unmanned systems, electronic warfare and aerospace cooperation, including a multi-country defence-industry memorandum involving Turkiye, Qatar and Indonesia. Limits: much of this cooperation (e.g. the assembly-plant reports) rests on unofficial or anonymously sourced reporting rather than confirmed government announcements; Turkiye's own defence-export capacity and geopolitical balancing (including its relations with other regional states) constrain how far it can prioritise Pakistan; and the relationship remains smaller in scale and strategic weight than Pakistan's ties with China. A balanced answer treats the drone-factory reports as credible but not fully confirmed.",
+      "important_concepts": [
+        "bayraktar drones",
+        "baykar",
+        "milgem corvettes",
+        "defence-industrial cooperation",
+        "strategic convergence"
+      ],
+      "evaluation_criteria": [
+        "cites at least two concrete cooperation examples (drones, naval)",
+        "distinguishes confirmed cooperation from reported-but-unconfirmed plans",
+        "assesses scale/limits rather than only praising the partnership"
+      ],
+      "follow_up_seeds": [
+        "Why might governments decline to confirm reports of a joint drone-production facility even if talks are advanced?",
+        "How does this partnership compare in scale to Pakistan's defence ties with China?"
+      ],
+      "tags": [
+        "turkiye",
+        "defence-cooperation",
+        "drones",
+        "foreign-policy"
+      ],
+      "explanation": "A harder evaluative question requiring the candidate to weigh confirmed facts against unconfirmed media reports -- a realistic board-level skill.",
+      "ai_check_notes": "Checked against Dawn/ISPR reporting on 'growing strategic convergence' statements, a December 2025 Bloomberg-sourced report (via multiple outlets) on a planned drone-assembly facility that neither government confirmed on record, and a May 2026 report of the Pakistani air chief's visit and talks on unmanned systems/electronic warfare, plus an October 2026 multi-country 'Badr' defence MoU. Flagged the assembly-plant reports explicitly as unconfirmed/anonymously sourced in the answer rather than stated as settled fact."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-029",
+      "topic": "Pakistan-US Relations",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Pakistan's External Affairs (40 marks) -- Pakistan's relations with the United States\"",
+      "difficulty": "medium",
+      "question": "Pakistan-US relations have often been described as cyclical, warming and cooling repeatedly. What drives this pattern, and what keeps the relationship from either breaking down completely or becoming a stable long-term alliance?",
+      "expected_answer": "Key points: the relationship has historically warmed during periods when the US needed Pakistan's cooperation on a specific strategic priority (the Cold War, the 1980s Afghan war against Soviet occupation, and post-9/11 counterterrorism), and cooled once that priority receded or trust broke down (e.g. sanctions after Pakistan's 1998 nuclear tests, tension over the 2011 Abbottabad raid, and later US frustration over alleged safe havens for militants). What keeps it from fully breaking down: Pakistan's geostrategic location and its relevance to Afghanistan-related stability, economic and trade ties, and periodic US interest in counterterrorism cooperation. What keeps it from becoming a stable long-term alliance: diverging core interests (the US prioritising its relationship with India in the region; Pakistan prioritising its relationship with China and its India-centred security concerns), and recurring trust deficits over militancy. The result is a relationship of narrow, transactional cooperation rather than a settled strategic partnership.",
+      "important_concepts": [
+        "transactional relationship",
+        "counterterrorism cooperation",
+        "sanctions",
+        "abbottabad raid",
+        "strategic divergence"
+      ],
+      "evaluation_criteria": [
+        "identifies the 'needs-based warming, trust-deficit cooling' pattern with at least two historical examples",
+        "explains the structural reasons it stays transactional rather than becoming a stable alliance"
+      ],
+      "follow_up_seeds": [
+        "Is Pakistan's deepening relationship with China a cause or a consequence of its uneven relationship with the US?"
+      ],
+      "tags": [
+        "united-states",
+        "foreign-policy",
+        "counterterrorism"
+      ],
+      "explanation": "Tests the ability to identify a recurring pattern across decades and explain its structural drivers, a classic CSS-style analytical question.",
+      "ai_check_notes": "Durable, well-established historical pattern (Cold War / Afghan-war / post-9/11 cycles of cooperation and estrangement); not anchored to any single recent event, so no live-source check was needed beyond general historical accuracy."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-030",
+      "topic": "Pakistan and the United Nations",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Pakistan's External Affairs (40 marks) -- Pakistan's relations with Regional and International Organizations (UN, SAARC, ECO, OIC, WTO, GCC)\"",
+      "difficulty": "easy",
+      "question": "What role has Pakistan historically played in the United Nations, and what is it seeking from UN reform debates today?",
+      "expected_answer": "Key points: Pakistan has been a UN member since 1947 and has consistently been one of the largest contributors of troops to UN peacekeeping operations over the decades (it was once the single largest contributor and remains among the top contributing countries), has served multiple terms as a non-permanent UN Security Council member, and regularly raises the Kashmir dispute at UN forums. In ongoing debates about UN Security Council reform, Pakistan (through platforms like the 'Uniting for Consensus' group) generally argues against simply adding more permanent veto-holding members, favouring instead expansion of non-permanent, elected seats so smaller and middle-power states have a fairer voice, and has also raised concerns that major troop-contributing countries are often excluded from key peacekeeping-mandate decisions.",
+      "important_concepts": [
+        "un peacekeeping",
+        "un security council",
+        "uniting for consensus",
+        "non-permanent seat",
+        "un reform"
+      ],
+      "evaluation_criteria": [
+        "correctly describes Pakistan's historical peacekeeping role",
+        "explains Pakistan's position on Security Council reform accurately, not just 'Pakistan wants a bigger role'"
+      ],
+      "follow_up_seeds": [
+        "Why might Pakistan prefer more elected seats over more permanent veto-holding seats?"
+      ],
+      "tags": [
+        "united-nations",
+        "peacekeeping",
+        "un-reform"
+      ],
+      "explanation": "Tests basic factual knowledge of Pakistan's UN engagement plus awareness of an ongoing institutional debate.",
+      "ai_check_notes": "Checked against UN peacekeeping's own October-December 2025 country-contribution tables and a March 2026 Friday Times piece, which show Pakistan consistently ranking around fifth among troop contributors in that period (government statements claim the same), down from its earlier position as the largest contributor; also checked an Arab News report on Pakistan raising exclusion of major troop contributors from mandate decisions. Deliberately phrased the ranking as 'among the top contributing countries' rather than committing to an exact current rank, since monthly UN tables shift the order slightly."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-031",
+      "topic": "Pakistan and the OIC",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Pakistan's External Affairs (40 marks) -- Pakistan's relations with Regional and International Organizations (UN, SAARC, ECO, OIC, WTO, GCC)\"",
+      "difficulty": "medium",
+      "question": "What role does Pakistan play within the Organisation of Islamic Cooperation (OIC), and how effective has the OIC been at advancing the causes Pakistan raises there, such as Kashmir and Palestine?",
+      "expected_answer": "Key points: Pakistan is a founding member of the OIC (established 1969) and has used it as a diplomatic platform to internationalise the Kashmir dispute (through the OIC's Contact Group on Jammu and Kashmir) and to rally collective statements supporting the Palestinian cause. The OIC regularly issues resolutions and holds summits on both issues. Effectiveness is limited, however: the OIC operates by consensus among 57 diverse member states with differing bilateral interests (including some members' growing economic and diplomatic ties with India or varying positions on Israel-related diplomacy), so its statements are largely declaratory rather than backed by binding enforcement or collective action. A balanced answer notes that the OIC provides diplomatic visibility and solidarity rather than material leverage.",
+      "important_concepts": [
+        "oic",
+        "contact group on jammu and kashmir",
+        "consensus-based organisation",
+        "palestine",
+        "declaratory diplomacy"
+      ],
+      "evaluation_criteria": [
+        "explains Pakistan's specific use of the OIC (Kashmir Contact Group, Palestine solidarity)",
+        "assesses effectiveness honestly, noting the consensus/enforcement limitation rather than assuming OIC statements change outcomes"
+      ],
+      "follow_up_seeds": [
+        "Why do some OIC member states take a different line on Israel-related diplomacy than Pakistan does?"
+      ],
+      "tags": [
+        "oic",
+        "kashmir",
+        "palestine",
+        "multilateral-diplomacy"
+      ],
+      "explanation": "Tests whether a candidate can distinguish a platform's diplomatic value from its practical enforcement power.",
+      "ai_check_notes": "Checked against standard, long-established facts about OIC founding (1969) and its Kashmir Contact Group mechanism; this is stable institutional knowledge rather than a fast-moving current event, so no additional live search was run beyond the general-knowledge baseline."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-032",
+      "topic": "Pakistan and the GCC",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Pakistan's External Affairs (40 marks) -- Pakistan's relations with Regional and International Organizations (UN, SAARC, ECO, OIC, WTO, GCC)\"",
+      "difficulty": "easy",
+      "question": "Why are the Gulf Cooperation Council (GCC) states economically important to Pakistan, and what risk does this dependence create?",
+      "expected_answer": "Key points: GCC states, especially Saudi Arabia and the UAE, host millions of overseas Pakistani workers and are consistently the largest source of remittances into Pakistan -- together with other GCC states they account for well over half of Pakistan's total annual remittance inflows, which reached a record level in the 2025-26 fiscal year. The Gulf is also an important source of oil-on-deferred-payment arrangements, financial deposits/loans during balance-of-payments stress, and growing direct investment interest. The risk this creates is concentration: because such a large share of foreign-exchange inflows depends on a small number of Gulf labour markets and governments, any slowdown in Gulf hiring, oil-price-driven budget cuts in those states, or diplomatic friction could quickly weaken Pakistan's external account and reserves.",
+      "important_concepts": [
+        "remittances",
+        "gcc",
+        "overseas workers",
+        "balance of payments",
+        "concentration risk"
+      ],
+      "evaluation_criteria": [
+        "explains the remittance/labour-migration link clearly",
+        "identifies the concentration-risk dimension explicitly, not just that remittances are 'large'"
+      ],
+      "follow_up_seeds": [
+        "What could Pakistan do to reduce this concentration risk over time?"
+      ],
+      "tags": [
+        "gcc",
+        "remittances",
+        "gulf-relations",
+        "economy"
+      ],
+      "explanation": "Links a bilateral-relations topic to an economic-vulnerability argument, which examiners reward over a purely descriptive answer.",
+      "ai_check_notes": "Checked FY26 (July 2025-June 2026) State Bank-sourced reporting via Dawn/Gulf News/Arab News: total remittances hit a record roughly $41.6bn in FY26 (up from about $38.3bn in FY25), with Saudi Arabia and the UAE together accounting for nearly half, and GCC states overall for well over half. Used the rounded, well-corroborated 'well over half' framing rather than a single precise monthly figure, since month-to-month numbers (e.g. individual July/August 2026 inflows) move and were not the stable fact being tested."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-033",
+      "topic": "Nuclear Politics in South Asia",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Global Issues (40 marks) -- Nuclear Politics in South Asia\"",
+      "difficulty": "hard",
+      "question": "How do India and Pakistan's nuclear postures create both deterrence stability and crisis risk in South Asia?",
+      "expected_answer": "Key points: both states became overt nuclear-weapon states after the 1998 tests and maintain deterrence postures intended to prevent large-scale conventional war, partly by raising the cost of escalation. This has arguably prevented a full-scale war since 1998 despite serious crises (the 1999 Kargil conflict, the 2001-02 military stand-off, the 2019 Balakot/Pulwama crisis, and later episodes), which supporters of deterrence cite as evidence of 'stability'. However, risks remain: short flight times and close geography compress decision-making windows; the absence of a declared Pakistani 'no first use' policy alongside ambiguity about thresholds creates uncertainty; the presence of militant non-state actors able to trigger a crisis (as in 2001 and 2008) complicates deterrence logic, which assumes rational state-to-state signalling; and the lack of robust, sustained bilateral crisis-communication mechanisms means misperception during a fast-moving crisis could escalate faster than either side intends. A balanced answer treats deterrence as stabilising at the level of all-out war while still allowing space for limited conflict and dangerous crises below that threshold.",
+      "important_concepts": [
+        "nuclear deterrence",
+        "no first use",
+        "crisis stability",
+        "balakot",
+        "non-state actors",
+        "escalation"
+      ],
+      "evaluation_criteria": [
+        "explains both the stabilising and destabilising effects clearly, not only one side",
+        "cites at least two historical crises as evidence",
+        "engages with the specific South Asian risk factors (geography, non-state actors), not generic nuclear-deterrence theory alone"
+      ],
+      "follow_up_seeds": [
+        "Why does the involvement of non-state actors complicate classical deterrence theory in this region specifically?",
+        "What confidence-building measures exist between India and Pakistan on nuclear risk, and how robust are they?"
+      ],
+      "tags": [
+        "nuclear-deterrence",
+        "india",
+        "crisis-stability",
+        "south-asia"
+      ],
+      "explanation": "A genuinely hard analytical question requiring the candidate to argue both sides of the 'stability-instability paradox' rather than pick one.",
+      "ai_check_notes": "Durable strategic-studies framing (the stability-instability paradox applied to India-Pakistan deterrence since 1998) drawing on well-documented historical crises (Kargil 1999, 2001-02 stand-off, 2019 Balakot/Pulwama); these are settled historical events, not live current-affairs claims, so no further source check was needed beyond confirming the sequence of crises."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-034",
+      "topic": "Nuclear Proliferation and Nuclear Security",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Global Issues (40 marks) -- Nuclear Proliferation and Nuclear Security\"",
+      "difficulty": "hard",
+      "question": "Why has Pakistan declined to sign the Non-Proliferation Treaty (NPT) and the Comprehensive Test Ban Treaty (CTBT), and what consequences has this had?",
+      "expected_answer": "Key points: Pakistan argues it cannot sign the NPT as a non-nuclear-weapon state because that would require giving up the weapons it developed in response to India's nuclear programme, while the NPT does not offer it recognition as a nuclear-weapon state either; it has said it would consider the CTBT only in a manner consistent with its national-security interests and historically linked this to India's stance, without ever actually ratifying it. Pakistan frames its position as one of 'strategic restraint' and has proposed regional arrangements (such as a South Asian nuclear-weapon-free zone or mutual restraint regime) that India has not accepted. Consequences include continued exclusion from the Nuclear Suppliers Group (NSG) on the same terms as full NPT signatories, periodic international scrutiny and sanctions risk related to proliferation concerns (notably around the A.Q. Khan network revelations in the 2000s), and reliance on bilateral/multilateral export-control commitments and its own strengthened nuclear-security and command-and-control arrangements (such as the National Command Authority) to reassure the international community informally rather than through treaty membership.",
+      "important_concepts": [
+        "npt",
+        "ctbt",
+        "nuclear suppliers group",
+        "strategic restraint",
+        "national command authority",
+        "a.q. khan network"
+      ],
+      "evaluation_criteria": [
+        "gives Pakistan's stated reasons for not signing both treaties accurately",
+        "explains at least two real consequences (NSG exclusion, proliferation-related scrutiny)",
+        "distinguishes the NPT and CTBT positions rather than treating them as identical"
+      ],
+      "follow_up_seeds": [
+        "What would Pakistan likely require before it would consider signing either treaty?",
+        "How does the National Command Authority address international nuclear-security concerns without treaty membership?"
+      ],
+      "tags": [
+        "npt",
+        "ctbt",
+        "nuclear-security",
+        "non-proliferation"
+      ],
+      "explanation": "Tests precise knowledge of treaty positions and their real institutional consequences, not just 'Pakistan has nuclear weapons'.",
+      "ai_check_notes": "Established, long-standing treaty positions (Pakistan has never signed the NPT or ratified the CTBT; its stated conditions and NSG-exclusion consequence are well documented over many years); not time-sensitive, so no fresh news check was needed beyond confirming these remain unchanged long-run facts."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-035",
+      "topic": "Global Energy Politics",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Global Issues (40 marks) -- Global Energy Politics\"",
+      "difficulty": "medium",
+      "question": "How do shifts in global energy politics -- from oil-price volatility to the push toward renewables -- affect Pakistan's energy security?",
+      "expected_answer": "Key points: Pakistan imports a large share of its oil and LNG, so global oil and gas price swings directly affect its import bill, foreign-exchange reserves and the circular debt in the power sector; supply disruptions linked to conflicts in energy-producing regions (e.g. the Gulf, or sanctions on major producers such as Iran or Russia) can tighten availability or raise prices further. At the same time, the global energy transition toward renewables and reduced dependence on fossil fuels creates both an opportunity (Pakistan has strong solar and wind potential, and falling global technology costs make renewable generation cheaper) and a challenge (financing the transition, grid upgrades, and managing the stranded-cost risk of existing fossil-fuel power plants and associated debt). A balanced answer links these global shifts to Pakistan's specific vulnerabilities: import dependence, circular debt and the opportunity to diversify its generation mix.",
+      "important_concepts": [
+        "energy import dependence",
+        "oil price volatility",
+        "renewable energy transition",
+        "circular debt",
+        "energy security"
+      ],
+      "evaluation_criteria": [
+        "explains the import-dependence vulnerability clearly with a concrete transmission mechanism (reserves, circular debt)",
+        "discusses the renewable-transition opportunity and its financing challenge, not just 'go solar'"
+      ],
+      "follow_up_seeds": [
+        "What domestic reforms would make Pakistan better able to benefit from cheaper global renewable technology?"
+      ],
+      "tags": [
+        "energy-security",
+        "renewables",
+        "oil-prices",
+        "circular-debt"
+      ],
+      "explanation": "Connects a global trend to a concrete domestic vulnerability, which is the standard structure for a strong Current Affairs answer.",
+      "ai_check_notes": "General, durable structural relationship between global energy markets and Pakistan's import-dependent energy sector; not tied to a specific recent price level or event, so treated as a lasting-issue question without a live figure check."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-036",
+      "topic": "Human Rights",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Global Issues (40 marks) -- Human Rights\"",
+      "difficulty": "medium",
+      "question": "What are the main human-rights concerns raised about Pakistan in international forums, and how does Pakistan typically respond to this scrutiny?",
+      "expected_answer": "Key points: recurring concerns raised by UN human-rights mechanisms (such as the Universal Periodic Review), international and domestic rights groups include enforced disappearances and missing-persons cases, treatment of religious and ethnic minorities, misuse of blasphemy laws, press freedom and restrictions on journalists/digital rights, the death penalty's continued use, and women's and children's rights gaps despite legal reforms. Pakistan's typical response combines partial acknowledgement (ratifying core human-rights treaties such as the ICCPR and ICESCR, periodic legislative reforms, and engagement with UPR recommendations) with pushback against findings it considers unfair, citing security constraints, sovereignty, and selective international attention compared to scrutiny of other states. A balanced answer notes both genuine domestic rights gaps and Pakistan's argument that criticism is sometimes applied inconsistently.",
+      "important_concepts": [
+        "universal periodic review",
+        "enforced disappearances",
+        "blasphemy laws",
+        "press freedom",
+        "iccpr"
+      ],
+      "evaluation_criteria": [
+        "names several distinct, accurate concern areas rather than one vague claim",
+        "explains Pakistan's actual response pattern (treaty engagement plus pushback), not just 'Pakistan denies everything'"
+      ],
+      "follow_up_seeds": [
+        "Why might domestic legal reform and continued international criticism coexist rather than one resolving the other?"
+      ],
+      "tags": [
+        "human-rights",
+        "upr",
+        "civil-liberties"
+      ],
+      "explanation": "A sensitive but standard compulsory-paper question; strong answers stay factual and balanced rather than either defensive or one-sidedly critical.",
+      "ai_check_notes": "Durable, well-documented categories of human-rights concern raised repeatedly over several UPR cycles and by established international monitors; framed in general terms without citing a single recent incident, so no live-event check was required."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-037",
+      "topic": "World Population Trends and Policies",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Global Issues (40 marks) -- Population: world population trends, world population policies\"",
+      "difficulty": "easy",
+      "question": "What are the main current global population trends, and why do UN projections now show the world's population peaking and then declining this century?",
+      "expected_answer": "Key points: the world population is around 8.2-8.3 billion and still growing, but growth has slowed sharply from its mid-20th-century peak rate as fertility rates fall across most regions. The UN's latest long-range projections (World Population Prospects 2024) estimate the global population will peak at roughly 10.3 billion around the 2080s before gradually declining, because fertility in a growing number of countries -- including large ones -- has fallen below the replacement level needed to sustain population size, even as life expectancy rises. Policy responses vary: some countries with rapid growth (often in parts of Africa and South Asia) still focus on family planning access and reducing high fertility, while countries with below-replacement fertility (much of East Asia and Europe) are shifting toward pro-natalist and immigration policies to offset shrinking workforces.",
+      "important_concepts": [
+        "fertility rate",
+        "replacement level",
+        "population peak",
+        "un world population prospects",
+        "pro-natalist policy"
+      ],
+      "evaluation_criteria": [
+        "gives a roughly accurate current population figure and the peak/decline projection",
+        "explains the fertility-rate mechanism behind the slowdown",
+        "distinguishes the differing policy responses of high-fertility versus low-fertility countries"
+      ],
+      "follow_up_seeds": [
+        "Where does Pakistan's own fertility trend fit into this global picture?"
+      ],
+      "tags": [
+        "population",
+        "demography",
+        "un-projections"
+      ],
+      "explanation": "A global-context question that complements the domestic demographic-dividend question and tests awareness of UN demographic data.",
+      "ai_check_notes": "Checked against the UN's World Population Prospects 2024 figures reported via multiple outlets (Dawn, UN press materials): roughly 8.2-8.3 billion in the mid-2020s, with a projected peak near 10.3 billion in the 2080s (about 80% confidence per the UN Population Division) and no newer UN revision found. Used a rounded range rather than a single precise figure since estimates vary slightly by source and date."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-038",
+      "topic": "International Trade and Political Economy",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Global Issues (40 marks) -- International Political Economy / International Trade (Doha Development Round and Bali Package)\"",
+      "difficulty": "hard",
+      "question": "Why has the WTO's Doha Development Round failed to produce a comprehensive agreement, and what does this say about the current state of the multilateral trading system?",
+      "expected_answer": "Key points: launched in 2001, the Doha Round aimed at a broad, development-focused liberalisation agreement but stalled over disagreements between developed and developing countries, especially on agricultural subsidies and market access, special and differential treatment for developing countries, and (more recently) fisheries subsidies; talks are widely described as having reached effective stalemate without a comprehensive deal, with the 2013 Trade Facilitation Agreement and a limited 2022 fisheries-subsidies agreement being the main partial successes to come out of the broader Doha-era process. This reflects a wider crisis in the multilateral trading system: rising use of unilateral tariffs and trade measures by major economies, a dispute-settlement system weakened since the Appellate Body lost a functioning quorum, and growing reliance on regional and plurilateral trade agreements instead of comprehensive multilateral rounds. For developing countries such as Pakistan, this matters because a weaker multilateral system offers less predictable, rules-based market access and leaves more scope for stronger economies to set terms bilaterally.",
+      "important_concepts": [
+        "doha round",
+        "special and differential treatment",
+        "trade facilitation agreement",
+        "appellate body",
+        "plurilateral agreements"
+      ],
+      "evaluation_criteria": [
+        "explains the core disagreement(s) behind Doha's stalemate accurately",
+        "identifies at least one partial success (e.g. Trade Facilitation Agreement) rather than claiming total failure",
+        "connects this to the broader current weakening of multilateral trade rules and what it means for developing countries"
+      ],
+      "follow_up_seeds": [
+        "Why might a developing country like Pakistan prefer a strong multilateral system over a patchwork of bilateral trade deals?"
+      ],
+      "tags": [
+        "wto",
+        "doha-round",
+        "trade-policy",
+        "international-political-economy"
+      ],
+      "explanation": "A genuinely hard question connecting a specific negotiating history to the broader, currently unresolved crisis in multilateral trade governance.",
+      "ai_check_notes": "Checked against WTO Trade Negotiations Committee statements (May/July 2025) and CRS/Bruegel analysis: Doha talks on fisheries subsidies and services remained stalled through mid-to-late 2025, with no comprehensive round agreement since the 2001 launch and only partial outcomes (2013 Trade Facilitation Agreement, 2022 fisheries deal); a 2026 Bruegel brief still describes a serious WTO crisis. Framed the 'stalemate since 2015' as the broad situation rather than claiming a precise end-date, since sources describe an ongoing, unresolved process rather than one clean failure event."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-039",
+      "topic": "Maritime Cooperation and Competition",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Global Issues (40 marks) -- Cooperation and Competition in Arabian Sea, Indian and Pacific Oceans\"",
+      "difficulty": "medium",
+      "question": "Why has the Indian Ocean region become an arena of both cooperation and strategic competition among major powers, and where does Pakistan fit in?",
+      "expected_answer": "Key points: the Indian Ocean carries a large share of global seaborne trade and energy shipments (including oil transiting chokepoints such as the Strait of Hormuz), making sea-lane security and 'blue economy' resources (fisheries, offshore energy, undersea cables) economically vital; this drives cooperation through naval exercises, anti-piracy patrols and multilateral forums, but also competition as major powers (notably the US, China and India) expand naval presence and basing/port access across the region as part of broader strategic rivalry (sometimes framed as an Indo-Pacific contest). Pakistan's position centres on Gwadar port and the Arabian Sea coastline, which gives it a stake in Indian Ocean connectivity (linked to CPEC) and in regional naval cooperation, while it must also navigate the broader US-China-India competition without being drawn into a confrontation that is not primarily its own.",
+      "important_concepts": [
+        "indian ocean",
+        "blue economy",
+        "sea lanes",
+        "gwadar",
+        "strait of hormuz",
+        "indo-pacific competition"
+      ],
+      "evaluation_criteria": [
+        "explains both the cooperative dimension (trade, anti-piracy, blue economy) and the competitive dimension (naval presence, strategic rivalry)",
+        "places Pakistan's specific stake (Gwadar, CPEC) accurately within the wider picture"
+      ],
+      "follow_up_seeds": [
+        "How does Gwadar's development tie Pakistan's interests to the wider Indian Ocean competition?"
+      ],
+      "tags": [
+        "indian-ocean",
+        "maritime-security",
+        "gwadar",
+        "blue-economy"
+      ],
+      "explanation": "Tests the ability to connect a syllabus-named global theme to Pakistan's own geographic and strategic position.",
+      "ai_check_notes": "General, durable strategic-geography framing of Indian Ocean cooperation/competition dynamics and Gwadar's role; not tied to a specific recent incident, so treated as a lasting-issue question."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [
+        {
+          "title": "A US-brokered ceasefire was supposed to end the war in Gaza. A year later, progress has stalled.",
+          "publisher": "Associated Press (via Anchorage Daily News)",
+          "url": "https://www.adn.com/nation-world/2026/10/10/a-us-brokered-ceasefire-was-supposed-to-end-the-war-in-gaza-a-year-later-progress-has-stalled/",
+          "page": "",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "time_sensitive": true,
+      "valid_as_of": "2026-12-10",
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-040",
+      "topic": "Middle East Crisis",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Global Issues (40 marks) -- Middle East Crisis\"",
+      "difficulty": "hard",
+      "question": "What is the current state of the Gaza ceasefire and the broader Middle East crisis, and what are the main obstacles to a durable settlement?",
+      "expected_answer": "Key points: an October 2025 US-brokered ceasefire ended the most intense phase of the Gaza war and saw the release of hostages, but as of the most recent available reporting (around a year later, in late 2026) the broader settlement has stalled: Hamas has not disarmed and remains the de facto authority in the Gaza areas where most of its population now lives, large-scale reconstruction has barely begun despite extensive destruction, sporadic violence has continued on both sides, and the planned international stabilisation/governance arrangements (an international 'Board of Peace' and a Palestinian technocratic administrative committee) had been named but were not yet functioning on the ground. The main obstacles to a durable settlement include disagreement over Hamas's disarmament and future role, the absence of agreed governance and security arrangements for post-war Gaza, unresolved questions about Israeli withdrawal timelines, and the wider regional dimension -- competing interests among regional and international actors and the stalled broader Israeli-Palestinian political track (see the related Palestine-issue question). A good answer is explicit that the situation is actively unresolved and may have moved on from what is described here.",
+      "important_concepts": [
+        "gaza ceasefire",
+        "hamas disarmament",
+        "reconstruction",
+        "board of peace",
+        "stabilisation force"
+      ],
+      "evaluation_criteria": [
+        "accurately describes the ceasefire as holding but the broader settlement as stalled, not fully resolved or fully collapsed",
+        "identifies at least two concrete obstacles (disarmament, governance, reconstruction) rather than a vague 'the conflict continues'",
+        "flags that the situation is current and may have changed"
+      ],
+      "follow_up_seeds": [
+        "Why might disarmament be the single hardest issue to resolve in this process?",
+        "What would durable reconstruction actually require, beyond a ceasefire holding?"
+      ],
+      "tags": [
+        "middle-east",
+        "gaza",
+        "ceasefire",
+        "international-security"
+      ],
+      "explanation": "A deliberately time-bound question: the evaluation rewards structural understanding of the obstacles over memorising a single day's headline.",
+      "ai_check_notes": "Opened the AP report (10 Oct 2026) on the one-year ceasefire assessment: confirms the October 2025 ceasefire start, continued Hamas governance/non-disarmament, stalled reconstruction, and the named-but-not-yet-operational Board of Peace and Palestinian technocratic committee (NCAG). No reporting found from December 2026 itself, so expected_answer explicitly says the picture is as of 'around a year later, in late 2026' and may have moved on, rather than presenting it as the current-day state with false confidence."
+    },
+    {
+      "domain": "css",
+      "category": "compulsory_subject",
+      "subject": "Current Affairs",
+      "is_sample": true,
+      "generated_with_ai": true,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source_refs": [
+        {
+          "title": "Which are the 150+ countries that have recognised Palestine as of 2025?",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2025/9/23/which-are-the-150-countries-that-have-recognised-palestine-as-of-2025",
+          "page": "",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "time_sensitive": true,
+      "valid_as_of": "2026-12-10",
+      "ai_checked_on": "2026-12-10",
+      "id": "ca-041",
+      "topic": "Palestine Issue",
+      "syllabus_ref": "FPSC CE-2016+ syllabus -- Current Affairs (p.13): \"Global Issues (40 marks) -- Palestine Issue\"",
+      "difficulty": "medium",
+      "question": "Why did a wave of countries recognise the State of Palestine in September 2025, and has this recognition changed the practical prospects for a two-state solution?",
+      "expected_answer": "Key points: in September 2025, amid the Gaza war's toll, a wave of Western and other states -- including Canada, the UK, Australia, France and Belgium -- formally recognised the State of Palestine, joining roughly 150 other states that had already done so, and the UN General Assembly backed a 'New York Declaration' endorsing the two-state solution by a large majority (around 142 in favour, with a small number of states, including the US and Israel, opposed). Supporters framed this as preserving the possibility of a two-state outcome and pressuring Israel; critics called it largely symbolic. In practical terms, the recognition has not translated into UN Security Council membership (which requires Security Council approval and would likely face a US veto), nor has it produced a resumption of actual negotiations, Israeli withdrawal, or a Palestinian state with real territorial control; by around a year later, analysts increasingly describe the two-state solution's on-the-ground prospects as more distant, even as diplomatic recognition has expanded. Pakistan, which has never recognised Israel, consistently supports Palestinian statehood and raises the issue at the UN and OIC.",
+      "important_concepts": [
+        "state recognition",
+        "new york declaration",
+        "un general assembly",
+        "un security council membership",
+        "two-state solution"
+      ],
+      "evaluation_criteria": [
+        "explains what the September 2025 recognition wave actually was and its scale",
+        "distinguishes symbolic recognition from practical change (UN membership, negotiations, territorial control)",
+        "states Pakistan's consistent position accurately"
+      ],
+      "follow_up_seeds": [
+        "Why does UN Security Council membership remain out of reach despite broad General Assembly recognition?",
+        "What would need to happen for recognition to translate into an actual change on the ground?"
+      ],
+      "tags": [
+        "palestine",
+        "two-state-solution",
+        "un-general-assembly",
+        "foreign-policy"
+      ],
+      "explanation": "Tests whether the candidate can separate diplomatic symbolism from material change -- a distinction examiners value highly on this topic.",
+      "ai_check_notes": "Opened the Al Jazeera report (23 Sept 2025) confirming the recognition wave (Canada, UK, Australia on 21 Sept; France, Belgium and others on 22 Sept 2025) and the 150+ country total, cross-checked against Axios/CFR coverage of the UN General Assembly vote (~142 in favour) and a September 2026 Al-Monitor piece describing the two-state outlook as more distant a year on. Kept the vote count and recognition total as approximate ('around', '150+') since exact totals were reported inconsistently across outlets."
     }
   ]
 }
