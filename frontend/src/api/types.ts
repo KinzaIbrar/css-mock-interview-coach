@@ -48,11 +48,12 @@ export interface QuestionOut extends QuestionPublic {
   tags: string[]
   explanation: string
   is_sample: boolean
+  review_status: string
   score: number | null
 }
 export interface QuestionList { items: QuestionOut[]; total: number; limit: number; offset: number; notice: string }
 export interface TopicMeta { topic: string; count: number }
-export interface SubjectMeta { subject: string; count: number; difficulties: Record<string, number>; topics: TopicMeta[] }
+export interface SubjectMeta { subject: string; count: number; difficulties: Record<string, number>; review_statuses: Record<string, number>; topics: TopicMeta[] }
 export interface QuestionMeta { total: number; subjects: SubjectMeta[]; tags: string[]; notice: string }
 export interface QuestionQuery {
   subject?: string; topic?: string; difficulty?: string; tag?: string; search?: string; limit?: number; offset?: number
@@ -91,6 +92,9 @@ export interface StartInterviewResponse {
   question_number: number
   total_questions: number
   notice: string
+  /** True when one or more chosen questions are still `draft` (unreviewed). */
+  contains_draft_questions: boolean
+  practice_drafts_notice: string | null
   /** Whether Gemini can be used right now; null when no key is configured at all (separate dev-mode case). */
   ai_availability: AiAvailability | null
 }
@@ -142,6 +146,7 @@ export interface InterviewDetail {
   conversation: ConversationTurn[]
   /** Follow-ups are NOT counted. */
   main_questions_answered: number
+  contains_draft_questions: boolean
 }
 
 export type AgentKey = 'interviewer' | 'evaluator' | 'coaching' | 'orchestration'

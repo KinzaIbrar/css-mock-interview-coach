@@ -14,7 +14,7 @@ const a = vi.mocked(authApi)
 
 const meta: QuestionMeta = {
   total: 16, tags: [], notice: 'Sample question bank.',
-  subjects: [{ subject: 'English', count: 16, difficulties: { easy: 5, medium: 7, hard: 4 }, topics: [{ topic: 'Grammar', count: 6 }] }],
+  subjects: [{ subject: 'English', count: 16, difficulties: { easy: 5, medium: 7, hard: 4 }, review_statuses: {}, topics: [{ topic: 'Grammar', count: 6 }] }],
 }
 
 const health = (over: Partial<Health> = {}): Health => ({

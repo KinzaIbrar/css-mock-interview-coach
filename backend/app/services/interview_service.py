@@ -11,7 +11,7 @@ from app.agents.graph import run_answer_step, run_completion_step
 from app.agents.interviewer_agent import adapt_next, introduction_prompt
 from app.agents.question_agent import QuestionAgent
 from app.core import rate_limit
-from app.core.constants import DEV_EVAL_NOTICE
+from app.core.constants import DEV_EVAL_NOTICE, PRACTICE_DRAFTS_NOTICE, REVIEWED_OR_VERIFIED
 from app.core.logging import hash_user_id
 from app.models.answer import Answer
 from app.models.interview import Interview
@@ -55,6 +55,13 @@ def _recently_seen_question_ids(db: Session, user: User) -> list[int]:
 
 def _question(db: Session, interview: Interview, index: int) -> Question:
     return db.get(Question, interview.question_ids[index])
+
+
+def _contains_draft_questions(db: Session, interview: Interview) -> bool:
+    if not interview.question_ids:
+        return False
+    rows = db.scalars(select(Question.review_status).where(Question.id.in_(interview.question_ids)))
+    return any(status_ == "draft" for status_ in rows)
 
 
 def _current_answer(interview: Interview) -> Answer | None:
@@ -136,6 +143,34 @@ def _ai_notice(outcome) -> str | None:
     )
 
 
+def _resolve_question_pool(agent: QuestionAgent, req: StartInterviewRequest) -> list[Question]:
+    """Pick the candidate pool for a new interview.
+
+    `practice_drafts=False` -> reviewed/verified only (400 if too small). `practice_drafts=True` -> every
+    question regardless of review_status. `practice_drafts=None` (the default, and today's only real
+    path) -> prefer reviewed/verified; fall back to the full pool, including drafts, only when the
+    reviewed/verified pool can't fill the request. This is what makes default sessions switch to
+    reviewed-only automatically, per subject/difficulty, the moment enough reviewed content exists --
+    with no manual flag or redeploy (specs/dataset.md §3; Phase 2 plan §6).
+    """
+    if req.practice_drafts is False:
+        reviewed = agent.candidates(req.subject, req.difficulty, req.topic, REVIEWED_OR_VERIFIED)
+        if len(reviewed) < req.num_questions:
+            where = f"{req.subject}" + (f" / {req.topic}" if req.topic else "")
+            raise HTTPException(
+                status.HTTP_400_BAD_REQUEST,
+                f"Only {len(reviewed)} reviewed question(s) available for {where} ({req.difficulty}); "
+                f"requested {req.num_questions}. Enable practice drafts or reduce the number of questions.",
+            )
+        return reviewed
+    if req.practice_drafts is True:
+        return agent.candidates(req.subject, req.difficulty, req.topic)
+    reviewed = agent.candidates(req.subject, req.difficulty, req.topic, REVIEWED_OR_VERIFIED)
+    if len(reviewed) >= req.num_questions:
+        return reviewed
+    return agent.candidates(req.subject, req.difficulty, req.topic)
+
+
 def start_interview(db: Session, user: User, req: StartInterviewRequest) -> StartInterviewResponse:
     wait = rate_limit.interview_wait_seconds(user.id)
     if wait > 0:
@@ -147,7 +182,7 @@ def start_interview(db: Session, user: User, req: StartInterviewRequest) -> Star
         )
     mixed = req.difficulty == "mixed"
     agent = QuestionAgent(db)
-    pool = agent.candidates(req.subject, req.difficulty, req.topic)
+    pool = _resolve_question_pool(agent, req)
     if len(pool) < req.num_questions:
         where = f"{req.subject}" + (f" / {req.topic}" if req.topic else "")
         raise HTTPException(
@@ -155,9 +190,9 @@ def start_interview(db: Session, user: User, req: StartInterviewRequest) -> Star
             f"Only {len(pool)} question(s) available for {where} ({req.difficulty}); "
             f"requested {req.num_questions}. Reduce the number of questions or change the difficulty.",
         )
-    chosen = [
-        q.id for q in agent.pick(pool, req.num_questions, _recently_seen_question_ids(db, user), mixed)
-    ]
+    chosen_questions = agent.pick(pool, req.num_questions, _recently_seen_question_ids(db, user), mixed)
+    chosen = [q.id for q in chosen_questions]
+    contains_draft_questions = any(q.review_status == "draft" for q in chosen_questions)
     interview = Interview(
         user_id=user.id,
         subject=req.subject,
@@ -182,6 +217,8 @@ def start_interview(db: Session, user: User, req: StartInterviewRequest) -> Star
         question=QuestionPublic.model_validate(_question(db, interview, 0)),
         question_number=1,
         total_questions=len(chosen),
+        contains_draft_questions=contains_draft_questions,
+        practice_drafts_notice=PRACTICE_DRAFTS_NOTICE if contains_draft_questions else None,
         ai_availability=AiAvailabilityOut(**avail) if avail else None,
     )
 
@@ -403,6 +440,7 @@ def get_detail(db: Session, user: User, interview_id: int) -> InterviewDetail:
         introduction_prompt=introduction_prompt(interview.subject) if interview.intro_required else None,
         conversation=build_conversation(db, interview),
         main_questions_answered=len(interview.answers),
+        contains_draft_questions=_contains_draft_questions(db, interview),
     )
 
 

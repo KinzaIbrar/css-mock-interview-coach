@@ -1,6 +1,125 @@
 # Project Status
 
-## Upgrade Phase 1c — Safety hardening (latest, 2026-12-10)
+## Upgrade Phase 2 — Dataset schema v2 and tooling (latest, 2026-12-10)
+
+Closes `specs/dataset.md` §1, §3, §4, §5, §6 (schema + tooling only — the ~890-question content build is
+Phase 3). Plan approved after one revision; see the git history for the exact plan. All 112 existing
+questions become `review_status="draft"` in this phase; the app stays fully runnable today because of the
+practice-drafts auto-switch described below.
+
+- **`data/domains/css/syllabus.json`** (new, committed): built by a one-off script,
+  `backend/scripts/build_syllabus.py`, from the official FPSC syllabus PDF's own pages only (already
+  cached locally from earlier research; gitignored, so the script never runs in CI). It filters the
+  cached per-page text by the syllabus document's exact source URL (document identity), then does its own
+  `PAPER:\s*(.+?)\s*\(\s*\d+\s*MARKS\s*\)` heading detection on each page — it never trusts a chunk's
+  pre-assigned `subject` tag, because an ad-hoc check during planning found that tag pointing a "Current
+  Affairs" lookup at an unrelated 2026 economic-survey document instead of the syllabus's own page. 52
+  subjects extracted, each with its literal matched header, page, and topic list (Roman-numeral split;
+  a placeholder topic for the three subjects whose pages have no extractable syllabus text at all --
+  Balochi, Punjabi, Urdu Literature -- a genuine source-PDF gap, not a parsing bug).
+  `backend/tests/test_syllabus_structure.py` is the permanent, CI-safe regression guard (depends only on
+  the committed JSON, never the gitignored source): every subject's header contains `"PAPER:"` and its own
+  name, every topic's page falls inside that subject's own page range, names are unique.
+- **Schema v2** (`app/rag/dataset.py`'s `QuestionRecord`): new fields `domain`, `category` (6-value enum:
+  `viva_personal`/`viva_situational`/`compulsory_subject`/`governance`/`ir`/`optional_subject`),
+  `syllabus_ref`, `follow_up_seeds`, `source_refs`, `time_sensitive`, `valid_as_of`, `review_status`
+  (`draft`/`reviewed`/`verified`), `reviewed_by`, `reviewed_on`, `generated_with_ai`. Validator rules are
+  additive to the existing ones (category/domain allow-lists, `subject` restricted to the controlled list
+  only for subject-bound categories, `syllabus_ref` required outside the viva categories, `time_sensitive`
+  requires `valid_as_of` + an expiry warning past ~6 months, `reviewed`/`verified` require
+  `reviewed_by`/`reviewed_on`, `verified` requires at least one `source_ref`). A real Pydantic v2 subtlety
+  was hit and fixed here: a `model_validator(mode="after")` only runs once every field validates
+  individually, so the subject/category cross-check had to become a `field_validator("subject")` reading
+  `info.data["category"]` (fields reordered so `category` validates first) to keep the validator's
+  "collect every problem in one pass" guarantee intact when multiple fields are simultaneously invalid.
+  `app/models/question.py` + new migration `0007_dataset_schema_v2.py` add the matching 11 DB columns +
+  two indexes (`category`, `review_status`); verified to apply cleanly on a fresh SQLite DB.
+- **Migration of the existing 112 + move to `data/domains/css/`**: `backend/scripts/migrate_dataset_v2.py`
+  uses an explicit per-file mapping table (all 7 existing subject files → one of `compulsory_subject`/
+  `governance`/`ir`, each with a `syllabus_ref` string) to add the new v2 fields to every record **in
+  place** — every `id` is copied byte-for-byte unchanged, nothing is renamed/renumbered/merged. The old
+  `data/questions/` directory is deleted; the new layout is `data/domains/css/questions/*.json` (same 7
+  files) + `syllabus.json` + placeholder `rubric.json`/`panel.json` stubs for a later phase.
+  `tests/test_dataset_migration.py` diffs the real migrated dataset against a frozen pre-migration
+  snapshot (`tests/fixtures/dataset_v1_snapshot.json`) field-by-field to prove zero content loss.
+  **Old-interview guarantee** (explicitly tested, not just assumed): because seeding always upserts by
+  `source_id` and never deletes/recreates rows, every `questions.id` an existing `Interview`/`Answer`
+  pointed at survives the migration untouched — `tests/test_backward_compat.py` seeds v1, creates a
+  completed interview, re-seeds v2, and confirms the same PK, the same report, and `GET /interviews/{id}`
+  all still work.
+- **Coverage report** (`python -m app.rag.coverage`, new, always exit 0 — informational like
+  `validate.py`): prints total/category/compulsory-subject/difficulty-mix/review-status counts against
+  the targets in `specs/dataset.md` §2. Today's real output: 112/890 (13%), 0 in `viva_personal`/
+  `viva_situational`/`optional_subject` (no content yet — Phase 3), 80/240 `compulsory_subject`,
+  16/80 `governance`, 16/80 `ir`, all 112 still `draft`. The review-status counts apply the same
+  time-sensitive-expiry downgrade `question_service.seed_questions` applies at seed time (an expired
+  `time_sensitive` record counts as effectively `draft`), so the report never overstates what the
+  running app actually serves once current-affairs content lands.
+- **CSV review round-trip** (`app/rag/review.py`, new): `python -m app.rag.review export <path> <csv>` /
+  `import <csv> [--write]`. List fields are pipe-joined (entries containing `|` are rejected by the
+  schema validator, so the round-trip can never silently split/corrupt an entry), `source_refs` is a
+  JSON string in one cell;
+  import re-validates the **whole** bank (cross-file dedup) before writing anything, upserts by `id`
+  (new ids route to their subject's file via a filename map), and is a dry run by default. Manually
+  verified this session: exporting then re-importing `pakistan_affairs.json` unchanged produces a 0-diff
+  dry run and, after `--write`, a clean `git diff` (no file change); editing one row's CSV to
+  `review_status=reviewed` (+`reviewed_by`/`reviewed_on`) re-validates and dry-run-imports correctly
+  (the actual write was not applied to the real committed dataset in this demo, to avoid committing
+  fabricated review data — the equivalent write path is covered end-to-end by
+  `tests/test_review_csv.py` against a disposable fixture bank).
+- **Practice drafts: on by default today, auto-switches to reviewed-only per subject/difficulty as
+  reviewed content accumulates — no flag flip, no redeploy.** `StartInterviewRequest.practice_drafts:
+  bool | None`: `False` = reviewed/verified only (400 if not enough), `True` = always include drafts,
+  `None` (the default, and what every caller uses today) = prefer the reviewed/verified pool exclusively
+  if it already has enough questions for that subject/difficulty, otherwise fall back to the full pool
+  including drafts. Since every subject's reviewed pool is 0 today, default-mode sessions use drafts
+  automatically right now; `StartInterviewResponse`/`InterviewDetail` gained `contains_draft_questions`
+  and a `practice_drafts_notice` string, rendered in `InterviewRoom.tsx` as "This session includes
+  unverified sample questions (practice drafts) that have not been reviewed yet." Both states are tested
+  (`tests/test_practice_drafts.py`): today's all-draft fallback, a fixture future state where one
+  subject/difficulty has enough reviewed rows and is served reviewed-only while a sibling subject with no
+  reviewed content still falls back, and both explicit overrides.
+- **Verification performed this session**: `alembic upgrade head` on a fresh SQLite DB (migration 0007
+  applies cleanly, all 11 new columns present); `python -m app.rag.validate` → 112 valid records;
+  `python -m app.rag.coverage` → report above; manual CSV export/re-import round-trip (see above); a real
+  `uvicorn` server (pointed at a disposable local SQLite DB, not the real dev/Supabase database) answered
+  `POST /api/interviews/start` with `practice_drafts` omitted for all 7 subjects, each returning `201`
+  with `contains_draft_questions=true` and the practice-drafts notice; `npm run build` clean; no stray
+  files left in git status afterward.
+- **Tests run this session**: backend `pytest -q` → **800 passed, 2 skipped** (the 2 skips are
+  pre-existing, unrelated Postgres-only tests with no `TEST_POSTGRES_URL` set locally) — up from the
+  Phase 1c baseline of 757, with 7 new test files (`test_syllabus_structure.py`,
+  `test_dataset_migration.py`, `test_backward_compat.py`, `test_coverage.py`, `test_review_csv.py`,
+  `test_practice_drafts.py`, plus extensions to `test_dataset_validation.py` and
+  `test_question_loading.py`) plus a one-line fix to `test_migrations.py`'s stale `HEAD` constant.
+  Frontend `npm test` → **135 passed** (129 Phase-1c baseline + 6 new, covering the practice-drafts notice
+  and the updated `SubjectMeta`/`StartInterviewResponse` fixtures across existing test files); `npm run
+  build` → clean.
+- **Not done in this phase (by design — Phase 3+)**: the actual content batches toward the 890-question
+  target (viva_personal/viva_situational/optional_subject are still empty); a frontend UI for manually
+  toggling `practice_drafts` (the API supports it; no control was added since the auto-switch is the
+  actual requirement); `rubric.json`/`panel.json` are placeholder stubs only.
+- **Post-implementation review**: a subagent reviewed the full diff against `specs/dataset.md` §3-§6 and
+  the Phase 2 prompt in `specs/PROMPTS.md`. It confirmed the schema v2 field set/validators, migration
+  0007, the id-preserving migration, the syllabus provenance guard, and the practice-drafts logic were
+  all correct and in scope (no Phase 3 content work had crept in). It found and these were fixed before
+  commit: (1) the CSV review round-trip's pipe-joined list fields (`important_concepts`,
+  `evaluation_criteria`, `tags`, `follow_up_seeds`) had no guard against a `|` character inside an entry,
+  which would silently split/corrupt content on export/import — the validator now rejects `|` in those
+  fields; (2) `review_status="verified"` only checked that `source_refs` was non-empty, so a fully blank
+  `{}` entry satisfied it — it now requires at least one source_ref with a non-blank title, publisher or
+  url; (3) this status entry wrongly said only one subject (Balochi) got the syllabus placeholder topic —
+  corrected to all three (Balochi, Punjabi, Urdu Literature); (4) `specs/AUDIT.md` §1.6 now caveats that
+  "draft exclusion from default sessions" is a deliberate, tested *interpretation* (auto-fallback, not a
+  literal exclusion) rather than unqualified compliance; (5) `app.rag.coverage`'s review-status counts now
+  apply the same time-sensitive-expiry downgrade seeding does, so they can't overstate what the app
+  actually serves once time-sensitive content exists. Two new tests added for (1)/(5)
+  (`test_pipe_character_rejected_in_list_fields_reserved_by_csv_round_trip`,
+  `test_coverage_counts_an_expired_time_sensitive_reviewed_record_as_draft`) plus one for (2)
+  (`test_verified_rejects_a_blank_source_ref`). Full suite re-run after fixes: backend **803 passed, 2
+  skipped**; frontend unaffected (no frontend files touched by the fixes), still **135 passed**.
+
+## Upgrade Phase 1c — Safety hardening (2026-12-10)
 
 Closes the remaining `specs/backend.md` §3 (rate limits, body-size limit) and §4 (security headers) items,
 plus `specs/safety.md` §2 (prompt injection) and §4 (PII minimisation) and a logging-privacy check, following

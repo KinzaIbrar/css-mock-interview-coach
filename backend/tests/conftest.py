@@ -83,7 +83,7 @@ def client(db_session):
 
 @pytest.fixture()
 def full_db_session():
-    """Same as db_session but seeded with the real curated dataset (data/questions/)."""
+    """Same as db_session but seeded with the real curated dataset (data/domains/css/questions/)."""
     engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
     Base.metadata.create_all(engine)
     Session = sessionmaker(bind=engine, autoflush=False, autocommit=False)

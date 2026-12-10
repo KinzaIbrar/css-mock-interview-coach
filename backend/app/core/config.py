@@ -57,7 +57,8 @@ class Settings(BaseSettings):
     # capped at 8000 chars by AnswerRequest; this is a coarse cap on the whole request body.
     max_request_body_bytes: int = 32_768
     # A single JSON file, or a directory of *.json files (default: one file per subject).
-    questions_path: Path = ROOT_DIR / "data" / "questions"
+    # data/domains/<domain>/questions/ -- "css" is the only domain today (Phase 2: dataset schema v2).
+    questions_path: Path = ROOT_DIR / "data" / "domains" / "css" / "questions"
     retrieval_backend: str = "keyword"  # only 'keyword' exists today; a vector backend can be added later
 
     # RAG supplementary evidence for answer evaluation (internal only; never exposed via the API).

@@ -1,9 +1,9 @@
 """Draft new CSS interview questions with Gemini, in the exact shape `app.rag.dataset.QuestionRecord` expects.
 
-This never writes into the live dataset (`data/questions/*.json`) directly. It writes a reviewable
-draft file under `data/questions/_drafts/`, which `app.rag.dataset.read_raw_items` never picks up
-(it only globs `*.json` in `data/questions/` itself), so nothing here reaches the running app until a
-human reviews the draft and merges entries into the real subject file by hand.
+This never writes into the live dataset (`data/domains/css/questions/*.json`) directly. It writes a
+reviewable draft file under `data/domains/css/questions/_drafts/`, which `app.rag.dataset.read_raw_items`
+never picks up (it only globs `*.json` in the questions directory itself), so nothing here reaches the
+running app until a human reviews the draft and merges entries into the real subject file by hand.
 
     cd backend
     .venv\\Scripts\\python -m scripts.generate_questions --subject "Current Affairs" --topic "Climate Policy" --count 5
@@ -25,6 +25,7 @@ from app.agents.errors import LLMError
 from app.core.config import settings
 from app.core.constants import QUESTION_DIFFICULTIES, SUBJECTS
 from app.rag.dataset import read_raw_items, validate_records
+from scripts.migrate_dataset_v2 import MAPPING as CATEGORY_MAPPING
 
 SUBJECT_FILES = {
     "Pakistan Affairs": ("pakistan_affairs.json", "pa"),
@@ -123,11 +124,15 @@ def main(argv: list[str]) -> int:
         return 1
 
     ids = next_ids(prefix, existing_ids, len(batch.questions))
+    category, syllabus_ref = CATEGORY_MAPPING[filename]
     new_items = [
         {
             "id": qid,
             "subject": args.subject,
             "is_sample": True,
+            "category": category,
+            "syllabus_ref": syllabus_ref,
+            "generated_with_ai": True,
             **draft.model_dump(),
         }
         for qid, draft in zip(ids, batch.questions)

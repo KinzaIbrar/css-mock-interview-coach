@@ -37,7 +37,8 @@ export const question = (over: Partial<QuestionPublic> = {}): QuestionPublic => 
 export const detail = (over: Partial<InterviewDetail> = {}): InterviewDetail => ({
   interview: interviewOut(), current_question: question(), question_number: 1, total_questions: 3,
   answered_indexes: [], report_available: false, pending_follow_up: null,
-  introduction_pending: false, introduction_prompt: null, conversation: [], main_questions_answered: 0, ...over,
+  introduction_pending: false, introduction_prompt: null, conversation: [], main_questions_answered: 0,
+  contains_draft_questions: false, ...over,
 })
 
 /** A promise you resolve/reject by hand, to freeze a request "in flight". */
