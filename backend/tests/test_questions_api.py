@@ -10,7 +10,7 @@ def test_meta_describes_the_bank(full_client):
     m = full_client.get("/api/questions/meta", headers=h)
     assert m.status_code == 200
     body = m.json()
-    assert body["total"] == 162 and len(body["subjects"]) == 7
+    assert body["total"] == 187 and len(body["subjects"]) == 7
     eng = next(s for s in body["subjects"] if s["subject"] == "English")
     assert eng["count"] == 16 and sum(eng["difficulties"].values()) == 16
     assert sum(t["count"] for t in eng["topics"]) == 16
@@ -35,8 +35,8 @@ def test_new_fields_are_returned(full_client):
 def test_filters_subject_topic_difficulty_tag(full_client):
     h = headers(full_client)
     get = lambda **p: full_client.get("/api/questions", params={"limit": 100, **p}, headers=h).json()  # noqa: E731
-    assert get(subject="Islamic Studies")["total"] == 16
-    assert get(subject="Islamic Studies", difficulty="easy")["total"] == 5
+    assert get(subject="Islamic Studies")["total"] == 41
+    assert get(subject="Islamic Studies", difficulty="easy")["total"] == 13
     assert get(topic="Seerah")["total"] >= 2
     assert get(tag="kashmir")["total"] >= 2
     assert get(subject="English", topic="Grammar", difficulty="easy")["total"] >= 2
@@ -56,11 +56,11 @@ def test_search_is_ranked_and_scored(full_client):
 def test_pagination_through_the_api(full_client):
     h = headers(full_client)
     seen = []
-    for offset in range(0, 162, 40):
+    for offset in range(0, 187, 40):
         page = full_client.get("/api/questions", params={"limit": 40, "offset": offset}, headers=h).json()
-        assert page["total"] == 162 and page["limit"] == 40 and page["offset"] == offset
+        assert page["total"] == 187 and page["limit"] == 40 and page["offset"] == offset
         seen += [i["id"] for i in page["items"]]
-    assert len(seen) == len(set(seen)) == 162
+    assert len(seen) == len(set(seen)) == 187
     assert full_client.get("/api/questions", params={"limit": 101}, headers=h).status_code == 422
     assert full_client.get("/api/questions", params={"offset": -1}, headers=h).status_code == 422
 

@@ -673,6 +673,1133 @@
       "reviewed_by": null,
       "reviewed_on": null,
       "generated_with_ai": false
+    },
+    {
+      "id": "is-017",
+      "subject": "Islamic Studies",
+      "topic": "Din and Religion",
+      "difficulty": "easy",
+      "question": "What is the difference between 'Din' and the common understanding of 'religion', and what are the distinctive aspects of Islam as a Din?",
+      "expected_answer": "In Western usage 'religion' often refers to a private system of belief and ritual, separate from everyday economic, social and political life. Din (as used of Islam) denotes a complete code of life: belief, worship, law, ethics, economics and governance together, with no firm separation between the sacred and the mundane. Distinctive aspects of Islam as a Din include the oneness of God (Tawhid) as the organising principle, a book believed to be preserved unchanged (the Quran), a detailed example in the Prophet's life (Sunnah), and its claim to address both the individual's relationship with God and the collective life of society.",
+      "important_concepts": [
+        "din",
+        "religion",
+        "code of life",
+        "tawhid",
+        "comprehensiveness",
+        "sunnah"
+      ],
+      "evaluation_criteria": [
+        "States a clear contrast between Din and the narrower Western sense of 'religion'",
+        "Explains that Din covers social, economic and political life, not only private belief",
+        "Names at least two distinctive features of Islam as a comprehensive Din"
+      ],
+      "tags": [
+        "din",
+        "fundamentals",
+        "concept-of-islam"
+      ],
+      "explanation": "A definitional question from the syllabus's 'Introduction to Islam' topic; strong answers avoid treating Din as a mere synonym for religion.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Introduction to Islam",
+      "domain": "css",
+      "follow_up_seeds": [
+        "How does this comprehensive view of Din shape debates on secularism in Muslim-majority states?",
+        "Can you give an example of an everyday matter that Islam treats as part of worship rather than as purely secular?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Conceptual/definitional content standard across Islamic Studies textbooks (e.g. Khurshid Ahmad, 'Islam: Its Meaning and Message'); no disputed facts requiring a web source."
+    },
+    {
+      "id": "is-018",
+      "subject": "Islamic Studies",
+      "topic": "Islamic Worship",
+      "difficulty": "easy",
+      "question": "Beyond the act of praying itself, what spiritual, moral and social purposes does Salah (the five daily prayers) serve in a believer's life?",
+      "expected_answer": "Spiritually, Salah renews a believer's remembrance of and connection with God several times a day. Morally, its required purity, punctuality and humility cultivate self-discipline and restrain a person from wrongdoing. Socially, congregational prayer (especially Friday prayer) brings people of different backgrounds together as equals in rows regardless of wealth or status, builds a sense of community, and provides a regular occasion to share news and support within the neighbourhood or workplace.",
+      "important_concepts": [
+        "salah",
+        "remembrance of god",
+        "discipline",
+        "congregation",
+        "equality in prayer",
+        "community"
+      ],
+      "evaluation_criteria": [
+        "Addresses spiritual, moral and social dimensions separately",
+        "Explains at least one concrete social benefit of congregational prayer",
+        "Avoids reducing the answer to a bare description of prayer movements"
+      ],
+      "tags": [
+        "salah",
+        "worship",
+        "pillars-of-islam"
+      ],
+      "explanation": "Tests the ability to go beyond rote description of ritual to its stated purposes, as the syllabus's 'Islamic Worships: Spiritual, Moral and Social Impact' heading requires.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Introduction to Islam",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Why is congregational prayer given extra emphasis over praying alone?",
+        "How does regular prayer function as a tool of personal time-management and discipline?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Standard, widely-agreed description of the purposes of Salah; no contested facts."
+    },
+    {
+      "id": "is-019",
+      "subject": "Islamic Studies",
+      "topic": "Islamic Worship",
+      "difficulty": "medium",
+      "question": "Hajj is sometimes described as having an impact beyond the individual pilgrim. What are its social and economic dimensions?",
+      "expected_answer": "Socially, Hajj gathers Muslims from every country, race and social class in identical simple clothing, performing the same rites together, which is meant to visibly express equality and strengthen a shared Muslim identity (ummah) across national and ethnic lines. Economically, it is one of the largest recurring gatherings in the world and supports a substantial travel, hospitality, transport and services economy in Saudi Arabia and in pilgrims' home countries (tour operators, airlines, remittance-funded savings); it also creates logistical and public-health challenges around crowd management that host authorities must plan for every year.",
+      "important_concepts": [
+        "hajj",
+        "ummah",
+        "equality",
+        "pilgrimage economy",
+        "crowd management",
+        "ihram"
+      ],
+      "evaluation_criteria": [
+        "Explains the social/communal significance distinct from the purely devotional aspect",
+        "Identifies at least one concrete economic dimension",
+        "Notes that equality is deliberately expressed through dress and shared ritual"
+      ],
+      "tags": [
+        "hajj",
+        "worship",
+        "ummah"
+      ],
+      "explanation": "Moves beyond the ritual steps of Hajj to its stated social and economic significance, as the syllabus heading on worship's impact requires.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Introduction to Islam",
+      "domain": "css",
+      "follow_up_seeds": [
+        "What administrative challenges does Saudi Arabia face in managing the Hajj each year?",
+        "How does Hajj differ in purpose from Umrah?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "General, uncontroversial description of Hajj's communal/economic significance; no disputed figures used."
+    },
+    {
+      "id": "is-020",
+      "subject": "Islamic Studies",
+      "topic": "Seerah — Diplomat",
+      "difficulty": "medium",
+      "question": "Using the Treaty of Hudaybiyyah (628 CE) as an example, discuss the Prophet Muhammad (peace be upon him) as a diplomat.",
+      "expected_answer": "In 628 CE the Prophet agreed a ten-year truce with the Quraysh of Mecca at Hudaybiyyah, even though several terms looked unfavourable to the Muslims at the time, such as a clause under which certain people who reached Medina without a guardian's permission were to be returned to Mecca while Muslims who left for Mecca were not. Despite objections from some companions, the Prophet accepted the deal, judging the longer-term gain -- formal recognition of the Muslim community as a political party and an end to open conflict -- to outweigh the apparently one-sided clauses. The truce let Islam spread more freely for a period, and when it broke down about two years later it gave the Muslims legitimate grounds for the campaign that led to the largely peaceful conquest of Mecca in 630 CE. The episode is cited as an example of prioritising a long-term strategic goal over an immediate point of pride, and of honouring a negotiated agreement.",
+      "important_concepts": [
+        "treaty of hudaybiyyah",
+        "628 ce",
+        "ten-year truce",
+        "quraysh",
+        "diplomacy",
+        "conquest of mecca"
+      ],
+      "evaluation_criteria": [
+        "Gives the approximate date and the two parties to the treaty",
+        "Explains at least one term that appeared unfavourable to the Muslims",
+        "Connects the treaty to its longer-term strategic payoff, including the later conquest of Mecca",
+        "Frames the Prophet's conduct as patient, calculated diplomacy rather than mere concession"
+      ],
+      "tags": [
+        "seerah",
+        "diplomat",
+        "hudaybiyyah"
+      ],
+      "explanation": "Addresses the syllabus's explicit 'Prophet as Diplomat' angle on Seerah using the best-known diplomatic episode.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Study of Sirah of the Prophet (Diplomat)",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Why did some companions initially object to the treaty's terms?",
+        "What happened to the truce after about two years, and why?"
+      ],
+      "source_refs": [
+        {
+          "title": "Treaty of al-Hudaybiya",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Treaty_of_al-Hudaybiya",
+          "page": "",
+          "accessed": "2026-12-11"
+        }
+      ],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Checked directly against the opened Wikipedia article on the treaty: year (628 CE/Dhu'l-Qa'da 6 AH), ten-year truce, the asymmetric return clause, and the link to the 630 CE conquest of Mecca all confirmed. Avoided quoting the exact Quranic verse about the exemption for women (60:10) in the answer text itself since the question does not require it, though the source discusses it."
+    },
+    {
+      "id": "is-021",
+      "subject": "Islamic Studies",
+      "topic": "Seerah — Educator",
+      "difficulty": "easy",
+      "question": "How did the Prophet Muhammad (peace be upon him) function as an educator in the Madinan community, and what institution is associated with this role?",
+      "expected_answer": "The Prophet taught through regular example, short memorable statements, patient repetition and by answering questions from companions, treating teaching as a continuous activity rather than a single formal lesson. In Madinah, a section of the mosque known as the Suffah provided lodging and instruction for companions who devoted themselves to learning the Quran and the Prophet's teachings, who then carried that knowledge to other communities. The emphasis on seeking knowledge as a duty for every Muslim, and on treating teachers and students with mutual respect, is often traced to this period.",
+      "important_concepts": [
+        "educator",
+        "suffah",
+        "companions",
+        "teaching methods",
+        "seeking knowledge"
+      ],
+      "evaluation_criteria": [
+        "Describes at least one concrete teaching method used by the Prophet",
+        "Names the Suffah and its function",
+        "Links this to the broader value placed on seeking knowledge"
+      ],
+      "tags": [
+        "seerah",
+        "educator",
+        "suffah"
+      ],
+      "explanation": "A straightforward recall question addressing the syllabus's 'Prophet as Educator' angle on Seerah.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Study of Sirah of the Prophet (Educator)",
+      "domain": "css",
+      "follow_up_seeds": [
+        "What became of the companions who were taught at the Suffah?",
+        "How does the hadith literature preserve the Prophet's teaching methods?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Standard Seerah content on the Suffah and the Prophet's teaching role; widely attested across mainstream biographies, no disputed specifics used."
+    },
+    {
+      "id": "is-022",
+      "subject": "Islamic Studies",
+      "topic": "Seerah — Military Strategist",
+      "difficulty": "hard",
+      "question": "Discuss the Prophet Muhammad (peace be upon him) as a military strategist, with reference to the Battle of the Trench (Khandaq, 627 CE).",
+      "expected_answer": "Facing a large confederate force besieging Medina, the Prophet adopted, on the advice of the Persian companion Salman al-Farsi, the unconventional (for Arabia at the time) tactic of digging a defensive trench around the exposed side of the city. This denied the confederates' cavalry a direct assault, turned the siege into a prolonged stand-off that strained the attackers' supplies and alliance, and avoided a costly open battle the smaller Muslim force could easily have lost. The siege ended after about two to four weeks when the confederacy, afflicted by bad weather, disease among livestock, and diplomatic moves that weakened trust among its component tribes, withdrew without a decisive engagement. The episode is cited to show a preference for calculated defensive strategy, adaptation of outside military knowledge, and minimising casualties over seeking a dramatic victory.",
+      "important_concepts": [
+        "battle of khandaq",
+        "trench",
+        "salman al-farsi",
+        "627 ce",
+        "siege of medina",
+        "defensive strategy"
+      ],
+      "evaluation_criteria": [
+        "Identifies the trench tactic and attributes the suggestion to Salman al-Farsi",
+        "Explains why the tactic neutralised the confederates' advantage",
+        "Describes how the siege ended",
+        "Draws out the strategic lesson (calculated defence over unnecessary open battle)"
+      ],
+      "tags": [
+        "seerah",
+        "military-strategist",
+        "khandaq"
+      ],
+      "explanation": "The hardest of the Seerah-role questions; expects both narrative accuracy and an analytical point about strategy, matching the syllabus's 'Prophet as Military Strategist' heading.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Study of Sirah of the Prophet (Military Strategist)",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Why was digging a trench considered unconventional for Arabian warfare at the time?",
+        "What role did diplomacy, alongside the trench itself, play in breaking up the confederacy?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Checked via web search against Wikipedia's 'Battle of the Trench' and Britannica's 'Battle of the Ditch' summaries: trench tactic attributed to Salman al-Farsi, dating to around March-April 627 CE, siege lasting roughly two to four weeks depending on the source, confederacy withdrawing without a decisive battle -- all corroborated. Did not open a full source directly (search snippets only), so no source_ref added and exact troop/casualty counts (which the search found inconsistent across sources) were deliberately left out of the answer."
+    },
+    {
+      "id": "is-023",
+      "subject": "Islamic Studies",
+      "topic": "Seerah — Peacemaker",
+      "difficulty": "easy",
+      "question": "Give an example of the Prophet Muhammad (peace be upon him) acting as a peacemaker, and explain its significance.",
+      "expected_answer": "After the conquest of Mecca in 630 CE, the Prophet declared a general amnesty for the Meccans who had long opposed and persecuted him and his followers, famously saying there was to be no reprisal that day, despite having the power to punish his former enemies. This act of pardon, rather than revenge, is widely cited as a model of reconciliation after conflict, and is credited with easing the integration of the Meccans into the Muslim community without prolonged resentment or civil strife.",
+      "important_concepts": [
+        "conquest of mecca",
+        "630 ce",
+        "general amnesty",
+        "reconciliation",
+        "forgiveness"
+      ],
+      "evaluation_criteria": [
+        "Gives a specific, correctly described example of peacemaking",
+        "Explains why forgiveness rather than reprisal was significant in that context",
+        "Draws a general lesson about reconciliation after conflict"
+      ],
+      "tags": [
+        "seerah",
+        "peacemaker",
+        "conquest-of-mecca"
+      ],
+      "explanation": "Addresses the syllabus's 'Prophet as Peace Maker' heading through the best-known example of post-conflict reconciliation in the Seerah.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Study of Sirah of the Prophet (Peace Maker)",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Were there any exceptions to the general amnesty, and why?",
+        "How does this episode compare with the Charter of Madinah as an example of building peaceful coexistence?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Widely attested, uncontroversial episode (general amnesty at the conquest of Mecca, 630 CE); no disputed facts requiring a web source."
+    },
+    {
+      "id": "is-024",
+      "subject": "Islamic Studies",
+      "topic": "Human Rights",
+      "difficulty": "medium",
+      "question": "What does Islam teach about the dignity of men and women as human beings, independent of gender?",
+      "expected_answer": "Islam holds that men and women share the same essential human dignity as creations of God and are equally accountable for their deeds; the Quran states that believing men and women are rewarded for righteous conduct without distinction. Differences of role in some areas of family and social life are held by mainstream scholarship to concern function and responsibility rather than worth or spiritual standing, though interpretations of how this plays out in law and practice differ among schools of thought and across cultures. Both are entitled to education, to own and manage property, to give or withhold consent in major life decisions, and to seek justice.",
+      "important_concepts": [
+        "human dignity",
+        "equality before god",
+        "accountability",
+        "gender",
+        "rights and duties"
+      ],
+      "evaluation_criteria": [
+        "States the principle of shared dignity and accountability clearly",
+        "Distinguishes dignity/worth from differences in social or family role",
+        "Notes that interpretation of specific applications varies, without asserting one view as the only correct one"
+      ],
+      "tags": [
+        "human-rights",
+        "dignity",
+        "gender"
+      ],
+      "explanation": "Covers the syllabus's 'Dignity of Men and Women' heading; a balanced answer separates the doctrine of equal worth from the separate question of differing roles.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Human Rights & Status of Woman in Islam",
+      "domain": "css",
+      "follow_up_seeds": [
+        "How do interpretations of 'equal dignity, different roles' vary among modern Muslim scholars?",
+        "What tensions, if any, exist between this doctrine and some customary practices in Muslim societies?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Presents the mainstream doctrinal position (equal dignity and accountability, without specifying a disputed verse number) and explicitly flags that application differs by school/culture, per the extra Islamic Studies rule on not picking one side of an interpretive debate."
+    },
+    {
+      "id": "is-025",
+      "subject": "Islamic Studies",
+      "topic": "Human Rights",
+      "difficulty": "medium",
+      "question": "What human rights does Islam recognise as fundamental, and how are they protected?",
+      "expected_answer": "Mainstream Islamic scholarship identifies a core set of protected rights: the right to life, to property, to honour and reputation, to practise one's religion, to a fair hearing before punishment, and to basic necessities of livelihood. These are supported by specific rules -- such as requiring clear evidence and due process before criminal punishment, prohibiting theft of property and false accusation, and guaranteeing non-Muslim communities protection of life, property and worship under historical arrangements such as dhimma -- and by the broader ethical emphasis on justice ('adl) and preventing harm. Modern debates concern how far classical rules map onto contemporary human-rights frameworks and constitutions.",
+      "important_concepts": [
+        "right to life",
+        "right to property",
+        "freedom of religion",
+        "due process",
+        "dhimma",
+        "adl"
+      ],
+      "evaluation_criteria": [
+        "Lists several specific rights rather than a vague general statement",
+        "Gives at least one concrete protective rule or mechanism",
+        "Notes the contemporary debate about mapping classical rules onto modern human-rights frameworks"
+      ],
+      "tags": [
+        "human-rights",
+        "justice",
+        "due-process"
+      ],
+      "explanation": "A broader human-rights question complementing the dignity/gender-focused question, covering the same syllabus heading from the angle of rights generally.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Human Rights & Status of Woman in Islam",
+      "domain": "css",
+      "follow_up_seeds": [
+        "How does the concept of dhimma compare with modern minority-rights protections?",
+        "What criticisms are made of how some Muslim-majority states apply these principles in practice?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "General doctrinal summary standard in Islamic Studies and comparative human-rights literature; framed as a live debate rather than a settled claim, per the governance/application focus requested."
+    },
+    {
+      "id": "is-026",
+      "subject": "Islamic Studies",
+      "topic": "Islamic Civilization",
+      "difficulty": "easy",
+      "question": "What is meant by 'Islamic civilization', and what are its vital elements?",
+      "expected_answer": "Islamic civilization refers to the shared culture, institutions, learning and way of life that developed across Muslim societies, shaped by the core beliefs and ethics of Islam while absorbing and reshaping elements of the Persian, Byzantine, Indian and other civilizations it came into contact with. Its vital elements commonly cited include a unifying belief in the oneness of God (Tawhid), a shared sacred language and scripture (Arabic and the Quran) that connected diverse peoples, a developed legal and educational tradition, networks of trade and scholarship linking cities from Spain to Central Asia, and distinctive achievements in architecture, science and the arts.",
+      "important_concepts": [
+        "islamic civilization",
+        "tawhid",
+        "shared scripture",
+        "scholarship networks",
+        "cultural synthesis"
+      ],
+      "evaluation_criteria": [
+        "Defines Islamic civilization as more than just religious practice",
+        "Lists at least three vital elements",
+        "Notes that it absorbed and built on earlier civilizations rather than arising in isolation"
+      ],
+      "tags": [
+        "islamic-civilization",
+        "culture",
+        "fundamentals"
+      ],
+      "explanation": "An introductory definitional question matching the syllabus's 'Meanings and the Vital Elements' heading under Islamic Civilization and Culture.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Islamic Civilization and Culture",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Which earlier civilizations most influenced the development of Islamic civilization, and how?",
+        "Is it accurate to speak of a single 'Islamic civilization', given regional variation?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Standard definitional content from comparative-civilization literature; no disputed specifics used."
+    },
+    {
+      "id": "is-027",
+      "subject": "Islamic Studies",
+      "topic": "Islamic Civilization",
+      "difficulty": "medium",
+      "question": "Discuss the characteristics of Islamic civilization listed in the syllabus: Tawhid, self-purification, dignity of man, equality, social justice, moral values, tolerance and rule of law.",
+      "expected_answer": "Tawhid provides the unifying belief that orders all other values. Self-purification (tazkiyah) stresses inner moral and spiritual discipline alongside outward conduct. Dignity of man follows from every person being honoured as a creation of God. Equality holds that status before God and law does not depend on race, lineage or wealth. Social justice requires fair distribution and treatment, reflected in institutions such as zakat. Moral values (honesty, trustworthiness, keeping agreements) are expected in both private and public life. Tolerance is reflected in historical arrangements allowing other faith communities to practise their religion and maintain their own law in personal matters, though the degree of tolerance in practice varied across different periods and rulers. Rule of law means rulers and ruled alike are answerable to a shared legal and moral standard, rather than power being exercised arbitrarily.",
+      "important_concepts": [
+        "tawhid",
+        "tazkiyah",
+        "dignity of man",
+        "equality",
+        "social justice",
+        "tolerance",
+        "rule of law"
+      ],
+      "evaluation_criteria": [
+        "Addresses at least five of the eight listed characteristics with a short explanation each",
+        "Gives at least one concrete illustration (an institution or historical practice)",
+        "Notes that practice varied historically rather than presenting an idealised, uniform picture"
+      ],
+      "tags": [
+        "islamic-civilization",
+        "tolerance",
+        "rule-of-law"
+      ],
+      "explanation": "A multi-part question directly built on the syllabus's bracketed list of characteristics; completeness and balance (not overstating uniform historical practice) distinguish a strong answer.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Islamic Civilization and Culture",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Can you give a specific historical example of the 'rule of law' principle being applied against a ruler?",
+        "How did tolerance toward other faith communities vary across different Muslim dynasties?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Characteristics taken verbatim from the syllabus.json heading; explanations are standard textbook content. Deliberately added the caveat that tolerance/rule-of-law varied in practice, to avoid an idealised claim."
+    },
+    {
+      "id": "is-028",
+      "subject": "Islamic Studies",
+      "topic": "Islamic Civilization",
+      "difficulty": "easy",
+      "question": "What role does civilization, in the Islamic sense, play in the development of individual personality and of community life?",
+      "expected_answer": "A civilization provides the shared institutions, education, language and moral framework through which an individual's character and potential are shaped -- for example through schooling, family structure, courts and places of worship. In the Islamic conception, these institutions are meant to help a person develop self-discipline, knowledge and service to others, while at the community level shared belief and law bind diverse people into a cooperative social order that can sustain large-scale institutions such as cities, trade networks and systems of learning.",
+      "important_concepts": [
+        "civilization",
+        "institutions",
+        "personal development",
+        "community cohesion",
+        "social order"
+      ],
+      "evaluation_criteria": [
+        "Explains the link between civilizational institutions and individual character formation",
+        "Explains the link between shared belief/law and community cohesion",
+        "Gives at least one concrete institutional example"
+      ],
+      "tags": [
+        "islamic-civilization",
+        "community",
+        "personality-development"
+      ],
+      "explanation": "Covers the syllabus's 'Role of Civilization in Development of Human Personality and Community' heading with a straightforward, example-based answer.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Islamic Civilization and Culture",
+      "domain": "css",
+      "follow_up_seeds": [
+        "How does Islamic education traditionally try to combine moral and intellectual formation?",
+        "What institutions historically anchored community cohesion in Muslim cities (e.g. the mosque, the madrasa)?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "General conceptual content; no disputed facts."
+    },
+    {
+      "id": "is-029",
+      "subject": "Islamic Studies",
+      "topic": "Islam and the World",
+      "difficulty": "hard",
+      "question": "What was the impact of Islamic civilization on the West, particularly on the transmission of knowledge that contributed to the European Renaissance?",
+      "expected_answer": "During the Islamic Golden Age, scholars in centres such as Baghdad's House of Wisdom and later Muslim Spain translated, preserved, commented on and extended Greek, Persian and Indian works in philosophy, mathematics, medicine and astronomy, while also producing original contributions such as algebra (al-Khwarizmi), advances in optics (Ibn al-Haytham) and systematic medicine (Ibn Sina's Canon of Medicine). From the twelfth century, cities such as Toledo in Spain and Palermo in Sicily became centres where these Arabic texts -- and the Greek learning preserved within them -- were translated into Latin, often by scholars working with Jewish and Muslim intermediaries; Gerard of Cremona is a well-known example of a translator active in Toledo. This transmitted body of knowledge fed into European universities and is widely cited by historians as one of the channels that helped prepare the ground for the European Renaissance, alongside other factors.",
+      "important_concepts": [
+        "islamic golden age",
+        "house of wisdom",
+        "toledo school of translators",
+        "al-khwarizmi",
+        "ibn sina",
+        "transmission of knowledge"
+      ],
+      "evaluation_criteria": [
+        "Names at least two concrete channels or centres of transmission (e.g. Toledo, House of Wisdom)",
+        "Names at least one specific Muslim scholar and his contribution",
+        "Frames the Renaissance claim carefully (one contributing channel among several factors, not the sole cause)"
+      ],
+      "tags": [
+        "islam-and-the-world",
+        "golden-age",
+        "renaissance"
+      ],
+      "explanation": "The hardest of the civilization-impact questions; requires both specific names/places and a properly hedged causal claim about the Renaissance, matching the syllabus's 'Impact of Islamic Civilization on the West' heading.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Islam and the World",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Why did Toledo and Sicily in particular become centres of translation?",
+        "What specific scientific or philosophical works travelled this route from Arabic into Latin?"
+      ],
+      "source_refs": [
+        {
+          "title": "Islamic world contributions to Medieval Europe",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Islamic_influence_on_medieval_Europe",
+          "page": "",
+          "accessed": "2026-12-11"
+        }
+      ],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Checked via web search (multiple sources agree on Toledo/Sicily as transmission hubs and Gerard of Cremona as a named translator); the answer deliberately avoids overstating the Renaissance link as the single cause, since sources flagged this as a debated point of emphasis rather than settled causation."
+    },
+    {
+      "id": "is-030",
+      "subject": "Islamic Studies",
+      "topic": "Islam and the World",
+      "difficulty": "medium",
+      "question": "What are the major contemporary challenges facing the Muslim world as a collective, and what role does the Organisation of Islamic Cooperation (OIC) play?",
+      "expected_answer": "Commonly cited contemporary challenges include political disunity and weak coordination on shared issues, underdevelopment and uneven economic growth across member states, internal conflicts and sectarian tensions in several countries, unresolved disputes such as Palestine and Kashmir, and debates over extremism and its relationship to mainstream religious teaching. The Organisation of Islamic Cooperation, founded in 1969 in Rabat and headquartered in Jeddah, is the main intergovernmental body meant to represent the collective voice of its 57 member states on these issues, coordinate positions (for example on Palestine), and promote cooperation in education, economics and science; critics note that its resolutions are often non-binding and that it has limited power to resolve disputes between or within member states.",
+      "important_concepts": [
+        "muslim world",
+        "disunity",
+        "oic",
+        "1969",
+        "jeddah",
+        "57 member states",
+        "palestine"
+      ],
+      "evaluation_criteria": [
+        "Identifies at least three distinct contemporary challenges",
+        "States the OIC's founding year/place, headquarters and approximate membership correctly",
+        "Notes a real limitation of the OIC's effectiveness, not just its stated mandate"
+      ],
+      "tags": [
+        "oic",
+        "muslim-world",
+        "contemporary-challenges"
+      ],
+      "explanation": "Directly matches the syllabus's 'Muslim World and the Contemporary Challenges' heading; expects both the challenges and an informed, not purely promotional, account of the OIC.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Islam and the World",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Why do critics describe many OIC resolutions as largely symbolic?",
+        "What would need to change for the OIC to coordinate more effective joint action?"
+      ],
+      "source_refs": [
+        {
+          "title": "Organisation of Islamic Cooperation",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Organisation_of_Islamic_Cooperation",
+          "page": "",
+          "accessed": "2026-12-11"
+        }
+      ],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Opened the Wikipedia article directly: OIC Charter signed 25 September 1969 in Rabat by representatives of 24 countries; renamed from 'Organisation of the Islamic Conference' in 2011; 57 member states; headquartered in Jeddah -- all confirmed."
+    },
+    {
+      "id": "is-031",
+      "subject": "Islamic Studies",
+      "topic": "Islam and the World",
+      "difficulty": "hard",
+      "question": "What factors are commonly cited for the rise of religious extremism in parts of the Muslim world, and how do mainstream Islamic teachings respond to it?",
+      "expected_answer": "Analysts commonly point to a combination of factors rather than a single cause: political grievances and foreign interventions, weak or corrupt governance and lack of economic opportunity, selective or decontextualised readings of scripture, sectarian and ethnic conflict exploited by armed groups, and the use of social media for recruitment and propaganda. Mainstream Islamic scholarship responds by stressing classical rules that restrict the use of force to legitimate authority and just cause, protect non-combatants, and condemn attacks on innocent life as among the gravest sins; in Pakistan, a broad coalition of religious scholars issued the Paigham-e-Pakistan document in 2018 explicitly rejecting the use of violence and declarations of armed jihad by non-state actors against the state and society.",
+      "important_concepts": [
+        "extremism",
+        "root causes",
+        "governance failure",
+        "decontextualised reading",
+        "paigham-e-pakistan",
+        "non-combatants"
+      ],
+      "evaluation_criteria": [
+        "Lists multiple contributing factors rather than a single monocausal explanation",
+        "Explains how mainstream teaching restricts and conditions the use of force",
+        "References a concrete counter-extremism effort such as Paigham-e-Pakistan",
+        "Avoids conflating Islam itself with extremism"
+      ],
+      "tags": [
+        "extremism",
+        "islam-and-the-world",
+        "counter-narrative"
+      ],
+      "explanation": "A sensitive analytical question matching the syllabus's 'Rise of Extremism' heading; the strongest answers are multi-causal and distinguish mainstream teaching from the actions of extremist groups.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Islam and the World",
+      "domain": "css",
+      "follow_up_seeds": [
+        "What does Paigham-e-Pakistan specifically say about declaring jihad against the state?",
+        "How do socio-economic conditions interact with ideological recruitment in practice?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Multi-causal framing and the Paigham-e-Pakistan reference are consistent with is-016 (already in the dataset) and with mainstream counter-extremism literature; no new disputed facts introduced, so treated as already-established content rather than re-searched."
+    },
+    {
+      "id": "is-032",
+      "subject": "Islamic Studies",
+      "topic": "Governance in Islam",
+      "difficulty": "easy",
+      "question": "What is Shura, and why is it considered important in Islamic governance?",
+      "expected_answer": "Shura means mutual consultation. The Quran instructs believers, and specifically the Prophet, to consult others in community affairs, and early Muslim rulers regularly consulted senior companions before major decisions. It is considered important because it discourages arbitrary, one-person decision-making, draws on wider knowledge and experience, and builds legitimacy and buy-in for decisions among those affected by them. Scholars differ on whether Shura is merely advisory to the ruler or should be institutionally binding, which is part of the modern debate about how Islamic governance maps onto representative institutions such as parliaments.",
+      "important_concepts": [
+        "shura",
+        "consultation",
+        "legitimacy",
+        "early caliphate",
+        "representative institutions"
+      ],
+      "evaluation_criteria": [
+        "Defines Shura correctly",
+        "Explains at least one reason it matters for good governance",
+        "Notes the debate over whether Shura is advisory or binding"
+      ],
+      "tags": [
+        "shura",
+        "governance",
+        "consultation"
+      ],
+      "explanation": "An entry-level concept question under the syllabus's 'Governance Structure in Islam (Shura...)' heading.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Public Administration and Governance in Islam",
+      "domain": "css",
+      "follow_up_seeds": [
+        "How might Shura be institutionalised in a modern parliamentary system?",
+        "Can you give a historical example of a caliph being advised against his initial preference through Shura?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Standard definitional content on Shura; the advisory-vs-binding debate is presented as open rather than resolved, per the Islamic Studies extra rule on not picking a side between schools of thought."
+    },
+    {
+      "id": "is-033",
+      "subject": "Islamic Studies",
+      "topic": "Governance in Islam",
+      "difficulty": "medium",
+      "question": "What does Quranic guidance say about good governance, particularly regarding justice and trust?",
+      "expected_answer": "Recurrent themes in the Quran's guidance to those in authority include commanding justice ('adl) even against one's own interest or that of relatives, returning positions of trust (amanah) to those most competent and trustworthy to hold them, ruling by consultation rather than arbitrary decree, and treating rulers as accountable before God for how they exercise authority rather than as unaccountable sovereigns. These themes are cited as the basis for later developed principles such as appointing officials on merit, honest record-keeping of public funds, and listening to complaints from the ruled.",
+      "important_concepts": [
+        "adl",
+        "amanah",
+        "trust",
+        "merit-based appointment",
+        "accountability of rulers"
+      ],
+      "evaluation_criteria": [
+        "Explains at least two distinct governance principles (e.g. justice and trust)",
+        "Connects the principle to a practical implication for how a ruler/official should act",
+        "Avoids citing a specific verse number unless it can be given exactly"
+      ],
+      "tags": [
+        "governance",
+        "justice",
+        "amanah"
+      ],
+      "explanation": "Covers the syllabus's 'Quranic Guidance on Good Governance' heading at a thematic level, without over-specifying unverified verse citations.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Public Administration and Governance in Islam",
+      "domain": "css",
+      "follow_up_seeds": [
+        "How does the principle of amanah apply to the modern civil service?",
+        "What mechanisms, historically, held a ruler accountable if these principles were violated?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Thematic summary of widely-taught governance principles (adl, amanah); deliberately avoided citing specific verse numbers since exact references were not independently re-verified this session."
+    },
+    {
+      "id": "is-034",
+      "subject": "Islamic Studies",
+      "topic": "Governance in Islam",
+      "difficulty": "medium",
+      "question": "What principles of good administration are associated with the instructions Hazrat Umar (R.A.) gave to his governors and judges?",
+      "expected_answer": "Umar is remembered for closely supervising his governors, requiring them to declare their assets on appointment and investigating complaints against them personally, and for instructing judges to treat all litigants equally regardless of rank, to rely on clear evidence and oaths rather than personal opinion, to seek reconciliation between parties where possible, and to revisit a past ruling if later reflection showed it was wrong rather than feel bound by an earlier mistake. These instructions are commonly cited in Islamic administrative literature as an early statement of principles resembling judicial impartiality, accountability of officials and due process, though the exact wording of the letters is transmitted with some variation between sources.",
+      "important_concepts": [
+        "umar",
+        "governors",
+        "asset declaration",
+        "judicial impartiality",
+        "due process",
+        "accountability"
+      ],
+      "evaluation_criteria": [
+        "Gives at least two specific administrative or judicial principles attributed to Umar",
+        "Connects them to recognisable modern concepts (accountability, due process)",
+        "Notes that transmission of the exact letters varies, rather than quoting invented precise wording"
+      ],
+      "tags": [
+        "umar",
+        "governance",
+        "accountability"
+      ],
+      "explanation": "Matches the syllabus's explicit mention of 'particular letters of Hazrat Umar (R.A.) ... to different Authority' under governance; care is taken not to invent an exact quotation.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Public Administration and Governance in Islam",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Why do historians note variation in the exact wording of these letters?",
+        "How does the asset-declaration practice compare with modern conflict-of-interest rules for civil servants?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Checked via web search (multiple academic summaries of the 'Risalat al-Qada' letter on judicature attributed to Umar, discussing objectivity, evidence/oaths, reconciliation and review of rulings). Sources noted transmission varies by narrator, so the answer deliberately paraphrases principles rather than quoting exact wording, and no source_ref was added since no single page was opened in full."
+    },
+    {
+      "id": "is-035",
+      "subject": "Islamic Studies",
+      "topic": "Governance in Islam",
+      "difficulty": "hard",
+      "question": "What is Hisbah, and how does it relate to the modern idea of public accountability?",
+      "expected_answer": "Hisbah is the classical Islamic institution built on the duty of enjoining good and forbidding wrong; its officer, the muhtasib, was historically responsible for overseeing market practices (such as weights, measures and fair pricing), public morals and public order, and could act against clear wrongdoing without the full evidentiary procedure of a formal court. It functioned across many historical Muslim administrations in some form from the early Abbasid period onward, gradually declining in the nineteenth century as modern police and regulatory ministries took over its functions. As an accountability mechanism, Hisbah is sometimes compared to a quasi-independent ombudsman or consumer-protection body, since it allowed relatively quick intervention against abuses that might otherwise go unaddressed between formal legal proceedings; modern discussions of Islamic public administration draw on it as a precedent for institutions combining ethical oversight with administrative enforcement.",
+      "important_concepts": [
+        "hisbah",
+        "muhtasib",
+        "market oversight",
+        "public morals",
+        "accountability",
+        "ombudsman comparison"
+      ],
+      "evaluation_criteria": [
+        "Defines Hisbah and the role of the muhtasib accurately",
+        "Describes at least two areas of oversight (e.g. markets, public order)",
+        "Draws an explicit, reasonable comparison to a modern accountability institution"
+      ],
+      "tags": [
+        "hisbah",
+        "accountability",
+        "governance"
+      ],
+      "explanation": "The hardest of the governance questions; requires accurate historical description of Hisbah plus a thoughtful modern analogy, matching the syllabus's 'System of Accountability (hisbah) in Islam' heading.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Public Administration and Governance in Islam",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Why did the Hisbah system decline in the nineteenth century?",
+        "Which modern Pakistani institutions, if any, perform a role comparable to classical Hisbah?"
+      ],
+      "source_refs": [
+        {
+          "title": "Hisba (redirected as 'Enjoining good and forbidding wrong')",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hisba",
+          "page": "",
+          "accessed": "2026-12-11"
+        }
+      ],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Opened directly (via its redirect target, 'Enjoining good and forbidding wrong'): muhtasib defined as the market/morals inspector, scope covering markets, morals and public order confirmed, decline in the 19th century with modern police/ministries confirmed. The ombudsman/quasi-independent comparison is drawn from scholarly commentary cited on the page, presented here as an analogy rather than an exact equivalence."
+    },
+    {
+      "id": "is-036",
+      "subject": "Islamic Studies",
+      "topic": "Governance in Islam",
+      "difficulty": "medium",
+      "question": "What responsibilities and standards of conduct does Islamic teaching place on a civil servant or public official?",
+      "expected_answer": "A public office is treated as a trust (amanah) rather than a personal entitlement, so an official is expected to discharge duties competently and honestly, avoid using the position for personal or family gain, treat all citizens equally regardless of status or connections, keep public funds and property distinct from personal property, and remain answerable for decisions taken. Classical administrative writing frequently stresses that an official who took on a duty beyond their competence, or who abused trust for private benefit, bears serious moral and religious responsibility, not merely a professional one.",
+      "important_concepts": [
+        "amanah",
+        "competence",
+        "conflict of interest",
+        "equal treatment",
+        "public funds",
+        "accountability"
+      ],
+      "evaluation_criteria": [
+        "States the trust (amanah) framing of public office",
+        "Lists at least three concrete standards of conduct expected",
+        "Notes that the responsibility is framed as moral/religious, not only professional"
+      ],
+      "tags": [
+        "civil-service",
+        "amanah",
+        "governance"
+      ],
+      "explanation": "Addresses the syllabus's 'Responsibilities of Civil Servants' heading directly, relevant to a CSS candidate's own prospective role.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Public Administration and Governance in Islam",
+      "domain": "css",
+      "follow_up_seeds": [
+        "How would you apply the amanah principle to a specific dilemma such as a conflict of interest in procurement?",
+        "How does this concept compare with modern codes of conduct for the civil service?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "General, well-established doctrinal content (amanah as trust) applied to the civil-service context; no disputed facts."
+    },
+    {
+      "id": "is-037",
+      "subject": "Islamic Studies",
+      "topic": "Islamic Code of Life",
+      "difficulty": "easy",
+      "question": "What are the salient features of the Islamic political system as commonly described in Islamic Studies literature?",
+      "expected_answer": "Commonly cited features include: sovereignty is attributed ultimately to God, with the ruler and the ruled both bound by a shared law rather than the ruler's will alone; authority is meant to be exercised through consultation (Shura) rather than unchecked personal rule; rulers are accountable for their conduct, in principle, before both the community and God; and the system is meant to serve the welfare (maslaha) of the people rather than the private interest of the ruler. Writers differ on how far these principles require a particular constitutional form (a single caliphate, an elected parliament, or another arrangement), so the 'Islamic political system' is better understood as a set of guiding principles than one fixed model of government.",
+      "important_concepts": [
+        "sovereignty of god",
+        "shura",
+        "accountability",
+        "maslaha",
+        "constitutional form"
+      ],
+      "evaluation_criteria": [
+        "Lists at least three distinct features",
+        "Avoids asserting that one specific constitutional form is the single correct Islamic model",
+        "Distinguishes guiding principles from a fixed institutional blueprint"
+      ],
+      "tags": [
+        "political-system",
+        "islamic-code-of-life",
+        "shura"
+      ],
+      "explanation": "Matches the syllabus's 'Salient Features of Islamic System ... Political System' heading; the key caution is not to overclaim a single settled model of government.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Islamic Code of Life",
+      "domain": "css",
+      "follow_up_seeds": [
+        "Do you think a modern parliamentary democracy can satisfy these principles? Why or why not?",
+        "How do different modern Muslim-majority states interpret these principles differently in their constitutions?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Presents widely-taught principles while explicitly flagging the lack of a single agreed constitutional model, consistent with the Islamic Studies rule against picking one school's position as the only correct one."
+    },
+    {
+      "id": "is-038",
+      "subject": "Islamic Studies",
+      "topic": "Islamic Code of Life",
+      "difficulty": "medium",
+      "question": "What are the salient features of the Islamic economic system, and how is it commonly distinguished from capitalism and socialism?",
+      "expected_answer": "Commonly cited features include recognising private property and voluntary exchange (unlike state-owned socialism), while subjecting wealth to ethical limits: the prohibition of interest (riba), discouragement of speculative or exploitative transactions (gharar, hoarding), an obligatory wealth tax (zakat) and other mechanisms intended to redistribute wealth and support the needy, and an emphasis on the circulation rather than concentration of wealth. It differs from capitalism mainly in placing explicit moral and redistributive limits on markets and profit-seeking, and from socialism mainly in retaining private ownership and market exchange rather than centralised state control. In practice, modern 'Islamic economics' is more a set of normative principles layered onto existing market or mixed economies than a fully separate system operating anywhere in isolation.",
+      "important_concepts": [
+        "riba",
+        "zakat",
+        "private property",
+        "redistribution",
+        "gharar",
+        "mixed economy"
+      ],
+      "evaluation_criteria": [
+        "Contrasts the system with both capitalism and socialism specifically",
+        "Names at least two concrete mechanisms (e.g. riba prohibition, zakat)",
+        "Notes that in practice it operates as principles within existing economies rather than a wholly separate system"
+      ],
+      "tags": [
+        "economic-system",
+        "islamic-code-of-life",
+        "zakat"
+      ],
+      "explanation": "Matches the syllabus's 'Salient Features of Islamic System ... Economic System' heading, building on but distinct from the earlier riba/banking question (is-007) by focusing on the system-level comparison.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Islamic Code of Life",
+      "domain": "css",
+      "follow_up_seeds": [
+        "How does Pakistan's actual economy differ from this normative description?",
+        "What practical difficulties arise in fully phasing out interest from a modern banking system?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Standard comparative-systems content, consistent with the existing riba/banking question (is-007); no new disputed facts."
+    },
+    {
+      "id": "is-039",
+      "subject": "Islamic Studies",
+      "topic": "Islamic Code of Life",
+      "difficulty": "hard",
+      "question": "What are the salient features of the Islamic judicial system, and what is the role of the Qadi (judge) within it?",
+      "expected_answer": "The classical Islamic judicial system centres on the Qadi, a judge appointed to adjudicate disputes according to Shariah, drawing on the Quran, Sunnah and the rulings of the school of jurisprudence followed in that administration. Salient features commonly cited include: equality of litigants before the judge regardless of rank, reliance on clear evidence, witness testimony and oaths rather than the judge's personal preference, an expectation that the judge should be independent of political pressure from the ruler even though historically appointed by the ruler, and a role for reconciliation between parties where appropriate before issuing a binding ruling. In practice, the degree of judicial independence from the ruling authority varied considerably across different periods and dynasties, which is itself a recurring topic in the history of Islamic governance.",
+      "important_concepts": [
+        "qadi",
+        "shariah courts",
+        "evidence and testimony",
+        "judicial independence",
+        "reconciliation"
+      ],
+      "evaluation_criteria": [
+        "Describes the Qadi's role and the sources of law applied",
+        "Lists at least two procedural features (e.g. equality of litigants, reliance on evidence)",
+        "Notes the historical variation in actual judicial independence rather than presenting an idealised picture"
+      ],
+      "tags": [
+        "judicial-system",
+        "qadi",
+        "islamic-code-of-life"
+      ],
+      "explanation": "Matches the syllabus's 'Salient Features of Islamic System ... Judicial System' heading; the hardest of the 'code of life' set because it requires balancing the normative ideal against documented historical variation.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Islamic Code of Life",
+      "domain": "css",
+      "follow_up_seeds": [
+        "How does the Federal Shariat Court in Pakistan compare structurally with the classical Qadi system?",
+        "What historical mechanisms, if any, existed to check an unjust Qadi?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Standard description of the classical Qadi system found across comparative legal-history literature; explicitly notes variation in practice to avoid an idealised claim."
+    },
+    {
+      "id": "is-040",
+      "subject": "Islamic Studies",
+      "topic": "Islamic Jurisprudence",
+      "difficulty": "medium",
+      "question": "What is the procedure and what are the conditions for Ijma (consensus) as a source of Islamic law?",
+      "expected_answer": "Ijma refers to the agreement of qualified jurists (mujtahids) of a given generation on a point of law not explicitly and unambiguously settled by the Quran or Sunnah. Classical jurisprudence generally requires that those forming the consensus be recognised, competent scholars, that the agreement be on a matter open to legitimate juristic reasoning (not a core, settled matter of belief), and that, in the strictest formulations, the agreement be unanimous among the jurists of that era rather than merely a majority. Once established, a ruling reached by Ijma is treated as binding and not ordinarily reopened, though scholars differ on exactly whose agreement counts (e.g. only the companions in a given early case, or jurists more broadly) and on how consensus can be verified in practice given the difficulty of confirming that literally every qualified scholar agreed.",
+      "important_concepts": [
+        "ijma",
+        "mujtahid",
+        "unanimity",
+        "scope of consensus",
+        "binding ruling"
+      ],
+      "evaluation_criteria": [
+        "Defines Ijma and who is qualified to participate",
+        "States at least one condition required for valid Ijma",
+        "Notes the practical/scholarly debate about how consensus is verified or whose agreement counts"
+      ],
+      "tags": [
+        "ijma",
+        "jurisprudence",
+        "sources-of-law"
+      ],
+      "explanation": "Extends the existing sources-of-law question (is-002) by focusing specifically on Ijma's procedure and conditions, matching the syllabus's 'Procedure of Ijma and Ijtihad' heading.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Islamic Code of Life",
+      "domain": "css",
+      "follow_up_seeds": [
+        "How does Ijma differ in authority from Qiyas?",
+        "Why do some modern scholars argue that a true, verifiable Ijma is difficult to achieve today?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Standard jurisprudence (usul al-fiqh) content consistent with is-002 already in the dataset; no new disputed facts, debate over scope/verification presented as open rather than resolved."
+    },
+    {
+      "id": "is-041",
+      "subject": "Islamic Studies",
+      "topic": "Islamic Code of Life",
+      "difficulty": "hard",
+      "question": "What were the salient features of the Islamic administrative system under the early Caliphate, particularly regarding decentralisation and accountability?",
+      "expected_answer": "Under the early Caliphate, especially from Hazrat Umar's (R.A.) reign onward, the expanding state was organised into provinces under governors, each overseeing local administration, tax collection (through a developed treasury, the Bait-ul-Mal) and the military, while remaining answerable to the central caliph. Accountability mechanisms attributed to this period include requiring governors to declare their wealth before and after their term, allowing ordinary citizens to lodge complaints directly against officials (including, by some accounts, against the caliph himself in open gatherings), and periodically recalling or dismissing governors found to have abused their position. This combination of delegated provincial authority with active central oversight is often cited as an early, if imperfect, model of decentralised administration paired with accountability, though the extent and consistency of these practices across different later periods and dynasties varied considerably and should not be generalised to the whole of later Islamic history.",
+      "important_concepts": [
+        "caliphate administration",
+        "bait-ul-mal",
+        "provincial governors",
+        "decentralisation",
+        "accountability",
+        "umar"
+      ],
+      "evaluation_criteria": [
+        "Describes the basic provincial structure and the treasury (Bait-ul-Mal)",
+        "Names at least one specific accountability mechanism",
+        "Explicitly cautions against generalising early-Caliphate practice to all later periods"
+      ],
+      "tags": [
+        "administrative-system",
+        "caliphate",
+        "decentralisation"
+      ],
+      "explanation": "Closes the 'Islamic Code of Life' set by addressing the administrative system specifically, with a hard-difficulty requirement to balance the cited ideal against historical variation.",
+      "is_sample": true,
+      "category": "compulsory_subject",
+      "syllabus_ref": "FPSC CE-2016+ syllabus — Islamic Studies, §Islamic Code of Life",
+      "domain": "css",
+      "follow_up_seeds": [
+        "How does the Bait-ul-Mal compare functionally with a modern national treasury?",
+        "What later historical developments weakened these early accountability practices?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Builds on content already established for is-014 and is-034 (Umar's administrative reforms) in this same dataset; no new disputed specifics introduced, with an explicit caution against over-generalising to later periods."
     }
   ]
 }

@@ -77,7 +77,7 @@ def test_interview_and_report_survive_a_reseed(full_db_session):
 
         # Simulate what happens on every app startup: the dataset is reseeded (app/main.py::init_db).
         reseeded = seed_questions(db, settings.questions_path)
-        assert reseeded == 162
+        assert reseeded == 187
 
         # The same question row, same primary key -- never deleted/recreated.
         same_question = db.query(Question).filter_by(source_id="pa-001").one()

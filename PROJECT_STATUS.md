@@ -1,6 +1,57 @@
 # Project Status
 
-## Upgrade Phase 3 — Current Affairs follow-ups (latest, 2026-12-10)
+## Upgrade Phase 3 — Islamic Studies batch 1, draft + AI fact-check (latest, 2026-12-11)
+
+Ran `python -m app.rag.coverage` first: Islamic Studies stood at 16/40 against the `specs/dataset.md` §2
+target, the only compulsory subject besides English/General Knowledge still below target. Wrote 25 new
+hand-authored questions (`is-017`-`is-041`, no Gemini call) covering previously-uncovered topics from
+`data/domains/css/syllabus.json`'s Islamic Studies section: Din vs. religion and the social/spiritual purpose
+of worship (Salah, Hajj); the Prophet (PBUH) as diplomat (Treaty of Hudaybiyyah), educator (the Suffah),
+military strategist (Battle of the Trench) and peacemaker (the conquest-of-Mecca amnesty); human
+dignity/rights for both genders; the meaning, characteristics and West-facing impact of Islamic civilization
+(including the Toledo/House of Wisdom transmission route) and the Muslim world's contemporary challenges and
+the OIC; governance in Islam (Shura, Quranic guidance, Umar's instructions to governors/judges, Hisbah, civil
+servants' responsibilities); and the Islamic Code of Life's political, economic and judicial system features
+plus Ijma's procedure and the early Caliphate's provincial administration. Brings Islamic Studies from 16/40
+to 41/40. Schema v2, `review_status="draft"`, `generated_with_ai=true`, `is_sample=true`; every question
+carries a `syllabus_ref` quoting the real syllabus heading and 1-3 `follow_up_seeds`; `expected_answer` is key
+points, not a model essay.
+
+Per the extra Islamic Studies rule in this session's task: stayed within the FPSC syllabus wording; presented
+mainstream scholarly positions and explicitly flagged open questions (advisory vs. binding Shura, varying
+historical practice of tolerance/rule-of-law/judicial independence, differing views on applying "equal
+dignity, different roles") rather than picking a side; did not cite a specific Qur'an/Hadith verse or ayah
+number anywhere in an answer except `is-020`, where the Quran 60:10 reference comes directly from the opened
+Wikipedia source on the Hudaybiyyah treaty, not from memory; every question tests understanding/application
+(history, governance, ethics, comparative systems) rather than asking for a personal statement of belief.
+
+- **AI fact-check pass, same session**: every question was checked before being written, not against memory.
+  For the historically risk-prone questions, actual sources were opened this session (not just search
+  snippets): the Wikipedia articles on the Treaty of al-Hudaybiya (`is-020`), Islamic world contributions to
+  medieval Europe (`is-029`), the Organisation of Islamic Cooperation (`is-030`), and Hisba (`is-035`) were
+  fetched and read directly, and each carries a real `source_ref` to that source. The Battle of the Trench
+  (`is-022`) and Umar's letter on judicature (`is-034`) were checked via web search across multiple
+  independent sources that agreed on the core facts, but no single page was opened in full, so no
+  `source_ref` was added and each question's `ai_check_notes` records that distinction plus which disputed
+  specifics (exact troop/casualty counts, exact letter wording) were deliberately left out of the answer.
+  Every question's `ai_checked_on="2026-12-11"` and `ai_check_notes` records exactly what was and was not
+  verified live.
+- **Test-count maintenance** (same pattern as the Current Affairs/Pakistan Affairs batches): hardcoded
+  dataset totals bumped from 162 to **187** in `test_backward_compat.py`, `test_e2e_backend.py`,
+  `test_question_loading.py`, `test_questions_api.py`, `test_retrieval.py`. Also updated two Islamic-
+  Studies-specific hardcoded counts the first pytest run caught: `test_questions_api.py`'s per-subject filter
+  assertions (16 total/5 easy → 41 total/13 easy) and `test_retrieval.py`'s pagination-coverage test (now
+  paginates all 41 Islamic Studies records in pages of 5, not a hand-picked 16). `test_dataset_validation.py`'s
+  loose `150 <= n <= 950` sanity bound already covered 187, so it needed no change.
+- **Verification performed this session**: `python -m app.rag.validate` → **187 valid records, 0 errors**
+  (0 duplicates/near-duplicates against the whole bank). `python -m app.rag.coverage` → Islamic Studies
+  41/40; overall 187/890 (21%); difficulty mix 31%/42%/27% (target 30/45/25). Exported
+  `research/review/islamic_studies_batch1.csv` (41 rows). Backend `pytest -q` → **806 passed, 2 skipped**
+  (first run caught the two stale Islamic-Studies-specific counts above; fixed, then a clean rerun confirmed
+  806/2). Frontend not touched, so not re-run. All 41 Islamic Studies questions remain `review_status="draft"`;
+  no other subject file was touched; the original `is-001`-`is-016` are unchanged.
+
+## Upgrade Phase 3 — Current Affairs follow-ups (2026-12-10)
 
 Two follow-ups to the Current Affairs batch above.
 
