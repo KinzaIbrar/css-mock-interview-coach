@@ -1,3 +1,5 @@
+Upgrade specs live in specs/ — read specs/README.md before planning any phase.
+
 # CSS Mock Interview Coach — Project Guide for Claude Code
 
 Agentic AI mock-interview platform for CSS (Pakistan) aspirants. 48-hour MVP, solo developer, low-spec Windows laptop (16 GB RAM, no GPU).
