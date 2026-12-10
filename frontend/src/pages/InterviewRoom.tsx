@@ -11,7 +11,7 @@ import { AgentPanel } from '@/components/agents/AgentPanel'
 import { InterviewerAvatar, type AvatarState } from '@/components/avatar/InterviewerAvatar'
 import { CameraPanel } from '@/components/camera/CameraPanel'
 import { EvaluationSourceBadge } from '@/components/evaluation/SourceBadge'
-import { AiNotice } from '@/components/interview/AiNotice'
+import { AiNotice, PiiMaskedNotice } from '@/components/interview/AiNotice'
 import { AnswerComposer } from '@/components/interview/AnswerComposer'
 import { Conversation } from '@/components/interview/Conversation'
 import { EvaluatingPanel } from '@/components/interview/EvaluatingPanel'
@@ -32,6 +32,8 @@ interface AckInfo {
   notice: string | null
   /** True when the request outcome was recovered from the server instead of read from a response. */
   recovered?: boolean
+  /** True when a CNIC, phone number or email in this answer was masked before it reached the AI. */
+  masked?: boolean
 }
 
 const difficultyTone = { easy: 'success', medium: 'primary', hard: 'warning' } as const
@@ -206,7 +208,7 @@ export default function InterviewRoom() {
         uncertain.current = false
       }
       const res = await submitAnswer({ interview_id: id, answer_text: text, time_taken_seconds: secondsSpent() })
-      setAck({ source: res.evaluation_source, notice: res.ai_notice })
+      setAck({ source: res.evaluation_source, notice: res.ai_notice, masked: res.pii_masked })
       setTrace(res.trace ?? [])
       if (res.ai_notice) void queryClient.invalidateQueries({ queryKey: ['health'] })
       setHasNext(res.has_next)
@@ -250,7 +252,7 @@ export default function InterviewRoom() {
     setPhase('submitting_follow_up')
     try {
       const res = await submitFollowUp({ interview_id: id, answer_text: text, time_taken_seconds: secondsSpent() })
-      setAck({ source: res.evaluation_source, notice: res.ai_notice })
+      setAck({ source: res.evaluation_source, notice: res.ai_notice, masked: res.pii_masked })
       setTrace(res.trace ?? [])
       if (res.ai_notice) void queryClient.invalidateQueries({ queryKey: ['health'] })
       setHasNext(res.has_next)
@@ -491,6 +493,7 @@ export default function InterviewRoom() {
                 </div>
               </div>
               {ack && !ack.recovered && <AiNotice source={ack.source} notice={ack.notice} />}
+              {ack && !ack.recovered && <PiiMaskedNotice masked={ack.masked} />}
               <AnswerComposer
                 label="Your reply to the follow-up"
                 textareaRef={followUpRef}
@@ -515,6 +518,7 @@ export default function InterviewRoom() {
                 {ack?.source && <EvaluationSourceBadge source={ack.source} />}
               </div>
               {ack && <AiNotice source={ack.source} notice={ack.notice} unknown={ack.recovered} />}
+              {ack && !ack.recovered && <PiiMaskedNotice masked={ack.masked} />}
               <p className="text-sm text-muted">Scores and detailed feedback are shown in your report after you finish — they are not revealed during the interview.</p>
               <div className="flex flex-wrap justify-end gap-3">
                 {hasNext ? (

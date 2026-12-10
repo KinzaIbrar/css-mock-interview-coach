@@ -9,6 +9,11 @@ from sqlalchemy.pool import StaticPool
 from app.core.config import settings
 
 settings.bcrypt_rounds = 4  # fast hashing in tests only
+# Generous test-only defaults: many existing tests submit several answers/interviews in rapid
+# succession (no real delay between calls), which would otherwise collide with production-realistic
+# per-user AI rate limits. Tests that exercise the limits themselves monkeypatch a small value locally.
+settings.max_answers_per_minute = 1000
+settings.max_interviews_per_day = 1000
 
 import app.models  # noqa: E402,F401
 from app.database.session import Base, get_db  # noqa: E402
@@ -25,6 +30,17 @@ def _reset_login_throttle():
     throttle._reset_for_tests()
     yield
     throttle._reset_for_tests()
+
+
+@pytest.fixture(autouse=True)
+def _reset_rate_limits():
+    """Per-user AI rate-limit state is a module-level dict (app/core/rate_limit.py), so it would
+    otherwise leak between tests that share a process."""
+    from app.core import rate_limit
+
+    rate_limit._reset_for_tests()
+    yield
+    rate_limit._reset_for_tests()
 
 
 @pytest.fixture(autouse=True)

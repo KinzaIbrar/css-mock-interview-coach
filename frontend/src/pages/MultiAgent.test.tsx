@@ -258,7 +258,7 @@ describe('InterviewRoom (conversational)', () => {
     m.getInterview.mockResolvedValue(detail())
     m.submitAnswer.mockResolvedValue({
       interview_id: 1, answered_index: 0, answered_count: 1, has_next: true, evaluation_saved: true, evaluation_source: 'dev_heuristic',
-      is_ai_generated: false, follow_up_question: null, ai_notice: 'Gemini is not configured', fallback_reason: 'not_configured',
+      is_ai_generated: false, follow_up_question: null, ai_notice: 'Gemini is not configured', fallback_reason: 'not_configured', pii_masked: false,
       trace: [{ agent: 'evaluator', status: 'error', detail: 'Answer evaluated by the development heuristic (Gemini unavailable)', source: 'dev_heuristic' }],
     })
     renderApp(<InterviewRoom />, { route: '/interviews/1', path: '/interviews/:id' })

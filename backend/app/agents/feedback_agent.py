@@ -13,6 +13,7 @@ from app.agents import runtime
 from app.agents.errors import LLMError
 from app.agents.schemas import FeedbackLLMOutput
 from app.prompts import feedback as prompt
+from app.prompts.common import mask_pii
 
 logger = logging.getLogger("app.agents")
 FALLBACK_SOURCE = "dev_rules"
@@ -46,9 +47,12 @@ class FeedbackAgent:
         if provider is None:
             return self._fallback(fallback, "not_configured")
         try:
+            # Mask obvious PII in each stored answer on the COPY sent to the LLM only (safety.md §4); the
+            # `results`/`fallback` the caller holds are untouched.
+            masked_results = [{**r, "answer": mask_pii(r["answer"])[0]} for r in results]
             out = provider.generate_json(
                 system=prompt.SYSTEM,
-                prompt=prompt.build_prompt(subject=subject, overall_score=overall_score, results=results),
+                prompt=prompt.build_prompt(subject=subject, overall_score=overall_score, results=masked_results),
                 schema=FeedbackLLMOutput,
             )
         except LLMError as exc:

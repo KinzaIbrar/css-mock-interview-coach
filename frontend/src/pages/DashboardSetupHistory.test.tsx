@@ -130,7 +130,7 @@ describe('InterviewSetup', () => {
   })
 
   it('starts the interview with the chosen settings and opens the room', async () => {
-    iv.startInterview.mockResolvedValue({ interview: interviewOut({ id: 42 }), question: { id: 1, subject: 'English', topic: 'Grammar', difficulty: 'easy', text: 'Q?' }, question_number: 1, total_questions: 3, notice: '', introduction_required: false, introduction_prompt: null })
+    iv.startInterview.mockResolvedValue({ interview: interviewOut({ id: 42 }), question: { id: 1, subject: 'English', topic: 'Grammar', difficulty: 'easy', text: 'Q?' }, question_number: 1, total_questions: 3, notice: '', introduction_required: false, introduction_prompt: null, ai_availability: null })
     await open()
     await userEvent.selectOptions(screen.getByLabelText('Subject'), 'English')
     await userEvent.selectOptions(screen.getByLabelText('Topic (optional)'), 'Grammar')

@@ -59,6 +59,16 @@ class IntroductionPrompt(BaseModel):
     question: str
 
 
+class AiAvailabilityOut(BaseModel):
+    """Whether Gemini can be used right now (same shape as /api/health's ai_availability). None of this
+    blocks starting an interview -- the labelled development heuristic always keeps the app runnable; the
+    frontend uses this to warn the user up front instead."""
+
+    available: bool
+    reason: str | None
+    retry_after_seconds: int | None
+
+
 class StartInterviewResponse(BaseModel):
     interview: InterviewOut
     introduction_required: bool = False
@@ -67,6 +77,8 @@ class StartInterviewResponse(BaseModel):
     question_number: int
     total_questions: int
     notice: str = SAMPLE_DATA_NOTICE
+    # None when no Gemini key is configured at all (the separately-labelled dev-mode case).
+    ai_availability: AiAvailabilityOut | None = None
 
 
 class AnswerRequest(BaseModel):
@@ -97,6 +109,9 @@ class AnswerAck(BaseModel):
     # Present when the evaluation did NOT come from Gemini (not configured, or Gemini failed).
     ai_notice: str | None = None
     fallback_reason: str | None = None
+    # True when something that looked like a CNIC, phone number or email was masked before this
+    # answer was sent to the LLM (safety.md §4). The stored answer itself is never changed.
+    pii_masked: bool = False
     trace: list[AgentStep] = []  # what each named agent did for this request
 
 
@@ -108,6 +123,7 @@ class FollowUpAck(BaseModel):
     is_ai_generated: bool = False
     ai_notice: str | None = None
     fallback_reason: str | None = None
+    pii_masked: bool = False
     trace: list[AgentStep] = []
 
 

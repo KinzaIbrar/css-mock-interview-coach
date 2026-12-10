@@ -34,3 +34,20 @@ export function describeAiStatus(health: Health | undefined): AiStatusText | nul
   }
   return { headline: 'Gemini configured', detail: 'If the AI service is busy, answers fall back to a labelled development evaluator.', degraded: false }
 }
+
+/**
+ * A notice for the interview Setup page, shown before the user commits to a session -- only when Gemini
+ * is specifically quota-exhausted or rate-limited (not for permanent "no key configured" dev mode, which
+ * is already covered by the sidebar's AiStatus and doesn't need a second warning here).
+ */
+export function describeAiUnavailableForSetup(health: Health | undefined): string | null {
+  if (!health || health.ai_mode !== 'gemini') return null
+  const a = health.ai_availability
+  if (!a || a.available) return null
+  if (a.reason !== 'quota_exhausted' && a.reason !== 'rate_limited') return null
+  const why = a.reason === 'quota_exhausted' ? "today's Gemini usage limit has been reached" : 'Gemini is being rate-limited right now'
+  return (
+    `AI evaluation is unavailable right now (${why}); it should be back in ${minutes(a.retry_after_seconds)}. ` +
+    'You can practise now with basic, clearly labelled scoring, or come back later.'
+  )
+}

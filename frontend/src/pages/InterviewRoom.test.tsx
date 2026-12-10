@@ -12,10 +12,10 @@ const m = vi.mocked(api)
 
 const ack = (over: Partial<AnswerAck> = {}): AnswerAck => ({
   interview_id: 1, answered_index: 0, answered_count: 1, has_next: true, evaluation_saved: true,
-  evaluation_source: 'gemini', is_ai_generated: true, follow_up_question: null, ai_notice: null, fallback_reason: null, trace: [], ...over,
+  evaluation_source: 'gemini', is_ai_generated: true, follow_up_question: null, ai_notice: null, fallback_reason: null, pii_masked: false, trace: [], ...over,
 })
 const fuAck = (over: Partial<FollowUpAck> = {}): FollowUpAck => ({
-  interview_id: 1, answered_index: 0, has_next: true, evaluation_source: 'gemini', is_ai_generated: true, ai_notice: null, fallback_reason: null, trace: [], ...over,
+  interview_id: 1, answered_index: 0, has_next: true, evaluation_source: 'gemini', is_ai_generated: true, ai_notice: null, fallback_reason: null, pii_masked: false, trace: [], ...over,
 })
 const http = (status: number, message = 'nope') => new ApiError(message, { kind: 'http', status })
 const network = () => new ApiError('Cannot reach the server.', { kind: 'network' })
@@ -112,6 +112,22 @@ describe('InterviewRoom: answer + AI source labelling', () => {
     expect(await screen.findByText('Not evaluated by AI')).toBeInTheDocument()
     expect(screen.getByText(/Gemini was unavailable \(http_503\)/)).toBeInTheDocument()
     expect(screen.getByText(/Development evaluation · not AI/)).toBeInTheDocument()
+  })
+
+  it('masked answer: shows the PII-masked notice', async () => {
+    m.submitAnswer.mockResolvedValue(ack({ pii_masked: true }))
+    await open()
+    await typeAndSubmit()
+    expect(await screen.findByText('Answer submitted')).toBeInTheDocument()
+    expect(screen.getByText(/masked it before sending anything to the AI/i)).toBeInTheDocument()
+  })
+
+  it('unmasked answer: no PII notice shown', async () => {
+    m.submitAnswer.mockResolvedValue(ack({ pii_masked: false }))
+    await open()
+    await typeAndSubmit()
+    expect(await screen.findByText('Answer submitted')).toBeInTheDocument()
+    expect(screen.queryByText(/masked it before sending anything to the AI/i)).not.toBeInTheDocument()
   })
 
   it('shows the evaluating state while the request is pending', async () => {

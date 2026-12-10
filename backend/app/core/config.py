@@ -49,6 +49,13 @@ class Settings(BaseSettings):
     # throttling could be bypassed entirely by spoofing the header. Render's deployment (render.yaml)
     # explicitly sets this to 1, since its architecture is exactly one edge proxy in front of this app.
     trusted_proxy_count: int = 0
+    # Per-user AI rate limits (backend.md §3): in-process, same reusable pattern as login throttling
+    # (app/core/rate_limit.py). Protects against scripted answer/interview spam burning Gemini quota.
+    max_answers_per_minute: int = 10  # covers POST /interviews/answer and /interviews/follow-up (both call the LLM)
+    max_interviews_per_day: int = 15  # counts only interviews that actually started, not failed/validation attempts
+    # Global request body-size cap (413 above this, see app/core/middleware.py). answer_text is already
+    # capped at 8000 chars by AnswerRequest; this is a coarse cap on the whole request body.
+    max_request_body_bytes: int = 32_768
     # A single JSON file, or a directory of *.json files (default: one file per subject).
     questions_path: Path = ROOT_DIR / "data" / "questions"
     retrieval_backend: str = "keyword"  # only 'keyword' exists today; a vector backend can be added later

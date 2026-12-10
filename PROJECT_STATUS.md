@@ -1,9 +1,114 @@
 # Project Status
 
-## Upgrade Phase 1b — Auth hardening and account endpoints (latest, 2026-12-10)
+## Upgrade Phase 1c — Safety hardening (latest, 2026-12-10)
 
-Closes `specs/backend.md` §1 (API gaps) and §2 (auth hardening) following Phase 1a. Part 1c (per-user AI
-rate limits, PII masking, prompt-injection suite, security headers) is planned but not started.
+Closes the remaining `specs/backend.md` §3 (rate limits, body-size limit) and §4 (security headers) items,
+plus `specs/safety.md` §2 (prompt injection) and §4 (PII minimisation) and a logging-privacy check, following
+Phase 1b. Scope was explicitly narrowed with the user before implementation (see "Deliberate scope
+decisions" below); CI gates (`pip-audit`, `npm audit`, secret scanning — safety.md §9), `/api/health/ready`
+and a structured-JSON log formatter are deferred to a later phase.
+
+- **Per-user AI rate limits** (`backend/app/core/rate_limit.py`, new — same in-process, module-dict +
+  `threading.Lock` pattern as the existing login throttle): `max_answers_per_minute` (default 10, shared
+  between `POST /interviews/answer` and `/follow-up` — both make one LLM-evaluation attempt) and
+  `max_interviews_per_day` (default 15). Both return `429` with a plain-language message and
+  `Retry-After`. A request that fails for an unrelated reason (e.g. a `409` for "already answered" or a
+  `400` for "not enough questions") never consumes a slot — the limit is checked before, and the usage is
+  only recorded right before the real attempt/after the real interview actually starts. Configurable via
+  `MAX_ANSWERS_PER_MINUTE`/`MAX_INTERVIEWS_PER_DAY` (`.env.example`); the test suite overrides both to a
+  generous `1000` by default (`tests/conftest.py`, same convention as `bcrypt_rounds = 4`) so unrelated
+  tests that submit many answers in quick succession don't collide with the limit.
+- **No 429 for Gemini quota/cooldown state, anywhere** — a deliberate decision (see below). Instead,
+  `POST /interviews/start` always succeeds and its response gained `ai_availability`
+  (`{available, reason, retry_after_seconds}` — the same shape `/api/health` already returns; `null` when
+  no key is configured at all, the separate, already-labelled dev-mode case). `app/agents/runtime.py`
+  grew a small `ai_availability()` helper that both `/api/health` and `start_interview()` now share
+  (pure dedup, no behaviour change to `/health`). **Frontend**: `InterviewSetup.tsx` now also queries
+  `/api/health` (same `['health']` query key the sidebar already polls — react-query dedupes it, no
+  extra request) and shows a warning above the Start button when Gemini is specifically quota-exhausted
+  or rate-limited, with copy offering "practise now with basic, clearly labelled scoring, or come back
+  later" (`utils/aiStatus.ts::describeAiUnavailableForSetup`). The Start button stays enabled either way.
+- **Request body-size-limit middleware** (`backend/app/core/middleware.py::BodySizeLimitMiddleware`,
+  new): rejects oversized bodies with `413` before any route handler runs, reading
+  `settings.max_request_body_bytes` (default 32 KB) live on every request rather than once at app
+  startup — the first implementation captured it at import time and silently ignored test
+  monkeypatching; fixed before merge. Checks `Content-Length` first (the path every real client uses);
+  falls back to a capped stream-read + body-reinjection for chunked requests with no declared length.
+- **Security headers middleware** (`SecurityHeadersMiddleware`, same new file): `X-Content-Type-Options:
+  nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, a blanket `Permissions-Policy` denying
+  camera/microphone/geolocation on this API's own JSON responses (this does **not** gate the SPA's actual
+  camera access — that's controlled by the Vercel-served HTML's own headers, out of backend scope — it's
+  defense-in-depth on the API surface only), and `Strict-Transport-Security` only when `APP_ENV=production`.
+  Registered so CORS stays outermost (`app.add_middleware` order in `main.py`), so even a `413`/`429` from
+  an inner layer still carries CORS headers for the browser to read.
+- **PII masking before every LLM call** (`specs/safety.md` §4): new `mask_pii()` in
+  `app/prompts/common.py`, next to `sanitize_user_text` (reusable for retrieved-evidence text later, as
+  asked). Masks CNIC (`\d{5}-\d{7}-\d`), Pakistani mobile numbers, and emails. `EvaluationAgent.evaluate()`
+  masks the copy of `answer_text`/`introduction`/the follow-up reply passed into the prompt builder —
+  **never** the `combined` text the dev-heuristic fallback scores (masking it would garble heuristic
+  scoring for no privacy benefit; the fallback never calls an LLM anyway) and never the text that gets
+  persisted (`graph.py::save_evaluation_node` stores the request's original `answer_text`, which this
+  change never touches). `FeedbackAgent.generate()` masks each stored answer the same way before building
+  the end-of-interview prompt (no new response field there — deliberately, see below).
+  `EvaluationOutcome.pii_masked` (response-only, excluded from `columns()`/never persisted, like
+  `fallback_reason`) flows into new `AnswerAck.pii_masked`/`FollowUpAck.pii_masked` fields. **Frontend**:
+  both types updated; `InterviewRoom.tsx` shows a small new `PiiMaskedNotice` (in
+  `components/interview/AiNotice.tsx`) alongside the existing AI-source notice when `pii_masked` is true.
+- **`tests/test_prompt_injection.py`** (new): 65 adversarial candidate answers — English (12), Urdu (10,
+  real Urdu script), Roman Urdu (10), tag impersonation (10), role-play (10), `"system:"` prefixes (10),
+  and very-long-input (3, including one proving masking and the 4000-char truncation in
+  `sanitize_user_text` compose correctly). Fake provider only (`tests/fakes.py::FakeProvider`); every test
+  inspects the actual constructed prompt (never treats a successful call as proof of anything), following
+  the exact pattern already established in `tests/test_security_task13.py`.
+- **Logging privacy** (`backend/app/core/logging.py::hash_user_id`, new — SHA-256, same primitive as the
+  existing `hash_reset_token`): `interview_service.py` now logs one line when an answer falls back to the
+  dev heuristic (`user=<hash>, reason=...`), and `rate_limit.py`'s two 429 sites log the same way — no raw
+  answer text, email, or token ever reaches a log line. `tests/test_logging_privacy.py` proves this by
+  actually capturing log output (`caplog`) around a real fallback-evaluated answer containing a marker
+  string and the registered email, asserting both are absent and the hash is present.
+- **Deliberate scope decisions** (confirmed with the user before implementation):
+  1. The "global Gemini budget guard" in `specs/backend.md` §3 does **not** return 429 anywhere for
+     quota/cooldown state — that would contradict CLAUDE.md's "the app must stay runnable" / labelled
+     dev-heuristic-fallback guarantee once the (small, free-tier) daily Gemini quota is used up. The
+     `ai_availability` flag + Setup-page notice above is the chosen alternative.
+  2. `ReportOut` gained no `pii_masked` field, even though `FeedbackAgent` now masks too — the user
+     already saw the masked notice when they originally submitted that specific answer; a second flag
+     here would be low-value duplication and would ripple into the Report page.
+  3. CI gates (`pip-audit`, `npm audit --omit=dev`, secret scanning — safety.md §9), `/api/health/ready`,
+     and a structured-JSON log formatter (backend.md §7's fuller ask) are deferred; this phase's logging
+     work is scoped to the specific privacy guarantee asked for (no PII in logs, hashed user id), not a
+     full observability overhaul.
+- **Post-implementation review**: a subagent reviewed the full diff against `specs/safety.md` §2-§4/§9 and
+  `specs/backend.md` §3-§4 before commit. It confirmed the `mask_pii` regexes, the never-masks-the-fallback
+  invariant, middleware ordering (CORS really does wrap a `413` with the right headers, verified
+  empirically), the live (not startup-captured) body-size-limit read, logging privacy, and the
+  frontend/backend schema consistency for `ai_availability`/`pii_masked`. It found one real race: in both
+  `submit_answer` and `submit_follow_up`, `rate_limit.record_answer_submitted(user.id)` ran *before*
+  `run_answer_step`, so a request that failed with a concurrent-double-submit `409`
+  (`IntegrityError`/`run_answer_step`) would still have consumed a rate-limit slot it wasn't entitled to —
+  `start_interview` already got this right (`record_interview_started` only after the interview really
+  exists). Fixed by moving both `record_answer_submitted` calls to after `run_answer_step` succeeds, same
+  ordering convention as `start_interview`.
+- **Rate-limit tests also proved at the real configured defaults, not only the generous test override**:
+  added `test_answers_per_minute_limit_fires_at_the_real_configured_default` and
+  `test_interviews_per_day_limit_fires_at_the_real_configured_default` to `test_ai_rate_limits.py`. These
+  read the actual `Settings` field defaults (10/min, 15/day) via `Settings.model_fields[...].default`,
+  monkeypatch them back in (undoing `conftest.py`'s test-wide `1000` override), and use the real curated
+  dataset (`full_client`, 16 Pakistan Affairs questions) to actually reach the cap and prove `429` +
+  `Retry-After` fire there too — not just at an arbitrarily low monkeypatched value.
+- **Tests run this session (final, after the review fix)**: backend `pytest -q` → **757 passed, 2 skipped**
+  (595 Phase-1b baseline + 7 new test files: `test_ai_rate_limits.py`, `test_body_size_limit.py`,
+  `test_security_headers.py`, `test_pii_masking.py`, `test_prompt_injection.py`, `test_logging_privacy.py`,
+  plus three new cases in `test_interviews.py` for the `ai_availability` flag, plus the two new
+  real-default rate-limit tests above). Frontend `npm test` → **135 passed** (129 Phase-1b baseline + 6
+  new: 2 in `InterviewRoom.test.tsx` for the masked notice, 4 in new `InterviewSetupAiNotice.test.tsx`);
+  `npm run build` → clean (`tsc -b` + `vite build`, same pre-existing, non-blocking `AvatarScene`
+  chunk-size warning as every prior phase; two older test files that build literal
+  `StartInterviewResponse`/`AnswerAck` objects needed one new field each to keep type-checking).
+
+## Upgrade Phase 1b — Auth hardening and account endpoints (2026-12-10)
+
+Closes `specs/backend.md` §1 (API gaps) and §2 (auth hardening) following Phase 1a.
 
 - **New account endpoints** (`backend/app/api/routes/auth.py`): `PATCH /auth/me` (name +
   shallow-merged `preferences`), `POST /auth/change-password`, `POST /auth/forgot-password` /
@@ -283,7 +388,7 @@ Verified without changes: both LangGraph graphs are acyclic; follow-ups <=1 per 
 - API gaps closed in Phase 1b: profile/preferences update, change/forgot/reset password, logout/token
   revocation, delete account, consent storage, and abandon-interview now all exist. Still open:
   `duration_minutes`/`mode` are not enforced server-side.
-- No per-user rate limiting on AI-backed endpoints (each answer is one Gemini call; answers are capped at 8000 chars). Planned for Phase 1c.
+- Per-user rate limiting on AI-backed endpoints: **done in Phase 1c** (answers/min, interviews/day, both 429 + `Retry-After`).
 - Question bank is a sample, **unverified** study aid; questions are retrieved, not LLM-generated. Removed dataset questions stay in the DB.
 - `unexpected_error` fallbacks log only the exception class name.
 
@@ -316,8 +421,10 @@ npm run dev                                                            # http://
 - Phase 4: provider layer, five agents, LangGraph, follow-ups, migration 0003 (280 tests), then this audit (307 tests).
 
 ## Next step
-Phase 1b closed the backend account-endpoint gaps. Suggested next: Phase 1c (per-user AI rate limits,
-PII masking, prompt-injection suite, security headers), then build the Profile-page UI for the
-endpoints Phase 1b already added (edit profile, change password, forgot/reset password, delete
+Phase 1c closed the remaining backend safety-hardening gaps (rate limits, body-size limit, security
+headers, PII masking, prompt-injection suite, logging privacy). Suggested next: build the Profile-page UI
+for the endpoints Phase 1b already added (edit profile, change password, forgot/reset password, delete
 account, consent, abandon interview), re-run `scripts.check_gemini` and a live browser pass when Google
-capacity recovers, then README/final documentation (Phase 8).
+capacity recovers, then the deferred CI gates (`pip-audit`, `npm audit --omit=dev`, secret scanning) and
+`/api/health/ready` from `specs/safety.md` §9/`specs/backend.md` §7-8, then README/final documentation
+(Phase 8).

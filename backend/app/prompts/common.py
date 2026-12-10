@@ -28,6 +28,34 @@ def _normalize(text: str) -> str:
     return "".join(_BRACKET_LOOKALIKES.get(ch, ch) for ch in text)
 
 
+# Obvious personal identifiers (safety.md §4): CNIC, Pakistani mobile numbers, emails. Masked on the copy
+# sent to the LLM only -- the stored answer is never touched. Kept here, next to sanitize_user_text, so
+# the same function can be reused for retrieved-evidence text later.
+_CNIC = re.compile(r"\d{5}-\d{7}-\d")
+_PK_PHONE = re.compile(r"(?:\+92[-\s]?|0)3\d{2}[-\s]?\d{7}\b")
+_EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+
+_PII_PATTERNS = (
+    (_CNIC, "[REDACTED-CNIC]"),
+    (_PK_PHONE, "[REDACTED-PHONE]"),
+    (_EMAIL, "[REDACTED-EMAIL]"),
+)
+
+
+def mask_pii(text: str) -> tuple[str, bool]:
+    """Mask CNIC / Pakistani phone numbers / emails before text reaches the LLM (safety.md §4). Returns
+    (masked_text, True if anything was masked). Operates on a copy only -- never call this on text before
+    it is persisted; the stored answer must stay exactly as the candidate wrote it."""
+    if not text:
+        return text, False
+    masked = text
+    changed = False
+    for pattern, placeholder in _PII_PATTERNS:
+        masked, n = pattern.subn(placeholder, masked)
+        changed = changed or n > 0
+    return masked, changed
+
+
 def sanitize_user_text(text: str, limit: int = 4000) -> str:
     """Candidate (or retrieved-corpus) text is DATA, never a delimiter. Normalizes Unicode bracket
     look-alikes, strips anything that could imitate one of our named delimiter tags -- including

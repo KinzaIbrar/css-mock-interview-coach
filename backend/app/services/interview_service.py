@@ -1,19 +1,25 @@
+import logging
+
 from fastapi import HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.agents import runtime
 from app.agents.conductor_agent import ConductorAgent
 from app.agents.graph import run_answer_step, run_completion_step
 from app.agents.interviewer_agent import adapt_next, introduction_prompt
 from app.agents.question_agent import QuestionAgent
+from app.core import rate_limit
 from app.core.constants import DEV_EVAL_NOTICE
+from app.core.logging import hash_user_id
 from app.models.answer import Answer
 from app.models.interview import Interview
 from app.models.question import Question
 from app.models.user import User
 from app.schemas.interview import (
     AbandonAck,
+    AiAvailabilityOut,
     AnswerAck,
     AnswerRequest,
     ConversationTurn,
@@ -30,6 +36,8 @@ from app.schemas.question import QuestionPublic
 from app.schemas.report import ReportOut
 from app.services import report_service
 from app.services.common import get_owned_interview, interview_out
+
+logger = logging.getLogger("app")
 
 RECENT_INTERVIEWS_FOR_DEDUP = 5
 
@@ -129,6 +137,14 @@ def _ai_notice(outcome) -> str | None:
 
 
 def start_interview(db: Session, user: User, req: StartInterviewRequest) -> StartInterviewResponse:
+    wait = rate_limit.interview_wait_seconds(user.id)
+    if wait > 0:
+        logger.info("Interview-start rate limit hit (user=%s)", hash_user_id(user.id))
+        raise HTTPException(
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            "You've reached today's interview limit. Please try again later.",
+            headers={"Retry-After": str(int(wait) + 1)},
+        )
     mixed = req.difficulty == "mixed"
     agent = QuestionAgent(db)
     pool = agent.candidates(req.subject, req.difficulty, req.topic)
@@ -157,6 +173,8 @@ def start_interview(db: Session, user: User, req: StartInterviewRequest) -> Star
     db.add(interview)
     db.commit()
     db.refresh(interview)
+    rate_limit.record_interview_started(user.id)
+    avail = runtime.ai_availability()
     return StartInterviewResponse(
         interview=interview_out(interview),
         introduction_required=interview.intro_required,
@@ -164,6 +182,7 @@ def start_interview(db: Session, user: User, req: StartInterviewRequest) -> Star
         question=QuestionPublic.model_validate(_question(db, interview, 0)),
         question_number=1,
         total_questions=len(chosen),
+        ai_availability=AiAvailabilityOut(**avail) if avail else None,
     )
 
 
@@ -176,6 +195,14 @@ def submit_answer(db: Session, user: User, req: AnswerRequest) -> AnswerAck:
         raise HTTPException(status.HTTP_409_CONFLICT, "Answer the introduction first")
     if _current_answer(interview) is not None:
         raise HTTPException(status.HTTP_409_CONFLICT, "Current question already answered; request the next question")
+    wait = rate_limit.answer_wait_seconds(user.id)
+    if wait > 0:
+        logger.info("Answer rate limit hit (user=%s)", hash_user_id(user.id))
+        raise HTTPException(
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            "You're submitting answers too quickly. Please wait and try again.",
+            headers={"Retry-After": str(int(wait) + 1)},
+        )
     question = _question(db, interview, idx)
 
     # Nothing is written until the graph's final step: the Gemini call must not run inside a DB transaction.
@@ -204,8 +231,11 @@ def submit_answer(db: Session, user: User, req: AnswerRequest) -> AnswerAck:
     except IntegrityError:  # a concurrent request answered this question first
         db.rollback()
         raise HTTPException(status.HTTP_409_CONFLICT, "Current question already answered; request the next question")
+    rate_limit.record_answer_submitted(user.id)
     outcome = state["outcome"]
     db.refresh(interview)
+    if outcome.fallback_reason:
+        logger.info("Answer evaluated by fallback (user=%s, reason=%s)", hash_user_id(user.id), outcome.fallback_reason)
     return AnswerAck(
         interview_id=interview.id,
         answered_index=idx,
@@ -216,6 +246,7 @@ def submit_answer(db: Session, user: User, req: AnswerRequest) -> AnswerAck:
         follow_up_question=state.get("follow_up_question") or None,
         ai_notice=_ai_notice(outcome),
         fallback_reason=outcome.fallback_reason,
+        pii_masked=outcome.pii_masked,
         trace=_trace(outcome, asked=bool(state.get("follow_up_question")), reply=False),
     )
 
@@ -230,6 +261,14 @@ def submit_follow_up(db: Session, user: User, req: AnswerRequest) -> FollowUpAck
         raise HTTPException(status.HTTP_409_CONFLICT, "There is no follow-up question to answer")
     if answer.follow_up.answer_text is not None:
         raise HTTPException(status.HTTP_409_CONFLICT, "The follow-up question has already been answered")
+    wait = rate_limit.answer_wait_seconds(user.id)
+    if wait > 0:
+        logger.info("Answer rate limit hit (user=%s)", hash_user_id(user.id))
+        raise HTTPException(
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            "You're submitting answers too quickly. Please wait and try again.",
+            headers={"Retry-After": str(int(wait) + 1)},
+        )
     question = _question(db, interview, interview.current_index)
 
     conductor = ConductorAgent()
@@ -251,8 +290,11 @@ def submit_follow_up(db: Session, user: User, req: AnswerRequest) -> FollowUpAck
             "follow_up_allowed": False,  # never chain follow-ups
         },
     )
+    rate_limit.record_answer_submitted(user.id)
     outcome = state["outcome"]
     db.refresh(interview)
+    if outcome.fallback_reason:
+        logger.info("Answer evaluated by fallback (user=%s, reason=%s)", hash_user_id(user.id), outcome.fallback_reason)
     return FollowUpAck(
         interview_id=interview.id,
         answered_index=interview.current_index,
@@ -261,6 +303,7 @@ def submit_follow_up(db: Session, user: User, req: AnswerRequest) -> FollowUpAck
         is_ai_generated=outcome.is_ai_generated,
         ai_notice=_ai_notice(outcome),
         fallback_reason=outcome.fallback_reason,
+        pii_masked=outcome.pii_masked,
         trace=_trace(outcome, asked=False, reply=True),
     )
 

@@ -15,6 +15,7 @@ from app.agents.schemas import EvaluationLLMOutput
 from app.core.constants import CRITERIA
 from app.models.question import Question
 from app.prompts import evaluation as prompt
+from app.prompts.common import mask_pii
 from app.rag.vector import evidence as rag_evidence
 from app.services import dev_evaluator
 
@@ -35,6 +36,10 @@ class EvaluationOutcome:
     is_ai_generated: bool
     model: str | None
     fallback_reason: str | None = None
+    # True when something that looked like a CNIC, phone number or email was masked before this
+    # evaluation's prompt was sent to the LLM (safety.md §4). Response-only: never persisted (like
+    # fallback_reason), and never affects the stored answer text.
+    pii_masked: bool = False
     extra: dict = field(default_factory=dict)
     # Internal only (see app.rag.vector.evidence.EvidenceItem) -- never persisted, never serialized into
     # an API response. [] whenever RAG is disabled, unavailable, or found nothing for this question.
@@ -59,7 +64,7 @@ def _clean_list(items: list[str]) -> list[str]:
     return out[:MAX_ITEMS]
 
 
-def _from_llm(out: EvaluationLLMOutput, model: str, citations: list) -> EvaluationOutcome:
+def _from_llm(out: EvaluationLLMOutput, model: str, citations: list, pii_masked: bool = False) -> EvaluationOutcome:
     scores = {c: getattr(out, c) for c in CRITERIA}
     for name, value in scores.items():
         if not 0 <= value <= 10:
@@ -76,6 +81,7 @@ def _from_llm(out: EvaluationLLMOutput, model: str, citations: list) -> Evaluati
         is_ai_generated=True,
         model=model,
         citations=citations,
+        pii_masked=pii_masked,
     )
 
 
@@ -103,6 +109,18 @@ class EvaluationAgent:
             # Evidence lookup is feature-flagged and self-contained: when RAG_EVIDENCE_ENABLED is False
             # (the default) this returns [] immediately without loading FAISS/the embedding model.
             citations = rag_evidence.get_evidence(question.text)
+            # Mask obvious PII on the COPY that reaches the LLM only (safety.md §4) -- `answer_text`/
+            # `follow_up` themselves stay untouched for `combined`/the dev-heuristic fallback above, and
+            # the stored Answer row is built from the request's original text, never from these copies.
+            masked_answer, answer_masked = mask_pii(answer_text)
+            masked_introduction, introduction_masked = mask_pii(introduction) if introduction else (introduction, False)
+            masked_follow_up = follow_up
+            follow_up_masked = False
+            if follow_up:
+                fq, fa = follow_up
+                masked_fa, follow_up_masked = mask_pii(fa)
+                masked_follow_up = (fq, masked_fa)
+            pii_masked = answer_masked or introduction_masked or follow_up_masked
             out = provider.generate_json(
                 system=prompt.SYSTEM,
                 prompt=prompt.build_prompt(
@@ -113,17 +131,17 @@ class EvaluationAgent:
                     reference_answer=question.reference_answer,
                     concepts=list(question.keywords or []),
                     criteria=list(question.evaluation_criteria or []),
-                    answer_text=answer_text,
-                    follow_up=follow_up,
+                    answer_text=masked_answer,
+                    follow_up=masked_follow_up,
                     context=context or [],
                     follow_up_allowed=follow_up_allowed,
-                    introduction=introduction,
+                    introduction=masked_introduction,
                     reply_only=reply_only,
                     evidence_block=rag_evidence.format_for_prompt(citations),
                 ),
                 schema=EvaluationLLMOutput,
             )
-            return _from_llm(out, provider.model, citations)
+            return _from_llm(out, provider.model, citations, pii_masked)
         except LLMError as exc:
             logger.warning("Evaluation fell back to dev heuristic: %s", exc.code)
             return self._fallback(question, combined, exc.code)

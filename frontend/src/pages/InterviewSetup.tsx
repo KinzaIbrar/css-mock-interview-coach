@@ -7,6 +7,7 @@ import type { z } from 'zod'
 import { PlayCircle } from 'lucide-react'
 import { getQuestionMeta, listQuestions } from '@/api/content'
 import { toApiError } from '@/api/client'
+import { getHealth } from '@/api/auth'
 import { startInterview } from '@/api/interviews'
 import type { InterviewDifficulty, InterviewMode } from '@/api/types'
 import { Button } from '@/components/ui/Button'
@@ -14,6 +15,7 @@ import { Card, CardBody, CardHeader } from '@/components/ui/Card'
 import { Alert, ErrorState, Skeleton } from '@/components/ui/Feedback'
 import { SelectField, TextInput } from '@/components/ui/Form'
 import { cn } from '@/utils/cn'
+import { describeAiUnavailableForSetup } from '@/utils/aiStatus'
 import { availableQuestions } from '@/utils/interview'
 import { setupSchema } from '@/utils/schemas'
 import { titleCase } from '@/utils/format'
@@ -61,6 +63,9 @@ export default function InterviewSetup() {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const meta = useQuery({ queryKey: ['question-meta'], queryFn: getQuestionMeta, staleTime: 5 * 60_000 })
+  // Same query key the sidebar's AiStatus already uses (AppShell.tsx), so react-query dedupes this -- no extra request.
+  const health = useQuery({ queryKey: ['health'], queryFn: getHealth, staleTime: 60_000, retry: false })
+  const aiUnavailableNotice = describeAiUnavailableForSetup(health.data)
   const [serverError, setServerError] = useState<string | null>(null)
   // A Dashboard "Quick start" chip may link here with ?subject=... preselected; an unknown value
   // simply leaves the dropdown on its default "Select a subject..." option (no change to the API).
@@ -187,6 +192,8 @@ export default function InterviewSetup() {
               <Alert tone="info" live="off">
                 Duration and mode are saved with your interview and shown in the interview room. A countdown is displayed, but the server does not stop the interview when time runs out.
               </Alert>
+
+              {aiUnavailableNotice && <Alert tone="warning" live="off">{aiUnavailableNotice}</Alert>}
 
               {serverError && (
                 <div ref={errorRef} tabIndex={-1} className="rounded-control outline-none focus-visible:outline-2 focus-visible:outline-primary">
