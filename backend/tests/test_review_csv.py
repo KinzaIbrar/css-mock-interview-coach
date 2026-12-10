@@ -129,3 +129,27 @@ def test_import_of_a_new_id_creates_it_in_the_mapped_file(bank_dir, tmp_path):
     assert new_file.exists()
     data = json.loads(new_file.read_text(encoding="utf-8"))
     assert data["questions"][0]["id"] == "zz-003"
+
+
+def test_ai_checked_on_and_notes_round_trip_through_csv(bank_dir, tmp_path):
+    out = tmp_path / "out.csv"
+    export_csv(bank_dir, out)
+    with out.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert rows[0]["ai_checked_on"] == ""  # not yet AI-checked in the fixture bank
+    for row in rows:
+        if row["id"] == "zz-001":
+            row["ai_checked_on"] = "2026-12-10"
+            row["ai_check_notes"] = "Checked claim against source X, dated Y; fixed one-sided wording."
+    with out.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
+
+    import_csv(out, bank_dir, write=True)
+    data = json.loads((bank_dir / "english.json").read_text(encoding="utf-8"))
+    by_id = {q["id"]: q for q in data["questions"]}
+    assert by_id["zz-001"]["ai_checked_on"] == "2026-12-10"
+    assert by_id["zz-001"]["ai_check_notes"] == "Checked claim against source X, dated Y; fixed one-sided wording."
+    assert by_id["zz-001"]["review_status"] == "draft"  # AI check never advances review_status
+    assert by_id["zz-002"]["ai_checked_on"] is None

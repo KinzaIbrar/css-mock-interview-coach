@@ -30,6 +30,7 @@ COLUMNS = [
     "question", "expected_answer", "important_concepts", "evaluation_criteria",
     "follow_up_seeds", "tags", "source_refs", "time_sensitive", "valid_as_of",
     "review_status", "reviewed_by", "reviewed_on", "is_sample", "generated_with_ai", "explanation",
+    "ai_checked_on", "ai_check_notes",
 ]
 
 # Known subject -> dataset filename (matches backend/scripts/migrate_dataset_v2.py). A subject not listed
@@ -79,7 +80,7 @@ def _item_from_row(row: dict) -> dict:
             item[col] = json.loads(raw) if raw else []
         elif col in BOOL_FIELDS:
             item[col] = raw.lower() in ("true", "1", "yes")
-        elif col in ("valid_as_of", "reviewed_by", "reviewed_on"):
+        elif col in ("valid_as_of", "reviewed_by", "reviewed_on", "ai_checked_on"):
             item[col] = raw or None
         else:
             item[col] = raw
