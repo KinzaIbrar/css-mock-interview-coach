@@ -20,7 +20,7 @@ def ids(result):
 # ---- filtering ----------------------------------------------------------------------------------
 def test_no_filters_returns_everything_unscored(retriever):
     r = retriever.search(RetrievalQuery(limit=None))
-    assert r.total == 162 and len(r.items) == 162
+    assert r.total == 187 and len(r.items) == 187
     assert all(sq.score is None for sq in r.items)
 
 
@@ -129,11 +129,12 @@ def test_query_of_only_stopwords_matches_nothing(retriever):
 
 # ---- pagination ---------------------------------------------------------------------------------
 def test_pagination_pages_are_disjoint_and_cover_all(retriever):
-    pages = [retriever.search(RetrievalQuery(subject="Islamic Studies", limit=5, offset=o)) for o in (0, 5, 10, 15)]
-    assert all(p.total == 16 for p in pages)
-    assert [len(p.items) for p in pages] == [5, 5, 5, 1]
+    offsets = list(range(0, 41, 5))
+    pages = [retriever.search(RetrievalQuery(subject="Islamic Studies", limit=5, offset=o)) for o in offsets]
+    assert all(p.total == 41 for p in pages)
+    assert [len(p.items) for p in pages] == [5, 5, 5, 5, 5, 5, 5, 5, 1]
     seen = [i for p in pages for i in ids(p)]
-    assert len(seen) == len(set(seen)) == 16
+    assert len(seen) == len(set(seen)) == 41
 
 
 def test_pagination_with_search_keeps_ranking_order(retriever):
