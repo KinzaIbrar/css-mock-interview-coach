@@ -34,7 +34,7 @@ def env(tmp_path, monkeypatch):
     enable_sqlite_foreign_keys(engine)
     Session = sessionmaker(bind=engine, autoflush=False, autocommit=False)
     with Session() as s:
-        assert seed_questions(s, settings.questions_path) == 137
+        assert seed_questions(s, settings.questions_path) == 162
 
     def override():
         db = Session()

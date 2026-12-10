@@ -1,6 +1,58 @@
 # Project Status
 
-## Upgrade Phase 3 — Pakistan Affairs batch 1 AI fact-check (latest, 2026-12-10)
+## Upgrade Phase 3 — Current Affairs batch 1, draft + AI fact-check (latest, 2026-12-10)
+
+Ran `python -m app.rag.coverage` first: Current Affairs stood at 16/40 against the `specs/dataset.md` §2
+target, the largest compulsory-subject gap after Pakistan Affairs (already closed). Wrote 25 new
+hand-authored questions (`ca-017`-`ca-041`, no Gemini call) covering previously-uncovered topics from
+`data/domains/css/syllabus.json`'s three Current Affairs blocks: Pakistan's Domestic Affairs (political
+stability, the youth bulge/demographic dividend, urbanisation, out-of-school children), Pakistan's External
+Affairs (bilateral relations with India, China, Afghanistan, Russia, Iran, Saudi Arabia, Turkiye, the US, and
+Pakistan's role in the UN/OIC/GCC), and Global Issues (nuclear politics in South Asia, NPT/CTBT, global
+energy politics, human rights, world population trends, the WTO Doha stalemate, Indian Ocean maritime
+cooperation/competition, the Middle East crisis, and the Palestine issue). Brings Current Affairs from
+16/40 to 41/40. Schema v2, `review_status="draft"`, `generated_with_ai=true`, `is_sample=true`; every
+question carries a `syllabus_ref` quoting the real syllabus heading and 1-3 `follow_up_seeds`;
+`expected_answer` is key points, not a model essay.
+
+Per the extra Current Affairs rule in this session's task (lasting issues over single recent facts): most
+questions are framed around durable causes/stakes/competing-views rather than one changeable fact, so
+`time_sensitive=false`. Five questions genuinely turn on an evolving current situation and are
+`time_sensitive=true` with `valid_as_of="2026-12-10"`, each saying "as of ..." in `expected_answer` rather
+than asserting a final state: `ca-021` (India-Pakistan relations / Indus Waters Treaty dispute), `ca-022`
+(Kashmir issue's current status), `ca-024` (Pakistan-Afghanistan border tensions/TTP), `ca-040` (Gaza
+ceasefire status), `ca-041` (Palestine recognition wave and two-state prospects).
+
+- **AI fact-check pass, same session** (not a separate commit this time — the task asked for draft +
+  AI-check in one commit): every question was checked against sources actually opened this session before
+  being written (web search plus, for the five time-sensitive and other risk-prone questions, reading the
+  actual article), not against memory. Four questions carry a real `source_ref` to a source opened directly:
+  `ca-021` (Al Jazeera, Court of Arbitration ruling), `ca-040` (AP/Anchorage Daily News, one-year ceasefire
+  assessment), `ca-041` (Al Jazeera, the September 2025 recognition wave). `ca-022`'s Kashmir/Article 370
+  status and remittance/population/education figures used in `ca-020`/`ca-032`/`ca-037` were checked against
+  2025-26 reporting but, where sources disagreed on an exact number (out-of-school children: 20-26 million
+  depending on survey; world population: ~8.2-8.3 billion), the answer deliberately uses a rounded range or
+  the structural point instead of a single disputed figure, with the reasoning recorded in that question's
+  `ai_check_notes`. Every question's `ai_checked_on="2026-12-10"` and `ai_check_notes` records exactly what
+  was and was not verified live.
+- **Test-count maintenance** (same pattern as the Pakistan Affairs batch in Phase 3): hardcoded dataset
+  totals bumped from 137 to **162** in `test_backward_compat.py`, `test_e2e_backend.py`,
+  `test_question_loading.py`, `test_questions_api.py`, `test_retrieval.py`. `test_dataset_validation.py`'s
+  loose sanity bound (previously `100 <= n <= 150`, already too tight after the Pakistan Affairs batch pushed
+  the real count past it) widened to `150 <= n <= 950`, with a comment explaining it's deliberately loose so
+  future content batches don't need a bump on every single one, up to roughly the §2 ~890 target.
+- **Verification performed this session**: `python -m app.rag.validate` → **162 valid records, 0 errors**
+  (0 duplicates/near-duplicates against the whole bank). `python -m app.rag.coverage` → Current Affairs
+  41/40; overall 162/890 (18%); difficulty mix 31%/41%/28% (target 30/45/25). Exported
+  `research/review/current_affairs_batch1.csv` (41 rows). Backend `pytest -q` → **805 passed, 2 skipped**.
+  Frontend `npm test` → **135 passed** (unaffected; no frontend files touched). All 41 Current Affairs
+  questions remain `review_status="draft"`; no other subject file was touched; the original `ca-001`-`ca-016`
+  records were not edited.
+- **Not done in this phase (by design)**: no `review_status` advanced to `reviewed`/`verified` (needs a
+  human); no other subject's content batch added; no CSV import/round-trip write performed (export only, per
+  the task).
+
+## Upgrade Phase 3 — Pakistan Affairs batch 1 AI fact-check (2026-12-10)
 
 **Correction to the commit history:** commit `9849d15` ("phase 3: pakistan affairs batch 1 reviewed") and the
 merge commit `08cc5a2` that followed it did **not** review the 25 batch-1 questions' content — that commit

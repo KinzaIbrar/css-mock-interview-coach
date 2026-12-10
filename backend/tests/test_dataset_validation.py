@@ -35,9 +35,12 @@ def errors_for(*items: dict) -> list[str]:
 
 # ---- the real curated dataset -------------------------------------------------------------------
 def test_real_dataset_is_valid_and_large_enough():
+    """Loose sanity bound, not an exact count: catches an accidentally emptied or duplicated dataset
+    without needing a bump on every content batch. Upper bound leaves room up to the dataset.md §2
+    ~890 target; raise the lower bound as batches land so it still catches a real regression."""
     report = validate_records(read_raw_items(settings.questions_path))
     assert report.errors == []
-    assert 100 <= len(report.records) <= 150
+    assert 150 <= len(report.records) <= 950
 
 
 def test_real_dataset_covers_every_subject_and_difficulty():
