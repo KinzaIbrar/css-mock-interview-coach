@@ -17,7 +17,7 @@ from sqlalchemy import create_engine, inspect, text
 from app.database.migrate import run_migrations
 
 PG_URL = os.environ.get("TEST_POSTGRES_URL")
-HEAD = "0006"  # keep in sync with tests/test_migrations.py's HEAD
+HEAD = "0007"  # keep in sync with tests/test_migrations.py's HEAD
 
 pytestmark = pytest.mark.skipif(not PG_URL, reason="set TEST_POSTGRES_URL to run migrations against a real Postgres")
 
