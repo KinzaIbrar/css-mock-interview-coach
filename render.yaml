@@ -23,5 +23,9 @@ services:
         sync: false
       - key: GEMINI_API_KEY
         sync: false
+      # Optional: comma-separated additional keys for automatic fallback (see backend/.env.example).
+      # Leave blank in the Render dashboard if you only have one key.
+      - key: GEMINI_API_KEYS
+        sync: false
       - key: GEMINI_MODEL
         value: gemini-3.8-flash
