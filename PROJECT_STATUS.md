@@ -1,6 +1,87 @@
 # Project Status
 
-## Upgrade Phase 3 — General Science & Ability batch 1, draft + AI fact-check (latest, 2026-12-11)
+## Upgrade Phase 3 — Viva voce (personal) batch 1, draft + AI fact-check (latest, 2026-12-11)
+
+Ran `python -m app.rag.coverage` first: `viva_personal` stood at 0/120 against the `specs/dataset.md` §2
+target, one of three categories (with `viva_situational` and `optional_subject`) at 0%. Wrote 30 new
+hand-authored interview-style questions (`vp-001`-`vp-030`, no Gemini call, new file
+`data/domains/css/questions/viva_personal.json`) across the eight topics in this session's task: Background &
+Education, Motivation for Civil Service, Service Group Preference, Strengths and Weaknesses, Hobbies and
+Reading, Current Role and Experience, Province and District Preference, and Handling Pressure (4 questions
+each for the first six, 3 each for the last two). Difficulty 9 easy / 14 medium / 7 hard (30%/47%/23%,
+target ~30/45/25). Brings `viva_personal` from 0/120 to 30/120.
+
+These are viva questions, not a written-paper subject: `category="viva_personal"`, `subject="Viva voce —
+personal"` (a free-text subject — `viva_personal` is not in `SUBJECT_RESTRICTED_CATEGORIES`, so it is not
+validated against the compulsory-subject list), and `syllabus_ref="Viva voce (no written-paper syllabus)"`
+on every record (set even though schema v2 does not require `syllabus_ref` for this category, to make clear
+these are not FPSC written-syllabus content). Per the task's explicit instruction, `expected_answer` on every
+record lists what a *strong* answer demonstrates (clarity, honesty, specific examples, self-awareness,
+knowledge of the service/role) and the common *weak*-answer pattern(s) to avoid, not one memorise-able
+correct answer — `evaluation_criteria` mirrors the same distinction. Every question avoids assuming the
+candidate's religion, ethnicity, gender or family status (e.g. `vp-004`'s "unexplained gap" question is
+framed as a hypothetical board scenario, not about the real candidate's own record). 1-3 `follow_up_seeds`
+per question, phrased the way a real board would push further. Schema v2, `review_status="draft"`,
+`generated_with_ai=true`, `is_sample=true`, `domain="css"`.
+
+- **AI fact-check pass, same session**: all 30 questions were checked before being written. Most of this
+  batch is self-reflection / interview-conduct content with no external factual claim to check (each such
+  record's `ai_check_notes` says so explicitly, matching the pattern already documented in
+  `app/rag/dataset.py`'s module docstring). Two questions (`vp-010`, naming PAS/PSP/FSP's roles and the
+  training path; `vp-012`, describing the common-training-then-specialised-training structure) make real
+  factual claims about CSS occupational groups and the Civil Services Academy (CSA), so their claims were
+  checked this session against CSA's own official pages (`csa.gov.pk/?p=291` "About us" and `csa.gov.pk/?p=652`
+  "About CTP"), fetched and read directly, not from memory or a search snippet — both are cited as
+  `source_refs`. Confirmed from those pages: CSA's Walton Campus, Lahore runs the residential Common Training
+  Programme (CTP) for new entrants of *all twelve* occupational groups; group-specific specialised training
+  (named on CSA's site: PAS, PSP, FSP, Inland Revenue Service of Pakistan, Pakistan Customs Service, Commerce
+  and Trade Group, Information Services of Pakistan, Military Lands & Cantonment, Office Management Group,
+  Pakistan Audit and Accounts Service, Postal Group) follows CTP; the PAS Campus separately runs the
+  Specialised Training Programme (STP) and Mid-Career Management Course (MCMC). No CSA page gave an exact CTP
+  duration in months (an initial FPSC CSS-rules PDF URL also 404'd), so **no specific duration figure is
+  stated anywhere in the question content** — only the confirmed structure (common training, then
+  group-specific) is used, deliberately avoiding an unverifiable number. `ai_checked_on="2026-12-11"` and
+  `ai_check_notes` on every record.
+- **Test-count maintenance, done differently this time**: instead of bumping hardcoded dataset-total/
+  per-subject numbers again (the pattern in every prior Phase 3 batch's note below), this session's task
+  explicitly asked to make these tests derive their expected counts from the dataset files instead, so future
+  batches stop needing this same manual bump. Reworked `test_backward_compat.py`, `test_e2e_backend.py`,
+  `test_question_loading.py` (total/idempotency assertions), `test_questions_api.py` (total, subject count,
+  English count, Islamic Studies count/easy-count, pagination total) and `test_retrieval.py` (dataset total,
+  English/Governance/Islamic Studies counts and pagination) to call `load_dataset(settings.questions_path)`
+  and compute the expected number at test time rather than hardcoding it. A second, structurally new issue
+  (not a simple count bump): `viva_personal` is the dataset's first category whose `subject` is *not* one of
+  `SUBJECTS` — `test_start_validation.py`'s `_combos()` previously spread across every distinct
+  `(subject, topic, difficulty)` in the whole bank to prove `POST /interviews/start` accepts exactly what
+  `GET /questions` counts, which broke for the two new viva topics because `/interviews/start` legitimately
+  (by schema) only accepts a `subject` from `SUBJECTS` — fixed by restricting `_combos()` to records whose
+  `category` is in `SUBJECT_RESTRICTED_CATEGORIES`, which is also the right long-term fix for the
+  `viva_situational`/`optional_subject` batches still to come.
+- **Verification performed this session**: `python -m app.rag.validate` → **242 valid records, 0 errors** (0
+  duplicates/near-duplicates against the whole bank). `python -m app.rag.coverage` → `viva_personal` 30/120;
+  overall 242/890 (27%); difficulty mix 31%/43%/26% (target 30/45/25). Exported
+  `research/review/viva_personal_batch1.csv` (30 rows); a dry-run `app.rag.review import` round-trip on that
+  CSV reported 0 new / 30 updated with no validation errors. Backend `pytest -q` → **806 passed, 2 skipped**
+  (passed cleanly after the test-count rework above). Frontend not touched, so not re-run. All 30
+  `viva_personal` questions remain `review_status="draft"`; no existing subject file was touched.
+
+**Low-confidence / needs a human look:**
+1. `vp-010` and `vp-012` state CSA's occupational-group and training-structure facts from CSA's own site, but
+   I could not confirm an exact CTP duration from any official page (the FPSC rules PDF URL I tried 404'd) —
+   worth a human re-check against the current FPSC/CSA site or a fresh CSS-rules document before this moves
+   past `draft`.
+2. CSA's own "About CTP" page names 11 of the "twelve occupational groups" it refers to (one specialised-
+   training-institute link is missing from that list) — I did not find a single official page enumerating
+   all twelve by name, so `vp-010`'s three named groups (PAS/PSP/FSP) are deliberately limited to the ones
+   directly confirmed, not an exhaustive list.
+3. The `expected_answer`/`evaluation_criteria` "strong vs. weak answer pattern" format is new for this
+   dataset (prior batches used a single model-answer style); worth a quick human read-through of a few
+   `vp-` records to confirm the format reads well in the UI before the next viva batch (`viva_situational`)
+   repeats it at scale.
+4. Difficulty mix for `viva_personal` alone (9/14/7) leans slightly medium-heavy versus the 30/45/25 target;
+   fine as "about" per the spec, but worth keeping in mind when balancing the `viva_situational` batch next.
+
+## Upgrade Phase 3 — General Science & Ability batch 1, draft + AI fact-check (2026-12-11)
 
 Ran `python -m app.rag.coverage` first: General Knowledge (the dataset's stored subject name for the
 syllabus's "General Science & Ability" paper) stood at 16/40 against the `specs/dataset.md` §2 target, tied

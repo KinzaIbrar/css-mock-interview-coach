@@ -7,6 +7,7 @@ Malformed fields are 422. In the real dataset 52 of 53 topics hold fewer than 5 
 import pytest
 
 from app.core.config import settings
+from app.core.constants import SUBJECT_RESTRICTED_CATEGORIES
 from app.rag import load_dataset
 from tests.conftest import auth, register
 
@@ -64,8 +65,12 @@ def test_difficulty_only_shortage_is_a_400(full_client, h):
 
 # ---- the property the form relies on: GET /questions total == the most start will accept ----------------------------------
 def _combos():
+    """POST /interviews/start only accepts a `subject` from SUBJECTS (schema-validated): viva/optional
+    categories use free-text subjects that are never valid there, so they're excluded here too."""
     records = load_dataset(settings.questions_path)
-    seen = sorted({(r.subject, r.topic, r.difficulty) for r in records})
+    seen = sorted(
+        {(r.subject, r.topic, r.difficulty) for r in records if r.category in SUBJECT_RESTRICTED_CATEGORIES}
+    )
     return seen[:: max(1, len(seen) // 14)]  # a deterministic spread across subjects, topics and levels
 
 

@@ -2,8 +2,9 @@ import random
 
 import pytest
 
+from app.core.config import settings
 from app.models.question import Question
-from app.rag import KeywordRetriever, RetrievalQuery, get_retriever, select_questions
+from app.rag import KeywordRetriever, RetrievalQuery, get_retriever, load_dataset, select_questions
 from app.rag.retriever import tokenize
 
 
@@ -17,16 +18,22 @@ def ids(result):
     return [sq.question.source_id for sq in result.items]
 
 
+def _subject_count(subject: str, difficulty: str | None = None) -> int:
+    records = load_dataset(settings.questions_path)
+    return sum(1 for r in records if r.subject == subject and (difficulty is None or r.difficulty == difficulty))
+
+
 # ---- filtering ----------------------------------------------------------------------------------
 def test_no_filters_returns_everything_unscored(retriever):
+    total = len(load_dataset(settings.questions_path))
     r = retriever.search(RetrievalQuery(limit=None))
-    assert r.total == 212 and len(r.items) == 212
+    assert r.total == total and len(r.items) == total
     assert all(sq.score is None for sq in r.items)
 
 
 def test_subject_filter(retriever):
     r = retriever.search(RetrievalQuery(subject="English", limit=None))
-    assert r.total == 16 and {sq.question.subject for sq in r.items} == {"English"}
+    assert r.total == _subject_count("English") and {sq.question.subject for sq in r.items} == {"English"}
 
 
 def test_unknown_subject_returns_nothing(retriever):
@@ -53,7 +60,7 @@ def test_tag_filter(retriever):
 
 def test_combined_filters(retriever):
     r = retriever.search(RetrievalQuery(subject="Governance and Constitutional Studies", difficulty="easy", limit=None))
-    assert r.total == 5
+    assert r.total == _subject_count("Governance and Constitutional Studies", "easy")
     assert {sq.question.subject for sq in r.items} == {"Governance and Constitutional Studies"}
     assert {sq.question.difficulty for sq in r.items} == {"easy"}
 
@@ -62,7 +69,7 @@ def test_exclude_ids(retriever):
     everything = retriever.search(RetrievalQuery(subject="English", limit=None))
     skip = frozenset(sq.question.id for sq in everything.items[:5])
     r = retriever.search(RetrievalQuery(subject="English", exclude_ids=skip, limit=None))
-    assert r.total == 11 and not ({sq.question.id for sq in r.items} & skip)
+    assert r.total == _subject_count("English") - 5 and not ({sq.question.id for sq in r.items} & skip)
 
 
 # ---- keyword search & relevance -----------------------------------------------------------------
@@ -120,7 +127,7 @@ def test_search_combined_with_filters(retriever):
 
 def test_blank_search_text_behaves_like_no_search(retriever):
     r = retriever.search(RetrievalQuery(text="   ", subject="English", limit=None))
-    assert r.total == 16 and all(sq.score is None for sq in r.items)
+    assert r.total == _subject_count("English") and all(sq.score is None for sq in r.items)
 
 
 def test_query_of_only_stopwords_matches_nothing(retriever):
@@ -129,12 +136,14 @@ def test_query_of_only_stopwords_matches_nothing(retriever):
 
 # ---- pagination ---------------------------------------------------------------------------------
 def test_pagination_pages_are_disjoint_and_cover_all(retriever):
-    offsets = list(range(0, 41, 5))
+    total = _subject_count("Islamic Studies")
+    offsets = list(range(0, total, 5))
     pages = [retriever.search(RetrievalQuery(subject="Islamic Studies", limit=5, offset=o)) for o in offsets]
-    assert all(p.total == 41 for p in pages)
-    assert [len(p.items) for p in pages] == [5, 5, 5, 5, 5, 5, 5, 5, 1]
+    assert all(p.total == total for p in pages)
+    full_pages, remainder = divmod(total, 5)
+    assert [len(p.items) for p in pages] == [5] * full_pages + ([remainder] if remainder else [])
     seen = [i for p in pages for i in ids(p)]
-    assert len(seen) == len(set(seen)) == 41
+    assert len(seen) == len(set(seen)) == total
 
 
 def test_pagination_with_search_keeps_ranking_order(retriever):
@@ -146,7 +155,7 @@ def test_pagination_with_search_keeps_ranking_order(retriever):
 
 def test_offset_past_the_end_is_empty_but_reports_total(retriever):
     r = retriever.search(RetrievalQuery(subject="English", limit=10, offset=100))
-    assert r.items == [] and r.total == 16
+    assert r.items == [] and r.total == _subject_count("English")
 
 
 # ---- backend factory ----------------------------------------------------------------------------
