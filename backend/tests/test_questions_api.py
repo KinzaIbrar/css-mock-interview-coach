@@ -1,4 +1,5 @@
 from app.core.config import settings
+from app.core.constants import SUBJECT_RESTRICTED_CATEGORIES
 from app.rag import load_dataset
 
 from tests.conftest import GOOD_ANSWER, auth, register, run_full_interview, start
@@ -12,6 +13,12 @@ def _dataset_records():
     return load_dataset(settings.questions_path)
 
 
+def _startable_records():
+    """Records whose category POST /interviews/start actually accepts a `subject` for -- the same
+    universe GET /questions/meta now restricts itself to (question_service.get_meta)."""
+    return [r for r in _dataset_records() if r.category in SUBJECT_RESTRICTED_CATEGORIES]
+
+
 def _subject_count(subject: str, difficulty: str | None = None) -> int:
     records = _dataset_records()
     return sum(1 for r in records if r.subject == subject and (difficulty is None or r.difficulty == difficulty))
@@ -19,7 +26,7 @@ def _subject_count(subject: str, difficulty: str | None = None) -> int:
 
 def test_meta_describes_the_bank(full_client):
     h = headers(full_client)
-    records = _dataset_records()
+    records = _startable_records()
     expected_total = len(records)
     expected_subject_count = len({r.subject for r in records})
     eng_count = _subject_count("English")
@@ -33,6 +40,28 @@ def test_meta_describes_the_bank(full_client):
     assert sum(t["count"] for t in eng["topics"]) == eng_count
     assert "kashmir" in body["tags"] and body["tags"] == sorted(body["tags"])
     assert "sample" in body["notice"].lower()
+
+
+def test_meta_never_lists_a_subject_that_start_would_reject(full_client):
+    """GET /questions/meta drives the setup page's subject dropdown; every subject it lists must be a
+    subject POST /interviews/start actually accepts, so the setup page can never offer a dead-end choice
+    that always comes back as a 422 (viva_personal's free-text subject, before this fix, did exactly that)."""
+    h = headers(full_client)
+    non_startable_subjects = {r.subject for r in _dataset_records() if r.category not in SUBJECT_RESTRICTED_CATEGORIES}
+    assert non_startable_subjects  # sanity: the viva batch actually put a non-startable subject in the bank
+
+    body = full_client.get("/api/questions/meta", headers=h).json()
+    listed_subjects = {s["subject"] for s in body["subjects"]}
+    assert not (listed_subjects & non_startable_subjects)
+    assert "Viva voce — personal" not in listed_subjects
+
+    for s in body["subjects"]:
+        r = full_client.post(
+            "/api/interviews/start",
+            json={"subject": s["subject"], "difficulty": "mixed", "num_questions": 1, "duration_minutes": 30},
+            headers=h,
+        )
+        assert r.status_code == 201, (s["subject"], r.text)
 
 
 def test_meta_requires_auth_and_does_not_shadow_question_ids(full_client):
