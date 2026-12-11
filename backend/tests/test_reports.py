@@ -49,8 +49,9 @@ def test_perfect_keyword_answer_is_not_penalised_for_missing_info(client, user_a
             "A metaphor is a direct comparison without like or as. Both are a figure of speech. "
             "Therefore the key difference is the explicit comparison word."
         )
+        from app.agents.rubric import rubric_for_category
         from app.services.dev_evaluator import evaluate
 
-        ev = evaluate(q, text)
+        ev = evaluate(q, text, rubric_for_category(q.category))
     assert ev["missing_info"] == []
     assert ev["overall"] > 5

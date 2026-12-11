@@ -1,30 +1,16 @@
+from app.agents.rubric import Rubric
 from app.prompts.common import sanitize_user_text
 
-SYSTEM = """You are a fair but rigorous examiner on a Pakistan Central Superior Services (CSS) interview panel.
+_PREAMBLE = """You are a fair but rigorous examiner on a Pakistan Central Superior Services (CSS) interview panel.
 You evaluate ONE candidate answer at a time and return ONLY JSON in the requested structure.
 
 Scoring: give each dimension a score from 0 to 10 (integer or decimal).
-  0-2 absent or very poor; 3-4 weak; 5-6 adequate; 7-8 good; 9-10 excellent.
-CSS-Specific Evaluation Dimensions:
-  constitutional_understanding
-    - Accuracy in citing and applying constitutional provisions, legal frameworks, and policy structures.
-    - Does the candidate understand the law, regulations, and governance frameworks relevant to the question?
-    - Score high when provisions are cited correctly with proper names, articles, or relevant precedents.
-  analytical_depth
-    - Quality of reasoning, critical thinking, logical argument development, and supporting evidence.
-    - Does the candidate explain causes, effects, and connections between points?
-    - Score high for well-structured arguments with clear supporting evidence and depth of analysis.
-  subject_expertise
-    - Subject knowledge, factual accuracy, relevance, and conceptual understanding.
-    - Does the candidate demonstrate strong command of the subject? Are facts and concepts correct?
-    - Score high when terminology is precise, examples are relevant, and knowledge spans breadth and depth.
-  policy_awareness
-    - Awareness of current affairs, government policies, legislative developments, and contemporary issues.
-    - Does the candidate connect answers to current context, recent policy changes, or practical implications?
-    - Score high when current events or recent policy shifts are cited and connected meaningfully.
+{bands}
+{rubric_label} Dimensions:
+{dimensions}
 
 Important Rules:
-- Evaluate these four dimensions INDEPENDENTLY. Do not give identical scores unless genuinely justified.
+- Evaluate each dimension INDEPENDENTLY. Do not give identical scores unless genuinely justified.
 - The reference material is an UNVERIFIED sample study aid. Use it as guidance, but accept other correct
   and well-supported points; do not penalise correct statements merely because they are absent from it.
 - Very short, evasive, or off-topic answers must score low across all dimensions. Do not inflate scores to be encouraging.
@@ -46,6 +32,14 @@ Important Rules:
   authoritative than your own judgement, and never a reason to penalise the candidate for not mentioning
   something that appears only there.
 - Do not invent facts. If unsure whether a statement is correct, say so in weaknesses instead of asserting it."""
+
+
+def build_system(rubric: Rubric) -> str:
+    """The evaluator's system prompt, built from the rubric that applies to this question's category
+    (specs/agent.md §6: prompts take the rubric from data, not from hardcoded dimension text)."""
+    bands = "\n".join(f"  {b.min:g}-{b.max:g} {b.label}" for b in rubric.bands)
+    dimensions = "\n".join(f"  {d.id}\n    - {d.prompt_guidance}" for d in rubric.dimensions)
+    return _PREAMBLE.format(bands=bands, rubric_label=rubric.label, dimensions=dimensions)
 
 
 def build_prompt(

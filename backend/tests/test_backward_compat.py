@@ -37,10 +37,10 @@ def _make_completed_interview(db, user: User, question: Question) -> Interview:
     db.add(
         Evaluation(
             answer_id=answer.id,
-            constitutional_understanding=6.0,
-            analytical_depth=6.0,
-            subject_expertise=6.0,
-            policy_awareness=6.0,
+            scores={
+                "constitutional_understanding": 6.0, "analytical_depth": 6.0,
+                "subject_expertise": 6.0, "policy_awareness": 6.0,
+            },
             overall=6.0,
             strengths=["Clear structure"],
             weaknesses=["Could cite more examples"],

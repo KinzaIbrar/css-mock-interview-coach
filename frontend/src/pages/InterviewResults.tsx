@@ -125,9 +125,9 @@ export default function InterviewResults() {
       </Card>
 
       <section aria-labelledby="dimensions">
-        <h2 id="dimensions" className="flex items-center gap-2 text-lg font-semibold"><BarChart3 className="size-5 text-primary" aria-hidden />Four-dimensional evaluation</h2>
+        <h2 id="dimensions" className="flex items-center gap-2 text-lg font-semibold"><BarChart3 className="size-5 text-primary" aria-hidden />Evaluation by dimension</h2>
         <p className="mt-1 text-sm text-muted">Averaged across all answered questions. Unanswered questions count as 0.</p>
-        <div className="mt-3"><DimensionCardGrid scores={report.criteria_scores} /></div>
+        <div className="mt-3"><DimensionCardGrid scores={report.criteria_scores} meta={report.dimension_meta} /></div>
       </section>
 
       <Card className="transition-shadow hover:shadow-raised">
@@ -177,7 +177,7 @@ export default function InterviewResults() {
           </Card>
         )}
         <div className="space-y-3">
-          {report.questions.map((q) => <QuestionResultCard key={q.question_id} q={q} referenceNotice={report.reference_notice} />)}
+          {report.questions.map((q) => <QuestionResultCard key={q.question_id} q={q} referenceNotice={report.reference_notice} dimensionMeta={report.dimension_meta} />)}
         </div>
       </section>
 

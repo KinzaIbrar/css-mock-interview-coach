@@ -106,12 +106,12 @@ export default function Dashboard() {
           ) : (
             <>
               <section aria-labelledby="dimension-performance">
-                <h2 id="dimension-performance" className="text-lg font-semibold">Four-dimensional performance</h2>
-                <p className="mt-1 text-sm text-muted">Your average on each CSS evaluation dimension, across every completed interview.</p>
+                <h2 id="dimension-performance" className="text-lg font-semibold">Evaluation dimension performance</h2>
+                <p className="mt-1 text-sm text-muted">Your average on each evaluation dimension, across every completed interview.</p>
                 <div className="mt-3">
                   {Object.keys(data.dimension_performance).length === 0 ? (
                     <Card><EmptyState title="Not enough data yet" description="Complete an interview to see your dimension-by-dimension performance." /></Card>
-                  ) : <DimensionCardGrid scores={data.dimension_performance} highlightWeakest />}
+                  ) : <DimensionCardGrid scores={data.dimension_performance} meta={data.dimension_meta} highlightWeakest />}
                 </div>
               </section>
 
@@ -168,7 +168,7 @@ export default function Dashboard() {
 
               <div className="overflow-hidden rounded-card bg-primary px-6 py-10 text-center text-white sm:px-10">
                 <h2 className="text-2xl font-semibold text-white sm:text-3xl">Ready to sharpen your next answer?</h2>
-                <p className="mx-auto mt-2 max-w-md text-sm text-white/75">Start another mock interview and keep building consistency across all four evaluation dimensions.</p>
+                <p className="mx-auto mt-2 max-w-md text-sm text-white/75">Start another mock interview and keep building consistency across every evaluation dimension.</p>
                 <ButtonLink to="/interviews/new" variant="accent" size="lg" className="mt-5" icon={<PlayCircle className="size-5" aria-hidden />}>
                   Start mock interview
                 </ButtonLink>

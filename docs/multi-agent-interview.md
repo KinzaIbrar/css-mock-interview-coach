@@ -6,6 +6,11 @@
 |---|---|---|---|
 | Interviewer Agent | `interviewer_agent.py` (greeting, intro prompt, adaptive order), `question_agent.py`, `conductor_agent.py` (follow-up rules, repeat check) | No (rules) | room state + Web Speech (speaking/listening) |
 | Evaluator Agent | `evaluation_agent.py` + `prompts/evaluation.py` | Yes, with labelled `dev_heuristic` fallback | in-flight request + backend `trace` (completed / error) + `GET /api/agents` availability |
+
+Evaluation scores the dimensions of whichever rubric applies to the question's category (`app/agents/rubric.py`,
+`data/domains/css/rubric.json` - see `docs/ai-agents.md`). Every subject-practice interview today still scores
+the same 4 CSS dimensions as before; a second rubric (`css_viva_v1`) exists for `viva_personal`/
+`viva_situational` but is not reachable by any interview yet - board panel mode will route questions there.
 | Coaching Agent | `coaching_agent.py` (rule-based plan), `feedback_agent.py` (Gemini summary, `dev_rules` fallback), `progress_agent.py` | Feedback part only | "Coaching" only while the report is being built |
 | Orchestration Agent | `agents/graph.py` (LangGraph) | No | in-flight request; `trace` |
 

@@ -41,7 +41,7 @@ def test_ai_evaluation_is_validated_and_overall_is_computed_locally(question, pr
     assert out.overall == 7.5  # mean(9,8,7,6) computed here - the model cannot set it
     cols = out.columns()
     assert cols["source"] == "gemini" and cols["is_ai_generated"] is True and cols["model"] == "fake-model-1"
-    assert set(CRITERIA) <= set(cols)
+    assert set(CRITERIA) <= set(cols["scores"])
 
 
 def test_lists_are_cleaned_and_capped(question, provider):
@@ -170,14 +170,16 @@ def test_production_workflow_scores_the_four_dimensions_independently(question, 
 def test_dev_fallback_workflow_scores_the_four_dimensions_for_a_realistic_answer(question):
     """Without a configured provider, the dev heuristic still returns all 4 dimensions (never fabricated
     as identical placeholders) and is clearly labelled as NOT an AI evaluation."""
+    from app.agents.rubric import rubric_for_category
     from app.services.dev_evaluator import evaluate
 
-    result = evaluate(question, CSS_STRONG_ANSWER)
+    rubric = rubric_for_category(question.category)
+    result = evaluate(question, CSS_STRONG_ANSWER, rubric)
     assert set(CRITERIA) <= set(result)
     assert all(0 <= result[c] <= 10 for c in CRITERIA)
     assert result["source"] == "dev_heuristic" and result["is_ai_generated"] is False
     # a long, keyword-rich answer should score meaningfully above a near-empty one
-    assert result["overall"] > evaluate(question, "I don't know.")["overall"]
+    assert result["overall"] > evaluate(question, "I don't know.", rubric)["overall"]
 
 
 # ---- Conductor agent ----------------------------------------------------------------------------

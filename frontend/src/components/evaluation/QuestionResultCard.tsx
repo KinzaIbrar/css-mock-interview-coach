@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ChevronDown, MessageCircleQuestion, SkipForward } from 'lucide-react'
-import type { QuestionResult } from '@/api/types'
+import type { DimensionMeta, QuestionResult } from '@/api/types'
 import { Badge } from '@/components/ui/Badge'
 import { scoreBand, titleCase } from '@/utils/format'
 import { CriteriaBars } from './CriteriaBars'
@@ -23,7 +23,7 @@ function Bullets({ title, items }: { title: string; items: string[] }) {
   )
 }
 
-export function QuestionResultCard({ q, referenceNotice }: { q: QuestionResult; referenceNotice: string }) {
+export function QuestionResultCard({ q, referenceNotice, dimensionMeta }: { q: QuestionResult; referenceNotice: string; dimensionMeta?: Record<string, DimensionMeta> }) {
   const [open, setOpen] = useState(false)
   const band = q.overall === null ? null : scoreBand(q.overall)
   const borderTone = band ? BORDER_TONE[band.tone] : 'border-l-line'
@@ -86,7 +86,7 @@ export function QuestionResultCard({ q, referenceNotice }: { q: QuestionResult; 
               {q.scores && (
                 <div>
                   <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">Scores by dimension</h4>
-                  <CriteriaBars scores={q.scores} />
+                  <CriteriaBars scores={q.scores} meta={dimensionMeta} />
                 </div>
               )}
 

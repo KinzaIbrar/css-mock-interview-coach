@@ -1,6 +1,87 @@
 # Project Status
 
-## Upgrade Phase 3 — Viva voce (situational & ethics) batch 1, draft + AI fact-check (latest, 2026-12-11)
+## Upgrade Phase 4a — Rubric as data (latest, 2026-12-11)
+
+Implemented `specs/agent.md` §5 (rubric as data), the first of three parts planned for Phase 4 (`specs/PROMPTS.md`
+Phase 4); §2-§4/§6-§8 (LLM call-budget test/doc, board panel mode, graph changes, prompt/tracing updates for
+those) are deliberately deferred to Phase 4b/4c, agreed with the user before starting.
+
+**What changed.** The 4 fixed evaluation columns added by migration 0005 (`constitutional_understanding`,
+`analytical_depth`, `subject_expertise`, `policy_awareness`) moved to a generic `scores` JSON column
+(migration 0008), keyed by whichever dimension ids the question's rubric defines. Two options were presented to
+the user first (a JSON column resolved from the question's category vs. a separate per-dimension child table);
+the user picked the JSON column, matching the spec's literal wording. Dimension id/label/description/prompt
+guidance/improvement tip/band descriptors/dev-heuristic-fallback-signal now live in
+`data/domains/css/rubric.json` as two rubrics: `css_subject_v1` (today's 4 CSS dimensions, unchanged in
+substance, every existing subject-practice interview keeps working exactly as before) and `css_viva_v1`
+(clarity, honesty_consistency, reasoning, awareness) for the `viva_personal`/`viva_situational` categories —
+not reachable by any interview yet (board panel mode, Phase 4b, is what will route questions to those
+categories). New loader `app/agents/rubric.py` (validates the file, raises `RubricError` loudly rather than
+silently defaulting on a bad category/file); `evaluation_agent.py`, `dev_evaluator.py`, `prompts/evaluation.py`,
+`report_service.py` and `dashboard_service.py` all read dimensions from it instead of a hardcoded Python list.
+The frontend no longer hardcodes dimension labels/descriptions either: `Report.dimension_meta` /
+`Dashboard.dimension_meta` (new, built server-side from the same rubric file) carry them, and
+`DimensionCards.tsx`/`CriteriaBars.tsx` render whatever dimensions are present with a raw-id fallback if a
+dimension is ever missing from that map — this was the user's second pre-approved choice (vs. leaving the
+frontend hardcoded).
+
+**Never-fabricate, carried through two migration generations.** A row from before migration 0005 (old
+6-criteria rubric) still has `scores = NULL` and its original values in `legacy_scores`, unchanged by 0008. A
+row written under the 4-fixed-column rubric (0005-0007) gets those 4 values folded into `scores` automatically
+on upgrade; downgrade restores the 4 columns from `scores`, same technique 0005 itself used one rubric
+generation ago. Verified by new tests mirroring 0005's own archive tests, including one that walks a row all
+the way from the pre-0005 schema through to the current head and checks `scores` is still `NULL` (not
+fabricated) at every step.
+
+**agent.md §1 guarantees kept unchanged**: still exactly 1 evaluation call per main answer (schema-validated —
+each rubric wired to Gemini has a concrete pydantic response class, `EvaluationLLMOutput` /
+`VivaEvaluationLLMOutput`, drift-guarded by a test against the rubric file rather than generated dynamically,
+to keep Gemini's structured-output enforcement exactly as strict as before); fallback labelled
+`dev_heuristic`/`is_ai_generated=false`; overall always computed in code from the validated scores; candidate
+text still sanitised/delimited; follow-up limits (≤1/question, ≤3/interview, never chained) untouched; no DB
+write happens across the Gemini call (rubric resolution is a plain file read, done before the call).
+
+**Tests.** New `tests/test_rubric.py`: the committed rubric file validates; every `CATEGORIES` value maps to
+exactly one rubric; each wired schema's fields match its rubric's dimension ids; every `heuristic_signal` named
+in the rubric file is known to `dev_evaluator`; malformed/duplicate-id rubric files are rejected; unknown
+category/rubric id raises rather than silently defaulting; `dimension_meta_for_ids` never fabricates a label for
+an unknown id. New migration-0008 tests in `tests/test_migrations.py` (upgrade adds `scores`/drops the 4
+columns; a 0007-era row folds in correctly while a legacy-only row stays `NULL`; downgrade restores the 4
+columns). Updated `tests/test_agents.py`, `tests/test_ai_interview_flow.py`, `tests/test_backward_compat.py`,
+`tests/test_reports.py`, `tests/test_migrations.py`, `tests/test_migrations_postgres.py` to the new storage
+shape (direct ORM/SQL access to the old fixed columns, and two direct `dev_evaluator.evaluate()` calls that now
+take a `rubric` argument). `frontend/src/pages/InterviewResults.test.tsx`'s report fixture now includes
+`dimension_meta` so its dimension-label assertions keep passing against the backend-sourced data instead of a
+frontend constant.
+
+**Independent review before merge.** A subagent reviewed this diff against agent.md §1/§5: it fixed a real bug
+in a new Postgres-only migration test (`test_migrations_postgres.py`'s `_seed_one_evaluation()` inserted into
+the `scores` column before migration 0008 had added it — would have failed the first time it actually ran
+against Postgres in CI) and ran a throwaway script confirming an old fixed-4-column interview's report is
+byte-for-byte identical before/after migrating through 0008. It also flagged that `report_service.py`'s
+`dev_feedback_fields()`/`build_report()` averaged each dimension over a fixed `total` row count with
+`.get(c, 0)`, which would fabricate a 0 for any scored row missing that dimension — unreachable today (every
+interview uses one rubric), but a real violation of the never-fabricate rule once board-panel mode (Phase 4b)
+can mix rubrics across questions in one interview. Fixed here: both functions now divide each dimension's sum
+only by the count of rows that actually carry that dimension, matching the pattern `dashboard_service.py`'s
+`_dimension_performance()` already used.
+
+**Verification performed this session**: backend `pytest -q` → **822 passed, 5 skipped** (5, not the previous
+2 — this session added 3 new Postgres-only tests for migration 0008 alongside the pre-existing 2; all 5 are
+skipped locally/in any CI job without `TEST_POSTGRES_URL`, same as before). Frontend `npm test` → **135 passed**.
+Frontend `npm run build` → clean (the one pre-existing, non-blocking `AvatarScene` chunk-size warning, unrelated
+to this change).
+
+**Deferred to Phase 4b/4c (not touched this session, by design):** `data/domains/css/panel.json` and
+board-panel routing (so `css_viva_v1` becomes reachable); the `retrieve_evidence`/`delivery_tip` graph nodes and
+the structured next-session plan; the agent.md §2 LLM-call-budget documentation + counting test (nothing in
+this session changed the call budget — rubric resolution adds zero LLM calls — but the budget test itself is
+explicitly 4c's task, not repeated here to avoid duplicating it before 4c's graph changes land).
+
+**Docs updated this session:** `docs/ai-agents.md` (rubric-as-data section), `docs/multi-agent-interview.md`
+(evaluation rubric note), `specs/AUDIT.md` (agent.md §5 row: missing → done).
+
+## Upgrade Phase 3 — Viva voce (situational & ethics) batch 1, draft + AI fact-check (2026-12-11)
 
 Ran `python -m app.rag.coverage` first: `viva_situational` stood at 0/120, the last of the three Phase-3
 content categories at 0% after the `viva_personal` batch (optional_subject is still untouched). Wrote 30 new

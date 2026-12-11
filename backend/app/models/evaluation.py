@@ -10,18 +10,17 @@ class Evaluation(Base, TimestampMixin):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     answer_id: Mapped[int] = mapped_column(ForeignKey("answers.id", ondelete="CASCADE"), unique=True)
-    # CSS-specific evaluation dimensions: 0-10 scale. Nullable because rows written before
-    # migration 0005 were scored under the old 6-criteria rubric and have no value here -
-    # see `legacy_scores`. Every evaluation created by this codebase from now on sets all four.
-    constitutional_understanding: Mapped[float | None] = mapped_column(Float, nullable=True)
-    analytical_depth: Mapped[float | None] = mapped_column(Float, nullable=True)
-    subject_expertise: Mapped[float | None] = mapped_column(Float, nullable=True)
-    policy_awareness: Mapped[float | None] = mapped_column(Float, nullable=True)
+    # Rubric-as-data (migration 0008, specs/agent.md §5): {dimension_id: score}, 0-10 each. Which
+    # dimension ids appear depends on the question's category -> rubric (app.agents.rubric); today that
+    # is always the 4 css_subject_v1 ids. Nullable because rows written before migration 0005 were
+    # scored under the old 6-criteria rubric and have no value here - see `legacy_scores`. Every
+    # evaluation created by this codebase from now on sets it.
+    scores: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     # Migration 0005: archived old 6-criteria scores for rows evaluated before the new
     # dimensions existed (relevance, subject_knowledge, accuracy, reasoning, structure, clarity).
-    # NULL for every evaluation created under the new rubric.
+    # NULL for every evaluation created under a rubric-as-data (or the earlier fixed-column) scheme.
     legacy_scores: Mapped[dict | None] = mapped_column(JSON, nullable=True)
-    overall: Mapped[float] = mapped_column(Float)  # 0-10 (average of 4 dimensions; untouched by migration 0005)
+    overall: Mapped[float] = mapped_column(Float)  # 0-10 (average of the rubric's dimensions)
     strengths: Mapped[list] = mapped_column(JSON, default=list)
     weaknesses: Mapped[list] = mapped_column(JSON, default=list)
     missing_info: Mapped[list] = mapped_column(JSON, default=list)
