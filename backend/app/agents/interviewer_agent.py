@@ -7,6 +7,7 @@ to how the candidate is doing without ever repeating or dropping a question.
 
 from sqlalchemy.orm import Session
 
+from app.agents.panel import PanelMember
 from app.models.interview import Interview
 from app.models.question import Question
 from app.schemas.interview import IntroductionPrompt
@@ -15,14 +16,30 @@ DIFFICULTY_RANK = {"easy": 0, "medium": 1, "hard": 2}
 STRONG = 70.0  # last main answer at/above this -> prefer a harder next question
 WEAK = 40.0  # last main answer below this -> prefer an easier next question
 
+INTRODUCTION_QUESTION = (
+    "To begin, please tell me about yourself: your background, your studies and why you want to join the civil service."
+)
 
-def introduction_prompt(subject: str) -> IntroductionPrompt:
+
+def introduction_prompt(
+    subject: str, persona: PanelMember | None = None, other_members: str | None = None
+) -> IntroductionPrompt:
+    """The greeting + "Tell me about yourself" before question 1. Fixed text (never generated), so this
+    never costs an LLM call and is never mislabelled as AI (specs/agent.md §2-3).
+
+    `persona`: board panel mode only -- the Chair's `greeting_template` replaces the generic text below.
+    `None` (every subject-practice call site) keeps today's exact wording."""
+    if persona is not None:
+        greeting = persona.greeting_template.format(
+            name=persona.name, title=persona.title, other_members=other_members or "the other board members"
+        )
+        return IntroductionPrompt(greeting=greeting, question=INTRODUCTION_QUESTION)
     return IntroductionPrompt(
         greeting=(
             f"Assalam-o-Alaikum, and welcome to your CSS mock interview on {subject}. "
             "I am your interviewer for this session. Please take a moment to settle in."
         ),
-        question="To begin, please tell me about yourself: your background, your studies and why you want to join the civil service.",
+        question=INTRODUCTION_QUESTION,
     )
 
 

@@ -2,17 +2,33 @@
 
 import re
 
-from app.agents.schemas import EvaluationLLMOutput, FeedbackLLMOutput
+from app.agents.schemas import EvaluationLLMOutput, FeedbackLLMOutput, VivaEvaluationLLMOutput
+
+_NON_DIMENSION_FIELDS = {"strengths", "weaknesses", "missing_info", "follow_up_question"}
+
+
+def eval_output_for(schema: type, score: float = 8.0, follow_up: str = "", **overrides):
+    """Build a valid instance of any evaluation schema (specs/agent.md §3: board panel mode scores some
+    questions under `EvaluationLLMOutput` and others under `VivaEvaluationLLMOutput`) by filling every
+    dimension field with `score`, generically -- not just the 4 css_subject_v1 fields."""
+    dims = [f for f in schema.model_fields if f not in _NON_DIMENSION_FIELDS]
+    data: dict = {d: score for d in dims}
+    data.update(
+        strengths=["Covers the main idea clearly"],
+        weaknesses=["Could add a concrete example"],
+        missing_info=["A specific date"],
+        follow_up_question=follow_up,
+    )
+    data.update(overrides)
+    return schema(**data)
 
 
 def eval_output(score: float = 8.0, follow_up: str = "", **overrides) -> EvaluationLLMOutput:
-    data = dict(
-        constitutional_understanding=score, analytical_depth=score, subject_expertise=score, policy_awareness=score,
-        strengths=["Covers the main idea clearly"], weaknesses=["Could add a concrete example"],
-        missing_info=["A specific date"], follow_up_question=follow_up,
-    )
-    data.update(overrides)
-    return EvaluationLLMOutput(**data)
+    return eval_output_for(EvaluationLLMOutput, score, follow_up, **overrides)
+
+
+def viva_eval_output(score: float = 8.0, follow_up: str = "", **overrides) -> VivaEvaluationLLMOutput:
+    return eval_output_for(VivaEvaluationLLMOutput, score, follow_up, **overrides)
 
 
 def feedback_output(prompt: str = "", **overrides) -> FeedbackLLMOutput:
@@ -47,9 +63,9 @@ class FakeProvider:
             if isinstance(item, Exception):
                 raise item
             return item(schema, prompt) if callable(item) else item
-        if schema is EvaluationLLMOutput:
-            return eval_output(self.default_score)
-        return feedback_output(prompt)
+        if schema is FeedbackLLMOutput:
+            return feedback_output(prompt)
+        return eval_output_for(schema, self.default_score)
 
     @property
     def eval_calls(self):

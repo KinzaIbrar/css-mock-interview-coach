@@ -105,6 +105,10 @@ export default function InterviewResults() {
 
       <SourceBanner report={report} />
 
+      {report.closing_remark && (
+        <p className="text-sm italic text-muted" data-testid="closing-remark">{report.closing_remark}</p>
+      )}
+
       <Card className="transition-shadow hover:shadow-raised">
         <CardBody className="flex flex-col items-center gap-6 sm:flex-row sm:items-center">
           <ScoreRing score={report.overall_score} />

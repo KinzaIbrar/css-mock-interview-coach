@@ -3,6 +3,7 @@ from pydantic import BaseModel
 from app.core.constants import DEV_EVAL_NOTICE, SAMPLE_DATA_NOTICE
 from app.schemas.interview import InterviewOut
 from app.schemas.observations import NonVerbalReport
+from app.schemas.question import BoardMemberPublic
 
 
 class FollowUpEvaluation(BaseModel):
@@ -24,6 +25,8 @@ class QuestionResult(BaseModel):
     question: str
     topic: str
     difficulty: str
+    category: str = "compulsory_subject"
+    board_member: BoardMemberPublic | None = None  # board panel mode only; None for subject_practice
     skipped: bool
     answer_text: str | None
     scores: dict[str, float] | None
@@ -105,3 +108,6 @@ class ReportOut(BaseModel):
     follow_up_average: float | None = None  # mean of follow-up evaluations; reported separately, never blended
     coaching: Coaching | None = None
     observations: NonVerbalReport | None = None  # separate from the verbal score; None when nothing was recorded
+    # Board panel mode only (specs/agent.md §3): the Chair's fixed closing line, shown once. Template
+    # text, not AI-generated. None for subject_practice.
+    closing_remark: str | None = None

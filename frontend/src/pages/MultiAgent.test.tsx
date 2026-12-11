@@ -189,8 +189,8 @@ describe('InterviewRoom (conversational)', () => {
 
   it('starts with the introduction, hides question 1 until it is answered, then moves to Question 1', async () => {
     const turns = [
-      { role: 'interviewer' as const, kind: 'greeting' as const, text: intro.greeting, question_number: null },
-      { role: 'interviewer' as const, kind: 'introduction_question' as const, text: intro.question, question_number: null },
+      { role: 'interviewer' as const, kind: 'greeting' as const, text: intro.greeting, question_number: null, asked_by: null },
+      { role: 'interviewer' as const, kind: 'introduction_question' as const, text: intro.question, question_number: null, asked_by: null },
     ]
     m.getInterview.mockResolvedValue(detail({ introduction_pending: true, introduction_prompt: intro, conversation: turns }))
     const sent = deferred<{ interview_id: number; introduction_saved: boolean; trace: [] }>()
@@ -224,11 +224,11 @@ describe('InterviewRoom (conversational)', () => {
       detail({
         interview: interviewOut({ current_index: 1 }), question_number: 2, answered_indexes: [0], main_questions_answered: 1,
         conversation: [
-          { role: 'interviewer', kind: 'question', text: 'Q1 text', question_number: 1 },
-          { role: 'candidate', kind: 'answer', text: 'A1 text', question_number: 1 },
-          { role: 'interviewer', kind: 'follow_up', text: 'Why is that?', question_number: 1 },
-          { role: 'candidate', kind: 'follow_up_answer', text: 'Because.', question_number: 1 },
-          { role: 'interviewer', kind: 'question', text: 'Q2 text', question_number: 2 },
+          { role: 'interviewer', kind: 'question', text: 'Q1 text', question_number: 1, asked_by: null },
+          { role: 'candidate', kind: 'answer', text: 'A1 text', question_number: 1, asked_by: null },
+          { role: 'interviewer', kind: 'follow_up', text: 'Why is that?', question_number: 1, asked_by: null },
+          { role: 'candidate', kind: 'follow_up_answer', text: 'Because.', question_number: 1, asked_by: null },
+          { role: 'interviewer', kind: 'question', text: 'Q2 text', question_number: 2, asked_by: null },
         ],
       }),
     )
@@ -307,12 +307,13 @@ describe('report extras', () => {
       interview: interviewOut({ status: 'completed', completed_at: '2026-11-07T10:00:00', overall_score: 6.5 }), overall_score: 6.5, criteria_scores: scores,
       strengths: [], weaknesses: [], missing_info: [], summary: 's', improvements: [], revision_topics: [], next_practice: [],
       questions: [{
-        order_index: 0, question_id: 1, question: 'Q?', topic: 'T', difficulty: 'easy', skipped: false, answer_text: 'A', scores, overall: 6.5,
+        order_index: 0, question_id: 1, question: 'Q?', topic: 'T', difficulty: 'easy', category: 'compulsory_subject', board_member: null, skipped: false, answer_text: 'A', scores, overall: 6.5,
         strengths: [], weaknesses: [], missing_info: [], model_answer: 'M', evaluation_source: 'gemini', is_ai_generated: true,
         follow_up_question: 'Why?', follow_up_answer: 'Because', follow_up_evaluation: { overall: 4.2, scores, strengths: [], weaknesses: ['Vague.'], missing_info: [], source: 'gemini', is_ai_generated: true, model: 'm' },
       }],
       evaluation_source: 'gemini', is_ai_generated: true, evaluation_model: 'm', notice: 'n', reference_notice: 'r', feedback_source: 'gemini',
       feedback_is_ai_generated: true, progress_note: null, introduction: 'Hi', follow_up_average: 4.2, coaching: null, observations: nv,
+      closing_remark: null,
     } as Report
     c.getReport.mockResolvedValue(report)
     renderApp(<InterviewResults />, { route: '/interviews/1/results', path: '/interviews/:id/results' })

@@ -1,4 +1,48 @@
 {
-  "_placeholder": true,
-  "note": "Built in Phase 4 -- see specs/agent.md §3 (board panel format and category-based routing rules)."
+  "domain": "css",
+  "chair": {
+    "id": "chair",
+    "name": "Dr. Saima Qureshi",
+    "role": "Chair",
+    "title": "Chairperson",
+    "owns": [
+      {"category": "viva_personal"},
+      {"category": "viva_situational"}
+    ],
+    "avatar": "chair.png",
+    "greeting_template": "Assalam-o-Alaikum and welcome to your CSS board panel interview. I am {name}, {title} of this panel, and I will be joined today by {other_members}. Let's begin -- tell me a little about yourself.",
+    "transition_template": "Thank you. I will now hand over to {name} ({title}), who will ask you about {category_label}.",
+    "closing_template": "Thank you for your time today. This concludes the panel's questions -- I'm {name}, and on behalf of the board, good luck with the rest of your preparation. Your detailed report is being prepared."
+  },
+  "members": [
+    {
+      "id": "member_a",
+      "name": "Mr. Imran Qazi",
+      "role": "Member",
+      "title": "Board Member",
+      "owns": [
+        {"category": "ir"},
+        {"category": "compulsory_subject", "subjects": ["Pakistan Affairs", "Current Affairs", "English"]}
+      ],
+      "avatar": "member_a.png",
+      "greeting_template": "Assalam-o-Alaikum, I am {name}, {title} on this panel.",
+      "transition_template": "Thank you. I will now hand over to {name} ({title}), who will ask you about {category_label}.",
+      "closing_template": "Thank you for your answers -- I'm {name}."
+    },
+    {
+      "id": "member_b",
+      "name": "Ms. Nadia Farooq",
+      "role": "Member",
+      "title": "Board Member",
+      "owns": [
+        {"category": "governance"},
+        {"category": "optional_subject"},
+        {"category": "compulsory_subject", "subjects": ["Islamic Studies", "General Knowledge"]}
+      ],
+      "avatar": "member_b.png",
+      "greeting_template": "Assalam-o-Alaikum, I am {name}, {title} on this panel.",
+      "transition_template": "Thank you. I will now hand over to {name} ({title}), who will ask you about {category_label}.",
+      "closing_template": "Thank you for your answers -- I'm {name}."
+    }
+  ]
 }

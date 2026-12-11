@@ -20,11 +20,19 @@ export const registerSchema = z
   })
   .refine((v) => v.password === v.confirm, { path: ['confirm'], message: 'Passwords do not match' })
 
-export const setupSchema = z.object({
-  subject: z.string().min(1, 'Choose a subject'),
-  topic: z.string(),
-  difficulty: z.enum(['mixed', 'easy', 'medium', 'hard']),
-  num_questions: z.number({ error: 'Enter a number of questions' }).int('Use a whole number').min(1, 'Choose at least 1 question').max(20, 'Choose 20 questions or fewer'),
-  duration_minutes: z.number({ error: 'Enter a duration' }).int('Use a whole number').min(5, 'Choose at least 5 minutes').max(120, 'Choose 120 minutes or fewer'),
-  mode: z.enum(['mock', 'practice']),
-})
+export const setupSchema = z
+  .object({
+    session_type: z.enum(['subject_practice', 'board_panel']),
+    subject: z.string(),
+    topic: z.string(),
+    difficulty: z.enum(['mixed', 'easy', 'medium', 'hard']),
+    num_questions: z.number({ error: 'Enter a number of questions' }).int('Use a whole number').min(1, 'Choose at least 1 question').max(20, 'Choose 20 questions or fewer'),
+    duration_minutes: z.number({ error: 'Enter a duration' }).int('Use a whole number').min(5, 'Choose at least 5 minutes').max(120, 'Choose 120 minutes or fewer'),
+    mode: z.enum(['mock', 'practice']),
+  })
+  .superRefine((v, ctx) => {
+    // Board panel composes its own questions across categories; the candidate picks no subject.
+    if (v.session_type === 'subject_practice' && v.subject.trim().length === 0) {
+      ctx.addIssue({ path: ['subject'], code: 'custom', message: 'Choose a subject' })
+    }
+  })

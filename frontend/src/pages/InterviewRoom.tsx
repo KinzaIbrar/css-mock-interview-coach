@@ -410,6 +410,9 @@ export default function InterviewRoom() {
               <Badge tone="neutral">{interview.subject}</Badge>
               {!inIntro && <Badge tone="neutral">{question.topic}</Badge>}
               {!inIntro && <Badge tone={diffTone}>{titleCase(question.difficulty)}</Badge>}
+              {!inIntro && question.board_member && (
+                <Badge tone="accent">Asked by: {question.board_member.name} ({question.board_member.role})</Badge>
+              )}
               {interview.mode === 'practice' && <Badge tone="primary">Practice</Badge>}
             </div>
             <InterviewTimer startedAt={interview.started_at} durationMinutes={interview.duration_minutes} />
@@ -432,6 +435,9 @@ export default function InterviewRoom() {
               {inIntro ? <Sparkles className="size-3.5" aria-hidden /> : <HelpCircle className="size-3.5" aria-hidden />}
               {inIntro ? 'Introduction' : 'Interview question'}
             </p>
+            {!inIntro && question.speaker_transition && (
+              <p className="text-sm italic text-muted" data-testid="speaker-transition">{question.speaker_transition}</p>
+            )}
             {inIntro && introPrompt ? (
               <>
                 <p className="text-sm text-muted" data-testid="intro-greeting">{introPrompt.greeting}</p>

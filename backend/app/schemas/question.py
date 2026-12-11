@@ -26,6 +26,15 @@ class QuestionOut(BaseModel):
     score: float | None = None  # relevance score; only set for keyword searches
 
 
+class BoardMemberPublic(BaseModel):
+    """Board panel mode only (specs/agent.md §3): who is asking this question."""
+
+    id: str
+    name: str
+    role: str
+    title: str
+
+
 class QuestionPublic(BaseModel):
     """Interview view: never includes the reference answer, keywords or criteria."""
 
@@ -36,6 +45,11 @@ class QuestionPublic(BaseModel):
     topic: str
     difficulty: str
     text: str
+    category: str = "compulsory_subject"
+    # Board panel mode only; None for subject_practice and set manually after model_validate(...)
+    # (these aren't Question attributes, so from_attributes can't fill them).
+    board_member: BoardMemberPublic | None = None
+    speaker_transition: str | None = None
 
 
 class QuestionList(BaseModel):

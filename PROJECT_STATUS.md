@@ -1,6 +1,104 @@
 # Project Status
 
-## Upgrade Phase 4a — Rubric as data (latest, 2026-12-11)
+## Upgrade Phase 4b — Board panel interview mode (latest, 2026-12-11)
+
+Implemented `specs/agent.md` §2-§3 (the second of three parts planned for Phase 4; §4/§6-§8 — the
+`retrieve_evidence`/`delivery_tip` graph nodes and the structured next-session plan — remain deferred to
+4c, agreed with the user before starting). Phase 4a's `css_viva_v1` rubric is now reachable: a second
+session type, **board panel**, mixes viva questions (asked by a Chair) with subject questions (asked by
+two members) in one interview.
+
+**What changed.** `data/domains/css/panel.json` (previously a placeholder) now defines a real 3-person
+panel: **Chair** (Dr. Saima Qureshi) owns `viva_personal`/`viva_situational` (scored `css_viva_v1`);
+**Member A** (Mr. Imran Qazi) owns `ir` plus the compulsory subjects Pakistan Affairs, Current Affairs,
+English; **Member B** (Ms. Nadia Farooq) owns `governance`/`optional_subject` plus the compulsory
+subjects Islamic Studies, General Knowledge — together an exact, gap-free, overlap-free partition of
+every `CATEGORIES` value and every `SUBJECTS` value, enforced by a new loader, `app/agents/panel.py`
+(`load_panel`, `member_for_category`, mirroring `app/agents/rubric.py`'s pattern exactly, including
+raising loudly on a malformed/incomplete file rather than defaulting silently).
+
+A new `Interview.session_type` column (`"subject_practice"` default | `"board_panel"`, migration 0009)
+is the only new piece of persisted state — no new table. Board-panel question selection is a new
+round-robin (`question_agent.py::select_board_panel_questions`, cycling `[member_a, member_b, chair]`
+and each member's owned category/subject slots) layered on the existing retrieval path (`RetrievalQuery`
+gained a `category` filter, closing a gap found during planning — subject-practice retrieval never used
+it, nothing else changed). "Who asked this question" is never stored: it is derived at read time from
+each question's existing `category`/`subject` via `member_for_category()`, so `QuestionPublic`/
+`QuestionResult`/`ConversationTurn` only gained small additive, computed fields (`category`,
+`board_member`, `speaker_transition`, `asked_by`) — all `None`/absent for `subject_practice`, verified
+by a dedicated regression test.
+
+**Zero extra LLM calls (agent.md §2), proven by a new test.** The Chair's greeting opens the interview
+(`introduction_prompt` now accepts an optional panel-member persona and formats its `greeting_template`;
+the existing hardcoded text is byte-for-byte unchanged when no persona is passed, so every subject-
+practice test kept passing untouched); a one-line `speaker_transition` appears only when the asking
+member changes from the previous question, built from that member's `transition_template`; the Chair's
+`closing_template` is shown once, in the report, regardless of who asked the last question (deliberately
+decoupled, so a thin pool like `optional_subject` — still 0 questions today — can never break it). All
+three are plain string formatting, never a Gemini call. New `tests/test_call_budget.py` runs a 5-question
+interview end to end for both session types and asserts exactly 6 fake-provider calls (5 eval + 1
+feedback) in each — proving routing/greeting/transition/closing add nothing.
+
+**agent.md §1 guarantees kept unchanged**: fake provider only in every test (`tests/conftest.py`'s
+`no_real_llm` fixture untouched); follow-up limits untouched; no DB write held across an LLM call (panel/
+rubric resolution are plain file reads); `tests/fakes.py::FakeProvider`'s default dispatch was
+generalized (`eval_output_for(schema, ...)`) so a board-panel session mixing `EvaluationLLMOutput` and
+`VivaEvaluationLLMOutput` in one run still gets a schema-correct fake response for whichever rubric a
+given question uses — this was necessary for 4b's mixed-rubric sessions, not a change in guarantee.
+
+**New endpoint and minimal UI (full redesign is Phase 7, per the user's instruction).** `GET /panel`
+(new `panel_service.py`/`routes/panel.py`) returns the Chair/members, their owned categories/subjects,
+and an honest per-member "N questions available" count (today: Member B's `optional_subject` slot is 0,
+since that category has no content yet — same known gap `PROJECT_STATUS.md`'s Phase 3 notes already
+flag). `InterviewSetup.tsx` gained an "Interview format" step (Subject Practice / Board Panel); choosing
+Board Panel hides the Subject/Topic fields, shows a read-only board-composition card from that endpoint,
+and POSTs without a subject. `InterviewRoom.tsx`/`QuestionResultCard.tsx` show a small "Asked by: Name
+(Role)" badge and the optional transition line; `InterviewResults.tsx` shows the closing remark once.
+Viva categories remain reachable **only** through board panel — the existing subject-practice-meta
+exclusion test still passes unmodified.
+
+**Tests.** New `tests/test_panel.py` (17 tests: valid file loads; every category/subject resolves;
+viva→chair; unknown category/malformed JSON/unclaimed category/double-claimed category/subject gap or
+overlap under `compulsory_subject` all raise `PanelError`). New `tests/test_board_panel.py` (7 tests:
+start without a subject succeeds; subject_practice is unaffected by default; the introduction uses the
+Chair's persona for board_panel and the unchanged generic text for subject_practice; a full board-panel
+run produces a report with board members per question and a closing remark; viva categories are
+reachable only through board panel; conversation turns name the asking member). New
+`tests/test_call_budget.py` (2 tests, described above). Fixed `tests/test_migrations.py` (`HEAD` bumped
+to `"0009"`) and the `QuestionPublic` key-set assertions in `tests/test_questions_api.py`/
+`test_e2e_backend.py` (now include the 3 new additive fields and assert they're `None` for
+subject_practice, preserving the "never leak an answer/criterion" intent). One real bug caught and fixed
+during this session: `select_board_panel_questions` crashed with a `ValueError` (not a graceful empty
+result) when a round-robin slot's candidate pool was empty (`optional_subject` today) — fixed with a
+guard that skips an empty slot instead of asking `agent.pick()` to pick from nothing.
+
+**Frontend tests.** Extended `DashboardSetupHistory.test.tsx` (new board-panel setup test: hides
+subject/topic, shows composition, exact POST body, navigation), `InterviewRoom.test.tsx` and
+`InterviewResults.test.tsx` (board-member badge/transition line, closing remark, and a matching "none of
+this for subject_practice" test in each). Fixed type-level fallout from the additive schema fields in
+`test/utils.tsx`'s shared fixtures, `SetupRegression.test.tsx`'s `started()` helper, and
+`MultiAgent.test.tsx`'s literal turn/report fixtures — all caught by `npm run build` (`tsc -b`), not by
+`npx tsc --noEmit` alone, which silently checks zero files against this repo's root `tsconfig.json`
+(`"files": []`, project-references only) — worth remembering for future phases' frontend verification.
+
+**Verification performed this session**: backend `pytest -q` → **848 passed, 5 skipped** (5 Postgres-only,
+same as Phase 4a, skip without `TEST_POSTGRES_URL`). `python -m app.rag.validate` → **272 valid records,
+0 errors** (dataset content untouched this phase). Frontend `npm test` → **140 passed** (grew from the
+135 baseline by the 5 new board-panel tests). Frontend `npm run build` → clean (same pre-existing,
+non-blocking `AvatarScene`/chart chunk-size warning as every prior phase, unrelated to this change).
+
+**Deferred to Phase 4c (not touched this session, by design):** the `retrieve_evidence`/`delivery_tip`
+graph nodes and the structured next-session plan (`specs/agent.md` §4); `optional_subject` still has 0
+questions (Member B's panel slot is honestly reported as empty via `GET /panel`, same gap Phase 3 already
+flagged, content authoring is a separate dataset task); any avatar/persona-switching or richer panel UI
+(explicitly deferred to Phase 7 per the user's instruction).
+
+**Docs updated this session:** `docs/ai-agents.md` and `docs/multi-agent-interview.md` (new "Board panel
+mode (Phase 4b, specs/agent.md §3)" sections each).
+
+**Not committed, per explicit instruction this session** — the working tree is left for review.
+
+## Upgrade Phase 4a — Rubric as data (2026-12-11)
 
 Implemented `specs/agent.md` §5 (rubric as data), the first of three parts planned for Phase 4 (`specs/PROMPTS.md`
 Phase 4); §2-§4/§6-§8 (LLM call-budget test/doc, board panel mode, graph changes, prompt/tracing updates for

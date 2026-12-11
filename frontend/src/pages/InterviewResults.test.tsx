@@ -13,6 +13,7 @@ const m = vi.mocked(content)
 const scores = { constitutional_understanding: 8, analytical_depth: 7, subject_expertise: 6, policy_awareness: 5 }
 const answered = (over: Partial<QuestionResult> = {}): QuestionResult => ({
   order_index: 0, question_id: 1, question: 'Explain the Objectives Resolution.', topic: 'Constitutional History', difficulty: 'medium',
+  category: 'compulsory_subject', board_member: null,
   skipped: false, answer_text: 'It was passed in 1949.', scores, overall: 6.5, strengths: ['Gives the date'], weaknesses: ['Thin detail'],
   missing_info: ['Article 2A'], model_answer: 'Passed by the first Constituent Assembly.', evaluation_source: 'gemini', is_ai_generated: true,
   follow_up_question: null, follow_up_answer: null, follow_up_evaluation: null, ...over,
@@ -31,7 +32,7 @@ const report = (over: Partial<Report> = {}): Report => ({
   evaluation_source: 'gemini', is_ai_generated: true, evaluation_model: 'gemini-3.8-flash',
   notice: 'AI-generated evaluation by gemini-3.8-flash. AI can make mistakes.', reference_notice: 'Sample question bank: unverified study aids.',
   feedback_source: 'gemini', feedback_is_ai_generated: true, progress_note: null,
-  introduction: null, follow_up_average: null, coaching: null, observations: null, ...over,
+  introduction: null, follow_up_average: null, coaching: null, observations: null, closing_remark: null, ...over,
 })
 const open = () => renderApp(<InterviewResults />, { route: '/interviews/1/results', path: '/interviews/:id/results' })
 
@@ -50,6 +51,24 @@ describe('InterviewResults', () => {
     expect(screen.getByText('Add an example to every answer')).toBeInTheDocument()
     expect(screen.getAllByText('Constitutional History').length).toBeGreaterThan(0)
     expect(screen.getAllByText('Article 2A', { selector: 'li' }).length).toBeGreaterThan(0)
+  })
+
+  it('board panel: shows the closing remark and who asked each question', async () => {
+    m.getReport.mockResolvedValue(report({
+      closing_remark: "Thank you for your time today. This concludes the panel's questions -- I'm Dr. Saima Qureshi.",
+      questions: [answered({ category: 'viva_personal', board_member: { id: 'chair', name: 'Dr. Saima Qureshi', role: 'Chair', title: 'Chairperson' } })],
+    }))
+    open()
+    expect(await screen.findByTestId('closing-remark')).toHaveTextContent("I'm Dr. Saima Qureshi")
+    expect(screen.getByText('Asked by: Dr. Saima Qureshi')).toBeInTheDocument()
+  })
+
+  it('subject practice: no closing remark or asked-by badge', async () => {
+    m.getReport.mockResolvedValue(report())
+    open()
+    await screen.findByRole('heading', { name: 'English' })
+    expect(screen.queryByTestId('closing-remark')).not.toBeInTheDocument()
+    expect(screen.queryByText(/Asked by:/)).not.toBeInTheDocument()
   })
 
   it('Gemini report: labelled as AI evaluation with the model name', async () => {

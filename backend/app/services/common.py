@@ -15,6 +15,7 @@ def interview_out(i: Interview) -> InterviewOut:
         num_questions=i.num_questions,
         duration_minutes=i.duration_minutes,
         mode=i.mode,
+        session_type=i.session_type,
         status=i.status,
         current_index=i.current_index,
         answered_count=len(i.answers),

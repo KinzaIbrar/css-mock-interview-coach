@@ -26,7 +26,9 @@ export function Conversation({ turns }: { turns: ConversationTurn[] }) {
           <li key={i} className={cn('flex', t.role === 'candidate' ? 'justify-end' : 'justify-start')}>
             <div className={cn('max-w-[90%] rounded-control px-3 py-2 text-sm', t.role === 'candidate' ? 'bg-accent-soft text-ink' : 'bg-surface-2 text-ink')}>
               <p className={cn('mb-0.5 text-[11px] font-semibold uppercase tracking-wide', t.role === 'candidate' ? 'text-accent-ink/70' : 'text-muted')}>
-                {t.kind === 'question' && t.question_number ? `Question ${t.question_number}` : KIND_LABEL[t.kind] ?? t.role}
+                {t.kind === 'question' && t.question_number
+                  ? `Question ${t.question_number}${t.asked_by ? ` · ${t.asked_by}` : ''}`
+                  : KIND_LABEL[t.kind] ?? t.role}
               </p>
               <p className="whitespace-pre-wrap break-words">{t.text}</p>
             </div>

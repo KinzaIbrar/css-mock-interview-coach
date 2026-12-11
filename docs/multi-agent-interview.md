@@ -8,9 +8,9 @@
 | Evaluator Agent | `evaluation_agent.py` + `prompts/evaluation.py` | Yes, with labelled `dev_heuristic` fallback | in-flight request + backend `trace` (completed / error) + `GET /api/agents` availability |
 
 Evaluation scores the dimensions of whichever rubric applies to the question's category (`app/agents/rubric.py`,
-`data/domains/css/rubric.json` - see `docs/ai-agents.md`). Every subject-practice interview today still scores
-the same 4 CSS dimensions as before; a second rubric (`css_viva_v1`) exists for `viva_personal`/
-`viva_situational` but is not reachable by any interview yet - board panel mode will route questions there.
+`data/domains/css/rubric.json` - see `docs/ai-agents.md`). Every subject-practice interview still scores the
+same 4 CSS dimensions as before; a second rubric (`css_viva_v1`) exists for `viva_personal`/`viva_situational`
+and is reachable only through board panel mode (below).
 | Coaching Agent | `coaching_agent.py` (rule-based plan), `feedback_agent.py` (Gemini summary, `dev_rules` fallback), `progress_agent.py` | Feedback part only | "Coaching" only while the report is being built |
 | Orchestration Agent | `agents/graph.py` (LangGraph) | No | in-flight request; `trace` |
 
@@ -69,10 +69,36 @@ under the avatar shows the exact text being read.
 * There is **no** emotion, confidence, honesty or personality inference and **no combined non-verbal score**. The report lists the
   limitations and the rules, and keeps the verbal score and the non-verbal section separate.
 
+## Board panel mode (Phase 4b, `specs/agent.md` §3)
+
+A second interview `session_type` (`StartInterviewRequest.session_type`, `InterviewOut.session_type`):
+`"subject_practice"` (today's unchanged single-subject flow, default) or `"board_panel"`. Full design and
+call-budget details are in `docs/ai-agents.md`'s "Board panel mode" section; in short:
+
+* The board (Chair + 2 members, `data/domains/css/panel.json`) each own a slice of the dataset's categories
+  (and, for `compulsory_subject`, a slice of its subjects). The Chair asks `viva_personal`/`viva_situational`
+  questions (`css_viva_v1`); the two members ask subject questions (`css_subject_v1`), category-routed.
+* `GET /panel` (auth required) is a **read-only** setup-page preview of the board's composition (who draws
+  from what, and how many questions are currently available for each) — the candidate picks no categories.
+* `POST /interviews/start` with `session_type: "board_panel"` omits `subject` entirely; the backend composes
+  a round-robin session across the panel and stores `subject = "CSS Board Panel"` for display.
+* Every question/report response additionally carries `category`, `board_member` (id/name/role/title) and,
+  on a question, an optional `speaker_transition` line; the report also carries a top-level `closing_remark`.
+  All four are `null` for `subject_practice` — nothing about the existing flow changed.
+* The UI surfaces this minimally today (an "Asked by: Name (Role)" badge in the room and on each report
+  card, an optional transition line, and the closing remark once on the report) — no avatar persona-
+  switching yet. A full redesign is Phase 7.
+* `viva_personal`/`viva_situational` stay excluded from subject-practice setup
+  (`test_questions_api.py::test_meta_never_lists_a_subject_that_start_would_reject`, unchanged); board panel
+  is the only way to reach them.
+* `optional_subject` has zero questions in the dataset today (`specs/dataset.md`'s 250-question target is
+  unmet); `select_board_panel_questions` skips an empty slot rather than failing the session.
+
 ## Data model (migration 0004)
 
 `interviews`: `intro_required`, `introduction`, `observations (JSON aggregates)`. `follow_ups`: `overall`, `evaluation (JSON)`,
 `source`, `is_ai_generated`, `model`. Additive and nullable/defaulted, so existing databases upgrade without data loss.
+Migration 0009 (Phase 4b) adds one more additive column, `interviews.session_type` (defaulted to `"subject_practice"`).
 
 ## Known limitations
 

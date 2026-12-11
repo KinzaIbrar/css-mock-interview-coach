@@ -62,6 +62,9 @@ class Settings(BaseSettings):
     # Evaluation rubrics as data (specs/agent.md §5): dimension id/label/description/tip/band descriptors.
     # Read by app/agents/rubric.py - no code change is needed to add or edit a rubric, only this file.
     rubric_path: Path = ROOT_DIR / "data" / "domains" / "css" / "rubric.json"
+    # Board panel (specs/agent.md §3): Chair + 2 members, owned categories/subjects, greeting/transition/
+    # closing templates. Read by app/agents/panel.py - no code change is needed to edit the panel roster.
+    panel_path: Path = ROOT_DIR / "data" / "domains" / "css" / "panel.json"
     retrieval_backend: str = "keyword"  # only 'keyword' exists today; a vector backend can be added later
 
     # RAG supplementary evidence for answer evaluation (internal only; never exposed via the API).
