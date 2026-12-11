@@ -59,6 +59,9 @@ class Settings(BaseSettings):
     # A single JSON file, or a directory of *.json files (default: one file per subject).
     # data/domains/<domain>/questions/ -- "css" is the only domain today (Phase 2: dataset schema v2).
     questions_path: Path = ROOT_DIR / "data" / "domains" / "css" / "questions"
+    # Evaluation rubrics as data (specs/agent.md §5): dimension id/label/description/tip/band descriptors.
+    # Read by app/agents/rubric.py - no code change is needed to add or edit a rubric, only this file.
+    rubric_path: Path = ROOT_DIR / "data" / "domains" / "css" / "rubric.json"
     retrieval_backend: str = "keyword"  # only 'keyword' exists today; a vector backend can be added later
 
     # RAG supplementary evidence for answer evaluation (internal only; never exposed via the API).

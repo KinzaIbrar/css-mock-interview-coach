@@ -21,6 +21,10 @@ REVIEW_STATUSES = ["draft", "reviewed", "verified"]
 REVIEWED_OR_VERIFIED = frozenset({"reviewed", "verified"})
 TIME_SENSITIVE_EXPIRY_DAYS = 183  # ~6 months; a time_sensitive question past this drops back to draft
 
+# The css_subject_v1 rubric's dimension ids, mirrored from data/domains/css/rubric.json for test/script
+# convenience. Production evaluation/report/dashboard code reads dimensions from app.agents.rubric, NOT
+# from this constant (specs/agent.md §5: rubric as data) - tests/test_rubric.py guards this list against
+# drifting from the data file.
 CRITERIA = ["constitutional_understanding", "analytical_depth", "subject_expertise", "policy_awareness"]
 
 DEV_EVAL_NOTICE = (

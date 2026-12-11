@@ -40,6 +40,14 @@ class QuestionResult(BaseModel):
     follow_up_evaluation: FollowUpEvaluation | None = None
 
 
+class DimensionMeta(BaseModel):
+    """Rubric-as-data (specs/agent.md §5): a dimension id's label/description, sourced from
+    data/domains/css/rubric.json, not hardcoded in the frontend."""
+
+    label: str
+    description: str
+
+
 class WeakTopic(BaseModel):
     topic: str
     score: float
@@ -74,6 +82,7 @@ class ReportOut(BaseModel):
     interview: InterviewOut
     overall_score: float
     criteria_scores: dict[str, float]
+    dimension_meta: dict[str, DimensionMeta] = {}
     strengths: list[str]
     weaknesses: list[str]
     missing_info: list[str]

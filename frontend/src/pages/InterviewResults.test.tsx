@@ -17,9 +17,15 @@ const answered = (over: Partial<QuestionResult> = {}): QuestionResult => ({
   missing_info: ['Article 2A'], model_answer: 'Passed by the first Constituent Assembly.', evaluation_source: 'gemini', is_ai_generated: true,
   follow_up_question: null, follow_up_answer: null, follow_up_evaluation: null, ...over,
 })
+const dimensionMeta = {
+  constitutional_understanding: { label: 'Constitutional Understanding', description: 'Understanding and accurate application of constitutional provisions.' },
+  analytical_depth: { label: 'Analytical Depth', description: 'Reasoning, argument development and supporting evidence.' },
+  subject_expertise: { label: 'Subject Expertise', description: 'Subject knowledge, factual accuracy and conceptual understanding.' },
+  policy_awareness: { label: 'Policy Awareness', description: 'Current affairs, legislative developments and government policies.' },
+}
 const report = (over: Partial<Report> = {}): Report => ({
   interview: interviewOut({ status: 'completed', completed_at: '2026-11-07T10:00:00', overall_score: 6.5 }),
-  overall_score: 6.5, criteria_scores: scores, strengths: ['Gives the date'], weaknesses: ['Thin detail'], missing_info: ['Article 2A'],
+  overall_score: 6.5, criteria_scores: scores, dimension_meta: dimensionMeta, strengths: ['Gives the date'], weaknesses: ['Thin detail'], missing_info: ['Article 2A'],
   summary: 'You covered the basics well.', improvements: ['Add an example to every answer'], revision_topics: ['Constitutional History'],
   next_practice: ['Revisit Constitutional History questions in English.'], questions: [answered()],
   evaluation_source: 'gemini', is_ai_generated: true, evaluation_model: 'gemini-3.8-flash',

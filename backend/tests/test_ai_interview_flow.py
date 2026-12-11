@@ -76,7 +76,10 @@ def test_scores_come_from_the_model_per_criterion(client, user_a, ai, db_session
     answer(client, user_a, iid)
     with db_session() as db:
         ev = db.query(Evaluation).one()
-        assert (ev.constitutional_understanding, ev.analytical_depth, ev.subject_expertise, ev.policy_awareness) == (10, 6, 4, 2)
+        assert (
+            ev.scores["constitutional_understanding"], ev.scores["analytical_depth"],
+            ev.scores["subject_expertise"], ev.scores["policy_awareness"],
+        ) == (10, 6, 4, 2)
         assert ev.overall == 5.5 and ev.source == "gemini" and ev.is_ai_generated and ev.model == "fake-model-1"
         assert ev.strengths == ["Covers the main idea clearly"] and ev.missing_info == ["A specific date"]
 

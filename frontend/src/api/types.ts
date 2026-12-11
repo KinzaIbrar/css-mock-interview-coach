@@ -8,9 +8,10 @@ export type InterviewStatus = 'in_progress' | 'completed' | 'abandoned'
 export type EvaluationSource = 'gemini' | 'dev_heuristic' | 'mixed'
 export type FeedbackSource = 'gemini' | 'dev_rules'
 
-/** The 4 CSS-specific evaluation dimensions (each scored 0-10 by the backend). */
-export const CRITERIA = ['constitutional_understanding', 'analytical_depth', 'subject_expertise', 'policy_awareness'] as const
-export type Criterion = (typeof CRITERIA)[number]
+/** A rubric dimension's label/description, sourced from the backend's rubric data (data/domains/css/rubric.json)
+ * via Report.dimension_meta / Dashboard.dimension_meta - never hardcoded here, so a new rubric or a
+ * relabelled dimension needs no frontend change. Keyed by dimension id (e.g. 'constitutional_understanding'). */
+export interface DimensionMeta { label: string; description: string }
 
 export interface User {
   id: number
@@ -209,6 +210,7 @@ export interface Report {
   interview: InterviewOut
   overall_score: number
   criteria_scores: Record<string, number>
+  dimension_meta?: Record<string, DimensionMeta>
   strengths: string[]
   weaknesses: string[]
   missing_info: string[]
@@ -249,7 +251,8 @@ export interface Dashboard {
   recommendations_source: string
   is_ai_generated: boolean
   notice: string
-  /** Average of each of the 4 CSS dimensions (0-10) across completed, scored interviews.
+  /** Average of each evaluation dimension (0-10) across completed, scored interviews.
    *  {} when nothing has been scored under the new rubric yet - never fabricated zeros. */
   dimension_performance: Record<string, number>
+  dimension_meta?: Record<string, DimensionMeta>
 }

@@ -14,11 +14,41 @@
 |---|---|---|---|
 | Question | `question_agent.py` | no | Retrieves candidates (Phase 5 retriever) and picks the interview's questions. |
 | Interview Conductor | `conductor_agent.py` | no (rules) | Builds the conversation context (last 3 questions + scores) and decides whether a follow-up may be asked / accepted. |
-| Answer Evaluation | `evaluation_agent.py` | **Gemini** | Scores relevance, subject knowledge, accuracy, reasoning, structure, clarity (0-10), strengths, weaknesses, missing information, and optionally proposes a follow-up. |
+| Answer Evaluation | `evaluation_agent.py` | **Gemini** | Scores the question's rubric dimensions (0-10; see "Evaluation rubrics as data" below), strengths, weaknesses, missing information, and optionally proposes a follow-up. |
 | Feedback | `feedback_agent.py` | **Gemini** | Personalised summary, improvements and revision topics (restricted to topics actually asked). |
 | Progress Tracking | `progress_agent.py` | no (rules) | Updates the per-subject aggregate and compares with the previous session; output is labelled rule-based. |
 
-Supporting modules: `llm_provider.py` (provider-neutral `LLMProvider` protocol), `gemini_provider.py` (google-genai implementation with the retry/cooldown policy), `runtime.py` (`get_provider()`; returns `None` when no key is configured), `schemas.py` (required JSON shapes), `errors.py`, and `app/prompts/` (prompt text). Swapping providers means implementing `LLMProvider` and returning it from `runtime.get_provider()`.
+Supporting modules: `llm_provider.py` (provider-neutral `LLMProvider` protocol), `gemini_provider.py` (google-genai implementation with the retry/cooldown policy), `runtime.py` (`get_provider()`; returns `None` when no key is configured), `schemas.py` (required JSON shapes), `errors.py`, `rubric.py` (evaluation rubrics as data, below), and `app/prompts/` (prompt text). Swapping providers means implementing `LLMProvider` and returning it from `runtime.get_provider()`.
+
+## Evaluation rubrics as data (Phase 4a upgrade, `specs/agent.md` §5)
+`data/domains/<domain>/rubric.json` (today just `css`) defines every evaluation rubric as data: each
+dimension's id, label (short, for the UI), description (short, for the UI), `prompt_guidance` (longer, folded
+into the evaluator's system prompt), `tip` (shown when that dimension is a candidate's weakest), and
+`heuristic_signal` (which of `app/services/dev_evaluator.py`'s generic signal functions approximates it in dev
+mode). `app/agents/rubric.py` loads and validates the file (`RubricError`, not a silent fallback, if it is
+missing, malformed, or a category maps to zero or more than one rubric) and resolves `rubric_for_category(category)`
+from the question's dataset category.
+
+Today there are two rubrics: `css_subject_v1` (the 4 dimensions every subject-practice interview has always
+used: `constitutional_understanding`, `analytical_depth`, `subject_expertise`, `policy_awareness`) for the
+subject categories (`compulsory_subject`, `governance`, `ir`, `optional_subject`), and `css_viva_v1` (`clarity`,
+`honesty_consistency`, `reasoning`, `awareness`) for `viva_personal`/`viva_situational` — not reachable by any
+interview yet; board panel mode (Phase 4b) is what will route questions to those categories.
+
+Each rubric that is actually sent to Gemini needs a concrete pydantic response schema in `schemas.py`
+(`EvaluationLLMOutput` for `css_subject_v1`, `VivaEvaluationLLMOutput` for `css_viva_v1`) — `evaluation_agent.SCHEMA_BY_RUBRIC`
+maps rubric id to schema class. This is a deliberate choice over generating the schema dynamically per rubric:
+a concrete class keeps Gemini's structured-output enforcement exactly as strict as before (every dimension is
+its own required field, not a free-form `dict[str, float]`), at the cost of needing a matching schema class
+whenever a new rubric is wired to the LLM. `tests/test_rubric.py` guards the two from drifting apart.
+
+Scores are stored on `Evaluation.scores`, a JSON column keyed by dimension id (migration 0008; replaces the 4
+fixed columns migration 0005 added). A row from before migration 0005 (the old 6-criteria rubric) still has
+`scores = NULL` with its original values archived in `legacy_scores`, untouched by 0008 — a dimension a row was
+never actually evaluated against is never fabricated, at either migration. `report_service.py` and
+`dashboard_service.py` compute `criteria_scores` / `dimension_performance` from whichever dimension ids are
+actually present (not a fixed list), and attach `dimension_meta` (label/description per id, from the rubric
+file) so the frontend never hardcodes them either.
 
 ## LangGraph workflow (`graph.py`)
 All agents share one `InterviewState` (user id, interview id, subject, difficulty, current question, previous questions, candidate answers, evaluation results, follow-up count, interview status, final feedback, plus step inputs/outputs). Because an interview is request/response, the workflow runs as two short graphs and the database is the memory between requests:
@@ -32,7 +62,7 @@ Completion step      START -> score -> feedback -> finalise -> progress -> END  
 The conditional edge after `evaluate` routes to `follow_up_decision` only when follow-ups are allowed *and* Gemini proposed one. There are no loops.
 
 ## Data saved
-Existing tables are reused: `answers` (candidate text), `evaluations` (six scores, overall, strengths/weaknesses/missing info, `source`, `is_ai_generated`, `model`), `feedback` (`source`, `is_ai_generated`, `model`), `progress`. Migration `0003` adds the `follow_ups` table (question, reply) and the `model` columns.
+Existing tables are reused: `answers` (candidate text), `evaluations` (`scores` JSON keyed by dimension id - see "Evaluation rubrics as data" above, `overall`, strengths/weaknesses/missing info, `source`, `is_ai_generated`, `model`), `feedback` (`source`, `is_ai_generated`, `model`), `progress`. Migration `0003` adds the `follow_ups` table (question, reply) and the `model` columns.
 
 ## Rate limits and quota (HTTP 429)
 A 429 is **not** treated like a flaky network. Google says which limit was hit and how long to wait (`QuotaFailure.quotaId`, `RetryInfo.retryDelay`), and the provider reads that:

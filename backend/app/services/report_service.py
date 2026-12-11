@@ -4,7 +4,8 @@ from sqlalchemy.orm import Session
 
 from app.agents import coaching_agent
 from app.agents.progress_agent import ProgressAgent
-from app.core.constants import AI_EVAL_NOTICE, CRITERIA, DEV_EVAL_NOTICE, MIXED_EVAL_NOTICE
+from app.agents.rubric import dimension_meta_for_ids, load_rubrics
+from app.core.constants import AI_EVAL_NOTICE, DEV_EVAL_NOTICE, MIXED_EVAL_NOTICE
 from app.models.interview import Interview
 from app.models.question import Question
 from app.models.user import User
@@ -12,14 +13,13 @@ from app.schemas.report import FollowUpEvaluation, QuestionResult, ReportOut
 from app.services import observation_service
 from app.services.common import get_owned_interview, interview_out
 
-TIPS = {
-    "constitutional_understanding": "Study constitutional provisions, legal frameworks, and policy structures; cite them accurately in your answers.",
-    "analytical_depth": "Develop your arguments with supporting evidence; explain causes, consequences, and connections between points.",
-    "subject_expertise": "Build depth in core facts, terminology, and conceptual knowledge; name key concepts, dates, and precedents.",
-    "policy_awareness": "Stay informed on current affairs, government policies, and legislative developments; connect them to your answers.",
-}
-
 WEAK_Q_THRESHOLD = 5.0
+
+
+def _all_tips() -> dict[str, str]:
+    """{dimension_id: tip}, across every rubric in data/domains/css/rubric.json (specs/agent.md §5):
+    the Coaching agent's dev-mode fallback picks the weakest dimensions and names a tip for each."""
+    return {d.id: d.tip for r in load_rubrics().rubrics for d in r.dimensions}
 
 
 def _dedupe(items: list[str], cap: int) -> list[str]:
@@ -35,9 +35,9 @@ def _scores(ev) -> dict[str, float] | None:
     """Per-dimension scores, or None for a legacy evaluation scored before migration 0005
     (it has `legacy_scores` under the old 6-criteria rubric instead) - never fabricate a value
     for a dimension the row was not actually evaluated against."""
-    if ev is None or any(getattr(ev, c) is None for c in CRITERIA):
+    if ev is None or not ev.scores:
         return None
-    return {c: getattr(ev, c) for c in CRITERIA}
+    return dict(ev.scores)
 
 
 def _follow_up_evaluation(fu) -> FollowUpEvaluation | None:
@@ -112,9 +112,17 @@ def dev_feedback_fields(results: list[QuestionResult], subject: str, overall_sco
     total = len(results)
     answered = [r for r in results if not r.skipped]
     scored = [r for r in answered if r.scores is not None]  # excludes legacy (pre-migration 0005) evaluations
-    criteria_avg = {c: (sum(r.scores[c] for r in scored) / total if total and scored else 0.0) for c in CRITERIA}
-    weakest = sorted(CRITERIA, key=lambda c: criteria_avg[c])[:2]
-    improvements = [TIPS[c] for c in weakest]
+    # Average each dimension only over the scored rows that actually carry it: once board-panel
+    # sessions can mix rubrics across questions (specs/agent.md §3), not every scored row has every
+    # dimension, and dividing by a row count that lacks it would fabricate a 0 for that row.
+    dims = sorted({c for r in scored for c in r.scores})
+    criteria_avg = {
+        c: sum(r.scores[c] for r in scored if c in r.scores) / sum(1 for r in scored if c in r.scores)
+        for c in dims
+    }
+    weakest = sorted(dims, key=lambda c: criteria_avg[c])[:2]
+    tips = _all_tips()
+    improvements = [tips[c] for c in weakest if c in tips]
     if len(answered) < total:
         improvements.append("Attempt every question, even briefly; unanswered questions score zero.")
     revision = _dedupe(
@@ -146,8 +154,14 @@ def build_report(db: Session, interview: Interview) -> ReportOut:
     # Legacy evaluations (pre-migration 0005, scored under the old 6-criteria rubric) have no
     # per-dimension scores (r.scores is None) and are excluded here rather than treated as 0.
     scored = [r for r in answered if r.scores is not None]
+    # Whichever dimension ids actually appear (today always the single css_subject_v1 rubric's 4).
+    # Each dimension is averaged only over the scored rows that carry it, not divided by `total`,
+    # so a future board-panel interview mixing rubrics across questions (specs/agent.md §3) never
+    # fabricates a 0 for a question whose rubric didn't include that dimension.
+    dims = sorted({c for r in scored for c in r.scores})
     criteria_scores = {
-        c: round(sum(r.scores[c] for r in scored) / total, 1) if total and scored else 0.0 for c in CRITERIA
+        c: round(sum(r.scores[c] for r in scored if c in r.scores) / sum(1 for r in scored if c in r.scores), 1)
+        for c in dims
     }
     fb = interview.feedback
     next_practice = [f"Revisit {t} questions in {interview.subject}." for t in fb.revision_topics[:3]]
@@ -170,6 +184,7 @@ def build_report(db: Session, interview: Interview) -> ReportOut:
         interview=interview_out(interview),
         overall_score=interview.overall_score or 0.0,
         criteria_scores=criteria_scores,
+        dimension_meta=dimension_meta_for_ids(criteria_scores.keys()),
         strengths=_dedupe([s for r in answered for s in r.strengths], 6),
         weaknesses=_dedupe([w for r in results for w in r.weaknesses], 6),
         missing_info=_dedupe([m for r in answered for m in r.missing_info], 10),

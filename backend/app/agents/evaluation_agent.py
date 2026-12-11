@@ -1,9 +1,9 @@
 """Answer Evaluation Agent.
 
-Uses the LLM to score an answer on the four CSS-specific dimensions. If no provider is configured, or the
-call fails or returns invalid output, it falls back to the clearly labelled development heuristic - it
-never invents an AI result. `overall` is always computed here from the four validated scores, not taken
-from the model.
+Uses the LLM to score an answer on the dimensions of whichever rubric applies to the question's category
+(app.agents.rubric; specs/agent.md §5). If no provider is configured, or the call fails or returns invalid
+output, it falls back to the clearly labelled development heuristic - it never invents an AI result.
+`overall` is always computed here from the validated per-dimension scores, not taken from the model.
 """
 
 import logging
@@ -11,8 +11,8 @@ from dataclasses import dataclass, field
 
 from app.agents import runtime
 from app.agents.errors import LLMError, LLMInvalidOutput
-from app.agents.schemas import EvaluationLLMOutput
-from app.core.constants import CRITERIA
+from app.agents.rubric import Rubric, rubric_for_category
+from app.agents.schemas import EvaluationLLMOutput, VivaEvaluationLLMOutput
 from app.models.question import Question
 from app.prompts import evaluation as prompt
 from app.prompts.common import mask_pii
@@ -22,6 +22,14 @@ from app.services import dev_evaluator
 logger = logging.getLogger("app.agents")
 MAX_ITEMS = 6
 MAX_ITEM_CHARS = 300
+# Each rubric in data/domains/css/rubric.json that is actually sent to Gemini needs a concrete pydantic
+# response schema here (dynamic per-rubric schema generation would lose per-field structured-output
+# enforcement) - field names must match that rubric's dimension ids exactly, which
+# tests/test_rubric.py guards.
+SCHEMA_BY_RUBRIC: dict[str, type] = {
+    "css_subject_v1": EvaluationLLMOutput,
+    "css_viva_v1": VivaEvaluationLLMOutput,
+}
 
 
 @dataclass
@@ -48,7 +56,7 @@ class EvaluationOutcome:
     def columns(self) -> dict:
         """Column values for the Evaluation row."""
         return {
-            **self.scores,
+            "scores": self.scores,
             "overall": self.overall,
             "strengths": self.strengths,
             "weaknesses": self.weaknesses,
@@ -64,8 +72,8 @@ def _clean_list(items: list[str]) -> list[str]:
     return out[:MAX_ITEMS]
 
 
-def _from_llm(out: EvaluationLLMOutput, model: str, citations: list, pii_masked: bool = False) -> EvaluationOutcome:
-    scores = {c: getattr(out, c) for c in CRITERIA}
+def _from_llm(out, model: str, citations: list, rubric: Rubric, pii_masked: bool = False) -> EvaluationOutcome:
+    scores = {c: getattr(out, c) for c in rubric.dimension_ids}
     for name, value in scores.items():
         if not 0 <= value <= 10:
             raise LLMInvalidOutput(f"score for {name} is outside 0-10", "invalid_score")
@@ -98,13 +106,18 @@ class EvaluationAgent:
         reply_only: bool = False,
     ) -> EvaluationOutcome:
         """Evaluate an answer; with `reply_only` evaluate just the follow-up reply (the original answer is context)."""
+        # Resolved once, outside the fallback try/except below: a bad rubric mapping is a configuration
+        # bug (every dataset category is covered by exactly one rubric - tests/test_rubric.py guards
+        # this), not a transient AI failure, so it should fail loudly rather than be swallowed as a
+        # labelled fallback.
+        rubric = rubric_for_category(question.category)
         provider = runtime.get_provider()
         if follow_up and reply_only:
             combined = follow_up[1]  # the heuristic fallback scores the reply itself
         else:
             combined = answer_text if not follow_up else f"{answer_text}\n\n[Follow-up reply] {follow_up[1]}"
         if provider is None:
-            return self._fallback(question, combined, "not_configured")
+            return self._fallback(question, combined, rubric, "not_configured")
         try:
             # Evidence lookup is feature-flagged and self-contained: when RAG_EVIDENCE_ENABLED is False
             # (the default) this returns [] immediately without loading FAISS/the embedding model.
@@ -122,7 +135,7 @@ class EvaluationAgent:
                 masked_follow_up = (fq, masked_fa)
             pii_masked = answer_masked or introduction_masked or follow_up_masked
             out = provider.generate_json(
-                system=prompt.SYSTEM,
+                system=prompt.build_system(rubric),
                 prompt=prompt.build_prompt(
                     subject=question.subject,
                     topic=question.topic,
@@ -139,21 +152,21 @@ class EvaluationAgent:
                     reply_only=reply_only,
                     evidence_block=rag_evidence.format_for_prompt(citations),
                 ),
-                schema=EvaluationLLMOutput,
+                schema=SCHEMA_BY_RUBRIC[rubric.id],
             )
-            return _from_llm(out, provider.model, citations, pii_masked)
+            return _from_llm(out, provider.model, citations, rubric, pii_masked)
         except LLMError as exc:
             logger.warning("Evaluation fell back to dev heuristic: %s", exc.code)
-            return self._fallback(question, combined, exc.code)
+            return self._fallback(question, combined, rubric, exc.code)
         except Exception as exc:  # noqa: BLE001 - an AI-layer bug must never block the interview
             logger.warning("Evaluation fell back to dev heuristic: unexpected %s", type(exc).__name__)
-            return self._fallback(question, combined, "unexpected_error")
+            return self._fallback(question, combined, rubric, "unexpected_error")
 
     @staticmethod
-    def _fallback(question: Question, text: str, reason: str) -> EvaluationOutcome:
-        d = dev_evaluator.evaluate(question, text)
+    def _fallback(question: Question, text: str, rubric: Rubric, reason: str) -> EvaluationOutcome:
+        d = dev_evaluator.evaluate(question, text, rubric)
         return EvaluationOutcome(
-            scores={c: d[c] for c in CRITERIA},
+            scores={c: d[c] for c in rubric.dimension_ids},
             overall=d["overall"],
             strengths=d["strengths"],
             weaknesses=d["weaknesses"],

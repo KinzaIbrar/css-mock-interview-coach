@@ -12,7 +12,7 @@ from app.database.session import Base
 from tests.test_dataset_validation import good
 
 
-HEAD = "0007"  # latest Alembic revision
+HEAD = "0008"  # latest Alembic revision
 
 
 @pytest.fixture()
@@ -176,17 +176,19 @@ def test_0003_downgrade_removes_phase4_schema_and_upgrade_restores_it(url):
 
 # ---- migration 0005 (6 criteria -> 4 CSS-specific dimensions) -----------------------------------
 def test_0005_adds_the_four_dimensions_and_drops_the_old_six(url):
-    run_migrations(url)
+    command.upgrade(_config(url), "0005")
     cols = columns(url, "evaluations")
     assert {"constitutional_understanding", "analytical_depth", "subject_expertise", "policy_awareness"} <= cols
     assert "legacy_scores" in cols
     assert not ({"relevance", "subject_knowledge", "accuracy", "reasoning", "structure", "clarity"} & cols)
+    run_migrations(url)  # and the rest of the chain (0008 in particular) still applies cleanly
     assert version(url) == HEAD
 
 
 def test_0005_archives_old_scores_and_never_fabricates_new_dimension_values(url):
     """A row evaluated under the old 6-criteria rubric (head 0004) keeps its overall score and has its
-    old per-criterion scores archived, but gets NULL - not an invented number - for the new dimensions."""
+    old per-criterion scores archived, but gets NULL - not an invented number - for the new dimensions,
+    all the way through to the current head (0008's rubric-as-data `scores` column included)."""
     command.upgrade(_config(url), "0004")
     ts = "'2024-01-01','2024-01-01'"
     engine = create_engine(url)
@@ -206,22 +208,18 @@ def test_0005_archives_old_scores_and_never_fabricates_new_dimension_values(url)
 
     engine = create_engine(url)
     with engine.connect() as c:
-        row = c.execute(text(
-            "select overall, source, is_ai_generated, model, legacy_scores, "
-            "constitutional_understanding, analytical_depth, subject_expertise, policy_awareness "
-            "from evaluations"
-        )).one()
+        row = c.execute(
+            text("select overall, source, is_ai_generated, model, legacy_scores, scores from evaluations")
+        ).one()
     engine.dispose()
-    # overall/source/is_ai_generated/model (not touched by 0005) are preserved exactly.
+    # overall/source/is_ai_generated/model (not touched by 0005 or 0008) are preserved exactly.
     assert (row.overall, row.source, row.is_ai_generated, row.model) == (6.5, "gemini", 1, "gemini-test")
     # the old scores are archived, not discarded.
     assert json.loads(row.legacy_scores) == {
         "relevance": 7, "subject_knowledge": 6, "accuracy": 5, "reasoning": 8, "structure": 9, "clarity": 4,
     }
-    # the new dimensions are NULL (not scored under this rubric) - never a fabricated number.
-    assert (row.constitutional_understanding, row.analytical_depth, row.subject_expertise, row.policy_awareness) == (
-        None, None, None, None,
-    )
+    # this row was never scored under the 4-dimension (or any later) rubric - never a fabricated value.
+    assert row.scores is None
     assert version(url) == HEAD
 
 
@@ -248,6 +246,85 @@ def test_0005_downgrade_restores_old_columns_from_the_archive(url):
         row = c.execute(text("select relevance, subject_knowledge, accuracy, reasoning, structure, clarity from evaluations")).one()
     engine.dispose()
     assert tuple(row) == (7, 6, 5, 8, 9, 4)  # restored from legacy_scores, not reset to 0
+
+    run_migrations(url)  # and upgrading again works
+    assert version(url) == HEAD
+
+
+# ---- migration 0008 (4 fixed dimension columns -> rubric-as-data `scores` JSON) -----------------
+def test_0008_adds_scores_and_drops_the_four_fixed_dimension_columns(url):
+    run_migrations(url)
+    cols = columns(url, "evaluations")
+    assert "scores" in cols
+    assert not ({"constitutional_understanding", "analytical_depth", "subject_expertise", "policy_awareness"} & cols)
+    assert version(url) == HEAD
+
+
+def test_0008_folds_existing_rows_into_scores_and_never_fabricates_rows_with_no_fixed_columns(url):
+    """A row scored under the 4-fixed-column rubric (head 0007) gets those 4 values folded into the new
+    `scores` JSON column. A row with no fixed-column values at all (e.g. an old 6-criteria row already
+    archived into `legacy_scores` by migration 0005) gets `scores = NULL`, not a fabricated value."""
+    command.upgrade(_config(url), "0007")
+    ts = "'2024-01-01','2024-01-01'"
+    engine = create_engine(url)
+    with engine.begin() as c:
+        c.execute(text(f"insert into users (id,email,full_name,hashed_password,is_active,preferences,created_at,updated_at) values (1,'u@x.com','U','h',1,'{{}}',{ts})"))
+        c.execute(text(f"insert into questions (id,source_id,subject,topic,difficulty,text,reference_answer,keywords,is_sample,created_at,updated_at,evaluation_criteria,tags,explanation) values (1,'new-001','English','G','easy','Q?','A','[]',1,{ts},'[]','[]','')"))
+        c.execute(text(f"insert into interviews (id,user_id,subject,difficulty,num_questions,duration_minutes,mode,status,current_index,question_ids,started_at,overall_score,created_at,updated_at) values (1,1,'English','easy',1,10,'mock','completed',0,'[1]','2024-01-01',6.5,{ts})"))
+        c.execute(text(f"insert into answers (id,interview_id,question_id,order_index,answer_text,created_at,updated_at) values (1,1,1,0,'first answer',{ts})"))
+        c.execute(text(
+            "insert into evaluations (answer_id,constitutional_understanding,analytical_depth,subject_expertise,policy_awareness,"
+            f"overall,strengths,weaknesses,missing_info,source,is_ai_generated,model,created_at,updated_at) "
+            f"values (1,9,8,7,6,7.5,'[]','[]','[]','gemini',1,'gemini-test',{ts})"
+        ))
+        c.execute(text(f"insert into answers (id,interview_id,question_id,order_index,answer_text,created_at,updated_at) values (2,1,1,1,'second answer',{ts})"))
+        c.execute(text(
+            "insert into evaluations (answer_id,legacy_scores,overall,strengths,weaknesses,missing_info,source,is_ai_generated,created_at,updated_at) "
+            f"values (2,'{{}}',5.0,'[]','[]','[]','dev_heuristic',0,{ts})"
+        ))
+    engine.dispose()
+
+    run_migrations(url)
+
+    engine = create_engine(url)
+    with engine.connect() as c:
+        rows = {r.answer_id: r for r in c.execute(text("select answer_id, overall, scores from evaluations")).all()}
+    engine.dispose()
+    assert json.loads(rows[1].scores) == {
+        "constitutional_understanding": 9, "analytical_depth": 8, "subject_expertise": 7, "policy_awareness": 6,
+    }
+    assert rows[2].scores is None  # never fabricated for a row with no fixed-column values
+    assert version(url) == HEAD
+
+
+def test_0008_downgrade_restores_the_four_columns_from_scores(url):
+    run_migrations(url)
+    ts = "'2024-01-01','2024-01-01'"
+    engine = create_engine(url)
+    with engine.begin() as c:
+        c.execute(text(f"insert into users (id,email,full_name,hashed_password,is_active,preferences,created_at,updated_at) values (1,'u@x.com','U','h',1,'{{}}',{ts})"))
+        c.execute(text(f"insert into questions (id,source_id,subject,topic,difficulty,text,reference_answer,keywords,is_sample,created_at,updated_at,evaluation_criteria,tags,explanation) values (1,'new-001','English','G','easy','Q?','A','[]',1,{ts},'[]','[]','')"))
+        c.execute(text(f"insert into interviews (id,user_id,subject,difficulty,num_questions,duration_minutes,mode,status,current_index,question_ids,started_at,overall_score,created_at,updated_at) values (1,1,'English','easy',1,10,'mock','completed',0,'[1]','2024-01-01',6.5,{ts})"))
+        c.execute(text(f"insert into answers (id,interview_id,question_id,order_index,answer_text,created_at,updated_at) values (1,1,1,0,'my answer',{ts})"))
+        c.execute(
+            text(
+                "insert into evaluations (answer_id,scores,overall,strengths,weaknesses,missing_info,source,is_ai_generated,model,created_at,updated_at) "
+                f"values (1,:scores,7.5,'[]','[]','[]','gemini',1,'gemini-test',{ts})"
+            ),
+            {"scores": json.dumps({
+                "constitutional_understanding": 9, "analytical_depth": 8, "subject_expertise": 7, "policy_awareness": 6,
+            })},
+        )
+    engine.dispose()
+
+    command.downgrade(_config(url), "0007")
+    engine = create_engine(url)
+    with engine.connect() as c:
+        row = c.execute(
+            text("select constitutional_understanding, analytical_depth, subject_expertise, policy_awareness from evaluations")
+        ).one()
+    engine.dispose()
+    assert tuple(row) == (9, 8, 7, 6)  # restored from scores, not reset to 0
 
     run_migrations(url)  # and upgrading again works
     assert version(url) == HEAD

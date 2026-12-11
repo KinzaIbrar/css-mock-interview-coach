@@ -1,7 +1,8 @@
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.core.constants import CRITERIA, SUBJECTS
+from app.agents.rubric import dimension_meta_for_ids
+from app.core.constants import SUBJECTS
 from app.models.answer import Answer
 from app.models.evaluation import Evaluation
 from app.models.interview import Interview
@@ -12,19 +13,26 @@ from app.services.common import interview_out
 
 
 def _dimension_performance(db: Session, user: User) -> dict[str, float]:
-    """Average of each of the 4 CSS dimensions across the user's scored, completed-interview
-    answers. `AVG()` ignores NULLs, so legacy (pre-migration-0005) evaluations - which have no
-    per-dimension score - are naturally excluded rather than averaged in as fabricated zeros.
-    Empty dict (not zeros) when nothing has been scored under the new rubric yet."""
-    row = db.execute(
-        select(*(func.avg(getattr(Evaluation, c)) for c in CRITERIA))
+    """Average of each evaluation dimension across the user's scored, completed-interview answers.
+    Legacy (pre-migration-0005) evaluations have `scores` NULL and are naturally excluded rather than
+    averaged in as fabricated zeros. Averaged in Python (not SQL AVG()) because the dimension set is
+    data-driven (specs/agent.md §5) rather than a fixed list of columns - at this app's scale (one
+    user's rows at a time) that is negligible work. {} when nothing has been scored yet."""
+    rows = db.execute(
+        select(Evaluation.scores)
         .join(Answer, Answer.id == Evaluation.answer_id)
         .join(Interview, Interview.id == Answer.interview_id)
-        .where(Interview.user_id == user.id, Interview.status == "completed")
-    ).one()
-    if row[0] is None:
+        .where(Interview.user_id == user.id, Interview.status == "completed", Evaluation.scores.is_not(None))
+    ).scalars().all()
+    if not rows:
         return {}
-    return {c: round(v, 1) for c, v in zip(CRITERIA, row)}
+    totals: dict[str, float] = {}
+    counts: dict[str, int] = {}
+    for scores in rows:
+        for dim, value in scores.items():
+            totals[dim] = totals.get(dim, 0.0) + value
+            counts[dim] = counts.get(dim, 0) + 1
+    return {dim: round(totals[dim] / counts[dim], 1) for dim in totals}
 
 
 def _recommendations(subjects, trend, in_progress: int) -> list[Recommendation]:
@@ -78,6 +86,7 @@ def get_dashboard(db: Session, user: User) -> DashboardOut:
         .order_by(Interview.started_at.desc(), Interview.id.desc())
         .limit(5)
     ).all()
+    dimension_performance = _dimension_performance(db, user)
     return DashboardOut(
         total_interviews=total,
         in_progress_count=in_progress,
@@ -88,5 +97,6 @@ def get_dashboard(db: Session, user: User) -> DashboardOut:
         subject_performance=subjects,
         recent_interviews=[interview_out(i) for i in recent],
         recommendations=_recommendations(subjects, trend, in_progress),
-        dimension_performance=_dimension_performance(db, user),
+        dimension_performance=dimension_performance,
+        dimension_meta=dimension_meta_for_ids(dimension_performance.keys()),
     )

@@ -1,4 +1,97 @@
 {
-  "_placeholder": true,
-  "note": "Built in Phase 4 -- see specs/agent.md §5 (rubric scores move from the 4 fixed evaluation columns to rubric-as-data JSON)."
+  "domain": "css",
+  "rubrics": [
+    {
+      "id": "css_subject_v1",
+      "label": "CSS Subject Evaluation",
+      "applies_to_categories": ["compulsory_subject", "governance", "ir", "optional_subject"],
+      "bands": [
+        {"min": 0, "max": 2, "label": "absent or very poor"},
+        {"min": 3, "max": 4, "label": "weak"},
+        {"min": 5, "max": 6, "label": "adequate"},
+        {"min": 7, "max": 8, "label": "good"},
+        {"min": 9, "max": 10, "label": "excellent"}
+      ],
+      "dimensions": [
+        {
+          "id": "constitutional_understanding",
+          "label": "Constitutional Understanding",
+          "description": "Understanding and accurate application of constitutional provisions, legal frameworks and policy application.",
+          "prompt_guidance": "Accuracy in citing and applying constitutional provisions, legal frameworks, and policy structures. Does the candidate understand the law, regulations, and governance frameworks relevant to the question? Score high when provisions are cited correctly with proper names, articles, or relevant precedents.",
+          "tip": "Study constitutional provisions, legal frameworks, and policy structures; cite them accurately in your answers.",
+          "heuristic_signal": "coverage_with_length_bonus"
+        },
+        {
+          "id": "analytical_depth",
+          "label": "Analytical Depth",
+          "description": "Reasoning, argument development, critical thinking and supporting evidence.",
+          "prompt_guidance": "Quality of reasoning, critical thinking, logical argument development, and supporting evidence. Does the candidate explain causes, effects, and connections between points? Score high for well-structured arguments with clear supporting evidence and depth of analysis.",
+          "tip": "Develop your arguments with supporting evidence; explain causes, consequences, and connections between points.",
+          "heuristic_signal": "reasoning_connectors"
+        },
+        {
+          "id": "subject_expertise",
+          "label": "Subject Expertise",
+          "description": "Subject knowledge, factual accuracy and conceptual understanding.",
+          "prompt_guidance": "Subject knowledge, factual accuracy, relevance, and conceptual understanding. Does the candidate demonstrate strong command of the subject? Are facts and concepts correct? Score high when terminology is precise, examples are relevant, and knowledge spans breadth and depth.",
+          "tip": "Build depth in core facts, terminology, and conceptual knowledge; name key concepts, dates, and precedents.",
+          "heuristic_signal": "coverage_depth"
+        },
+        {
+          "id": "policy_awareness",
+          "label": "Policy Awareness",
+          "description": "Current affairs, legislative developments, government policies and practical implications.",
+          "prompt_guidance": "Awareness of current affairs, government policies, legislative developments, and contemporary issues. Does the candidate connect answers to current context, recent policy changes, or practical implications? Score high when current events or recent policy shifts are cited and connected meaningfully.",
+          "tip": "Stay informed on current affairs, government policies, and legislative developments; connect them to your answers.",
+          "heuristic_signal": "recency_mentions"
+        }
+      ]
+    },
+    {
+      "id": "css_viva_v1",
+      "label": "Board Panel Viva Evaluation",
+      "applies_to_categories": ["viva_personal", "viva_situational"],
+      "bands": [
+        {"min": 0, "max": 2, "label": "absent or very poor"},
+        {"min": 3, "max": 4, "label": "weak"},
+        {"min": 5, "max": 6, "label": "adequate"},
+        {"min": 7, "max": 8, "label": "good"},
+        {"min": 9, "max": 10, "label": "excellent"}
+      ],
+      "dimensions": [
+        {
+          "id": "clarity",
+          "label": "Clarity",
+          "description": "How clearly and concisely the candidate expresses their point.",
+          "prompt_guidance": "Is the answer easy to follow, well-organised and free of rambling or vagueness? Score high for a direct, well-structured response; score low for a meandering or confusing one.",
+          "tip": "Lead with your main point, then support it; keep sentences short and avoid rambling.",
+          "heuristic_signal": "length_quality"
+        },
+        {
+          "id": "honesty_consistency",
+          "label": "Honesty & Consistency",
+          "description": "Whether the answer is candid and consistent with what the candidate has said earlier in the interview.",
+          "prompt_guidance": "Does the candidate answer directly rather than deflecting, and is the answer consistent with earlier context provided? Penalise evasive or contradictory answers; do not penalise an honest admission of a limitation.",
+          "tip": "Answer directly; it is better to honestly acknowledge a limitation than to deflect or contradict yourself.",
+          "heuristic_signal": "baseline_length"
+        },
+        {
+          "id": "reasoning",
+          "label": "Reasoning",
+          "description": "The quality of the justification behind the candidate's position or decision.",
+          "prompt_guidance": "Does the candidate explain the 'why' behind their answer, weighing trade-offs or consequences where relevant? Score high for a clearly reasoned justification; score low for an unsupported assertion.",
+          "tip": "Explain the reasoning behind your position, not just the position itself; mention trade-offs you considered.",
+          "heuristic_signal": "reasoning_connectors"
+        },
+        {
+          "id": "awareness",
+          "label": "Awareness",
+          "description": "Awareness of the practical, ethical or civic context relevant to the situation or question.",
+          "prompt_guidance": "Does the candidate show awareness of the practical realities, ethical considerations or civic responsibilities relevant to the question? Score high when the answer connects to real context; score low for a purely abstract or self-centred answer.",
+          "tip": "Connect your answer to the practical or civic context a CS officer would actually face.",
+          "heuristic_signal": "recency_mentions"
+        }
+      ]
+    }
+  ]
 }
