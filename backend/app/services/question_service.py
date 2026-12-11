@@ -6,7 +6,7 @@ from fastapi import HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.core.constants import QUESTION_DIFFICULTIES, REVIEW_STATUSES, SUBJECTS
+from app.core.constants import QUESTION_DIFFICULTIES, REVIEW_STATUSES, SUBJECT_RESTRICTED_CATEGORIES, SUBJECTS
 from app.models.question import Question
 from app.rag import RetrievalQuery, get_retriever, is_expired, load_dataset
 from app.schemas.question import QuestionMeta, QuestionOut, SubjectMeta, TopicMeta
@@ -88,7 +88,13 @@ def get_question_or_404(db: Session, question_id: int) -> Question:
 
 
 def get_meta(db: Session) -> QuestionMeta:
-    rows = list(db.scalars(select(Question)))
+    """What the subject-driven setup form can offer: only categories `POST /interviews/start` actually
+    accepts a `subject` for (specs/dataset.md §3's `SUBJECT_RESTRICTED_CATEGORIES`). Viva/optional-subject
+    categories use a free-text `subject` that `StartInterviewRequest` always rejects with a 422 -- listing
+    them here would let the setup page offer a choice that can never be submitted. They still exist in the
+    bank and are reachable via `GET /questions`; they're just not offered as a "start by subject" option
+    until a category-driven session type (board panel mode, specs/agent.md) exists."""
+    rows = [r for r in db.scalars(select(Question)) if r.category in SUBJECT_RESTRICTED_CATEGORIES]
     by_subject: dict[str, list[Question]] = defaultdict(list)
     for r in rows:
         by_subject[r.subject].append(r)
