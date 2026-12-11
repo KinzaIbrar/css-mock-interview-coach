@@ -75,7 +75,9 @@ def test_complete_workflow_with_gemini_and_a_follow_up(env, monkeypatch):
         "subject": "Pakistan Affairs", "difficulty": "mixed", "num_questions": 2, "duration_minutes": 20, "mode": "mock"})
     assert s.status_code == 201
     iid = s.json()["interview"]["id"]
-    assert s.json()["question_number"] == 1 and set(s.json()["question"]) == {"id", "subject", "topic", "difficulty", "text"}
+    assert s.json()["question_number"] == 1 and set(s.json()["question"]) == {
+        "id", "subject", "topic", "difficulty", "text", "category", "board_member", "speaker_transition",
+    }
 
     # 5-7. submit an answer -> Gemini evaluation -> follow-up
     a1 = client.post("/api/interviews/answer", headers=h, json={"interview_id": iid, "answer_text": ANSWER})

@@ -49,6 +49,7 @@ class RetrievalQuery:
     topic: str | None = None
     difficulty: str | None = None  # easy | medium | hard (None = any)
     tag: str | None = None
+    category: str | None = None  # viva_personal | viva_situational | compulsory_subject | governance | ir | optional_subject
     exclude_ids: frozenset[int] = field(default_factory=frozenset)
     review_statuses: frozenset[str] | None = None  # None = any; e.g. frozenset({"reviewed", "verified"})
     limit: int | None = 20  # None = no limit
@@ -79,6 +80,8 @@ class KeywordRetriever:
         stmt = select(Question)
         if q.subject:
             stmt = stmt.where(Question.subject == q.subject)
+        if q.category:
+            stmt = stmt.where(Question.category == q.category)
         if q.difficulty:
             stmt = stmt.where(Question.difficulty == q.difficulty)
         if q.review_statuses:

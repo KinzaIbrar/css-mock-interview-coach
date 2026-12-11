@@ -41,6 +41,7 @@ export function QuestionResultCard({ q, referenceNotice, dimensionMeta }: { q: Q
           <span className="mt-1.5 flex flex-wrap items-center gap-2">
             <Badge>{q.topic}</Badge>
             <Badge>{titleCase(q.difficulty)}</Badge>
+            {q.board_member && <Badge tone="accent">Asked by: {q.board_member.name}</Badge>}
             {q.skipped ? <Badge tone="warning" icon={SkipForward}>Skipped · scored 0</Badge> : <EvaluationSourceBadge source={q.evaluation_source} />}
           </span>
         </span>

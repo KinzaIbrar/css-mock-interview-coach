@@ -9,7 +9,8 @@ from app.agents import runtime
 from app.agents.conductor_agent import ConductorAgent
 from app.agents.graph import run_answer_step, run_completion_step
 from app.agents.interviewer_agent import adapt_next, introduction_prompt
-from app.agents.question_agent import QuestionAgent
+from app.agents.panel import CATEGORY_LABELS, load_panel, member_for_category
+from app.agents.question_agent import QuestionAgent, select_board_panel_questions
 from app.core import rate_limit
 from app.core.constants import DEV_EVAL_NOTICE, PRACTICE_DRAFTS_NOTICE, REVIEWED_OR_VERIFIED
 from app.core.logging import hash_user_id
@@ -32,7 +33,7 @@ from app.schemas.interview import (
     StartInterviewResponse,
 )
 from app.schemas.agents import AgentStep
-from app.schemas.question import QuestionPublic
+from app.schemas.question import BoardMemberPublic, QuestionPublic
 from app.schemas.report import ReportOut
 from app.services import report_service
 from app.services.common import get_owned_interview, interview_out
@@ -55,6 +56,40 @@ def _recently_seen_question_ids(db: Session, user: User) -> list[int]:
 
 def _question(db: Session, interview: Interview, index: int) -> Question:
     return db.get(Question, interview.question_ids[index])
+
+
+def _board_member_public(member) -> BoardMemberPublic:
+    return BoardMemberPublic(id=member.id, name=member.name, role=member.role, title=member.title)
+
+
+def _introduction_prompt_for(interview: Interview):
+    """Board panel mode: the Chair's own greeting_template, naming the other members. Subject
+    practice: today's unchanged generic greeting (persona=None)."""
+    if interview.session_type == "board_panel":
+        panel = load_panel()
+        other_members = " and ".join(m.name for m in panel.members)
+        return introduction_prompt(interview.subject, persona=panel.chair, other_members=other_members)
+    return introduction_prompt(interview.subject)
+
+
+def _question_public(db: Session, interview: Interview, idx: int) -> QuestionPublic:
+    """The question a candidate actually sees. Board panel mode (specs/agent.md §3) additionally fills
+    `board_member` (who is asking, derived from the question's own category/subject -- nothing new is
+    stored) and `speaker_transition` (a fixed template line, only when the asker changed since the
+    previous question). Both stay None for subject_practice, unchanged from before this phase."""
+    question = _question(db, interview, idx)
+    q = QuestionPublic.model_validate(question)
+    if interview.session_type != "board_panel":
+        return q
+    member = member_for_category(question.category, question.subject)
+    q.board_member = _board_member_public(member)
+    if idx > 0:
+        prev_question = _question(db, interview, idx - 1)
+        prev_member = member_for_category(prev_question.category, prev_question.subject)
+        if prev_member.id != member.id:
+            label = CATEGORY_LABELS.get(question.category, question.subject)
+            q.speaker_transition = member.transition_template.format(name=member.name, title=member.title, category_label=label)
+    return q
 
 
 def _contains_draft_questions(db: Session, interview: Interview) -> bool:
@@ -181,25 +216,41 @@ def start_interview(db: Session, user: User, req: StartInterviewRequest) -> Star
             headers={"Retry-After": str(int(wait) + 1)},
         )
     mixed = req.difficulty == "mixed"
-    agent = QuestionAgent(db)
-    pool = _resolve_question_pool(agent, req)
-    if len(pool) < req.num_questions:
-        where = f"{req.subject}" + (f" / {req.topic}" if req.topic else "")
-        raise HTTPException(
-            status.HTTP_400_BAD_REQUEST,
-            f"Only {len(pool)} question(s) available for {where} ({req.difficulty}); "
-            f"requested {req.num_questions}. Reduce the number of questions or change the difficulty.",
+    panel = None
+    if req.session_type == "board_panel":
+        panel = load_panel()
+        chosen_questions = select_board_panel_questions(
+            db, panel, req.difficulty, req.num_questions, _recently_seen_question_ids(db, user)
         )
-    chosen_questions = agent.pick(pool, req.num_questions, _recently_seen_question_ids(db, user), mixed)
+        if len(chosen_questions) < req.num_questions:
+            raise HTTPException(
+                status.HTTP_400_BAD_REQUEST,
+                f"Only {len(chosen_questions)} board-panel question(s) available across categories ({req.difficulty}); "
+                f"requested {req.num_questions}. Reduce the number of questions or change the difficulty.",
+            )
+        subject_for_interview = "CSS Board Panel"
+    else:
+        agent = QuestionAgent(db)
+        pool = _resolve_question_pool(agent, req)
+        if len(pool) < req.num_questions:
+            where = f"{req.subject}" + (f" / {req.topic}" if req.topic else "")
+            raise HTTPException(
+                status.HTTP_400_BAD_REQUEST,
+                f"Only {len(pool)} question(s) available for {where} ({req.difficulty}); "
+                f"requested {req.num_questions}. Reduce the number of questions or change the difficulty.",
+            )
+        chosen_questions = agent.pick(pool, req.num_questions, _recently_seen_question_ids(db, user), mixed)
+        subject_for_interview = req.subject
     chosen = [q.id for q in chosen_questions]
     contains_draft_questions = any(q.review_status == "draft" for q in chosen_questions)
     interview = Interview(
         user_id=user.id,
-        subject=req.subject,
+        subject=subject_for_interview,
         difficulty=req.difficulty,
         num_questions=req.num_questions,
         duration_minutes=req.duration_minutes,
         mode=req.mode,
+        session_type=req.session_type,
         status="in_progress",
         current_index=0,
         question_ids=chosen,
@@ -210,11 +261,12 @@ def start_interview(db: Session, user: User, req: StartInterviewRequest) -> Star
     db.refresh(interview)
     rate_limit.record_interview_started(user.id)
     avail = runtime.ai_availability()
+    intro = _introduction_prompt_for(interview) if interview.intro_required else None
     return StartInterviewResponse(
         interview=interview_out(interview),
         introduction_required=interview.intro_required,
-        introduction_prompt=introduction_prompt(interview.subject) if interview.intro_required else None,
-        question=QuestionPublic.model_validate(_question(db, interview, 0)),
+        introduction_prompt=intro,
+        question=_question_public(db, interview, 0),
         question_number=1,
         total_questions=len(chosen),
         contains_draft_questions=contains_draft_questions,
@@ -366,7 +418,7 @@ def next_question(db: Session, user: User, interview_id: int) -> NextResponse:
         finished=False,
         question_number=idx + 2,
         total_questions=total,
-        question=QuestionPublic.model_validate(_question(db, interview, idx + 1)),
+        question=_question_public(db, interview, idx + 1),
     )
 
 
@@ -427,7 +479,7 @@ def get_detail(db: Session, user: User, interview_id: int) -> InterviewDetail:
     total = len(interview.question_ids)
     current = None
     if interview.status == "in_progress":
-        current = QuestionPublic.model_validate(_question(db, interview, interview.current_index))
+        current = _question_public(db, interview, interview.current_index)
     return InterviewDetail(
         interview=interview_out(interview),
         current_question=current,
@@ -437,7 +489,7 @@ def get_detail(db: Session, user: User, interview_id: int) -> InterviewDetail:
         report_available=interview.status == "completed",
         pending_follow_up=_pending_follow_up(interview) if interview.status == "in_progress" else None,
         introduction_pending=_introduction_pending(interview) and interview.status == "in_progress",
-        introduction_prompt=introduction_prompt(interview.subject) if interview.intro_required else None,
+        introduction_prompt=_introduction_prompt_for(interview) if interview.intro_required else None,
         conversation=build_conversation(db, interview),
         main_questions_answered=len(interview.answers),
         contains_draft_questions=_contains_draft_questions(db, interview),
@@ -464,7 +516,7 @@ def build_conversation(db: Session, interview: Interview) -> list[ConversationTu
     """The whole dialogue in order. Main questions are numbered 1..N; follow-ups carry their parent's number."""
     turns: list[ConversationTurn] = []
     if interview.intro_required:
-        prompt = introduction_prompt(interview.subject)
+        prompt = _introduction_prompt_for(interview)
         turns.append(ConversationTurn(role="interviewer", kind="greeting", text=prompt.greeting))
         turns.append(ConversationTurn(role="interviewer", kind="introduction_question", text=prompt.question))
         if interview.introduction is not None:
@@ -475,7 +527,9 @@ def build_conversation(db: Session, interview: Interview) -> list[ConversationTu
     last = interview.current_index if interview.status == "in_progress" else len(interview.question_ids) - 1
     for idx in range(0, min(last, len(interview.question_ids) - 1) + 1):
         n = idx + 1
-        turns.append(ConversationTurn(role="interviewer", kind="question", text=_question(db, interview, idx).text, question_number=n))
+        q = _question(db, interview, idx)
+        asked_by = member_for_category(q.category, q.subject).name if interview.session_type == "board_panel" else None
+        turns.append(ConversationTurn(role="interviewer", kind="question", text=q.text, question_number=n, asked_by=asked_by))
         a = by_index.get(idx)
         if a is None:
             continue

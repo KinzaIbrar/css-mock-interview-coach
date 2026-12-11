@@ -1,32 +1,28 @@
 from datetime import datetime
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
-from app.core.constants import INTERVIEW_DIFFICULTIES, INTERVIEW_MODES, SAMPLE_DATA_NOTICE, SUBJECTS
+from app.core.constants import INTERVIEW_DIFFICULTIES, INTERVIEW_MODES, SAMPLE_DATA_NOTICE, SESSION_TYPES, SUBJECTS
 from app.schemas.agents import AgentStep
 from app.schemas.question import QuestionPublic
 
 
 class StartInterviewRequest(BaseModel):
-    subject: str
+    # Required for session_type="subject_practice"; ignored for "board_panel" (see valid_subject below).
+    subject: str | None = None
     difficulty: str = "mixed"
     num_questions: int = Field(default=5, ge=1, le=20)
     duration_minutes: int = Field(default=30, ge=5, le=120)
     mode: str = "mock"
-    topic: str | None = Field(default=None, max_length=128)  # optional: restrict to one topic
+    topic: str | None = Field(default=None, max_length=128)  # optional: restrict to one topic; subject_practice only
     # Conversational opening: greeting + "Tell me about yourself" before question 1 (off by default = legacy flow)
     with_introduction: bool = False
     # Tri-state (specs/dataset.md §3, Phase 2 plan §6): False = reviewed/verified only (400 if too few);
     # True = always include drafts; None (default) = prefer reviewed/verified, auto-fall-back to drafts
     # only when there isn't enough reviewed content yet for this subject/difficulty.
     practice_drafts: bool | None = None
-
-    @field_validator("subject")
-    @classmethod
-    def valid_subject(cls, v: str) -> str:
-        if v not in SUBJECTS:
-            raise ValueError(f"subject must be one of: {', '.join(SUBJECTS)}")
-        return v
+    # specs/agent.md §3: subject_practice (today's single-subject flow, default) | board_panel.
+    session_type: str = "subject_practice"
 
     @field_validator("difficulty")
     @classmethod
@@ -42,6 +38,20 @@ class StartInterviewRequest(BaseModel):
             raise ValueError(f"mode must be one of: {', '.join(INTERVIEW_MODES)}")
         return v
 
+    @field_validator("session_type")
+    @classmethod
+    def valid_session_type(cls, v: str) -> str:
+        if v not in SESSION_TYPES:
+            raise ValueError(f"session_type must be one of: {', '.join(SESSION_TYPES)}")
+        return v
+
+    @model_validator(mode="after")
+    def subject_required_for_subject_practice(self) -> "StartInterviewRequest":
+        if self.session_type == "subject_practice":
+            if self.subject not in SUBJECTS:
+                raise ValueError(f"subject must be one of: {', '.join(SUBJECTS)}")
+        return self
+
 
 class InterviewOut(BaseModel):
     id: int
@@ -50,6 +60,7 @@ class InterviewOut(BaseModel):
     num_questions: int
     duration_minutes: int
     mode: str
+    session_type: str
     status: str
     current_index: int
     answered_count: int
@@ -177,6 +188,8 @@ class ConversationTurn(BaseModel):
     kind: str  # greeting | introduction_question | introduction | question | answer | follow_up | follow_up_answer
     text: str
     question_number: int | None = None
+    # Board panel mode only (specs/agent.md §3): the board member's display name for a "question" turn.
+    asked_by: str | None = None
 
 
 class InterviewDetail(BaseModel):

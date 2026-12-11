@@ -125,7 +125,11 @@ def test_existing_interview_workflow_with_full_dataset(full_client):
 def test_interview_questions_never_reveal_answers_or_criteria(full_client):
     h = headers(full_client)
     s = start(full_client, h, subject="Current Affairs", n=3)
-    assert set(s["question"]) == {"id", "subject", "topic", "difficulty", "text"}
+    # Board panel mode (specs/agent.md §3) added category/board_member/speaker_transition to
+    # QuestionPublic; none of those are an answer or evaluation criterion.
+    assert set(s["question"]) == {"id", "subject", "topic", "difficulty", "text", "category", "board_member", "speaker_transition"}
+    assert s["question"]["board_member"] is None  # subject_practice: no board panel
+    assert s["question"]["speaker_transition"] is None
 
 
 def test_mixed_interview_ramps_in_difficulty(full_client):

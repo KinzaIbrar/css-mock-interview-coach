@@ -46,6 +46,24 @@ describe('InterviewRoom: basics', () => {
     expect(screen.getByRole('button', { name: /submit answer/i })).toBeDisabled()
   })
 
+  it('board panel: shows who is asking and a transition line when the speaker changes', async () => {
+    m.getInterview.mockResolvedValue(detail({
+      current_question: question({
+        category: 'ir', board_member: { id: 'member_a', name: 'Mr. Imran Qazi', role: 'Member', title: 'Board Member' },
+        speaker_transition: 'Thank you. I will now hand over to Mr. Imran Qazi (Board Member), who will ask you about International Relations.',
+      }),
+    }))
+    await open()
+    expect(screen.getByText('Asked by: Mr. Imran Qazi (Member)')).toBeInTheDocument()
+    expect(screen.getByTestId('speaker-transition')).toHaveTextContent('I will now hand over to Mr. Imran Qazi')
+  })
+
+  it('subject practice: no board-member badge or transition line', async () => {
+    await open()
+    expect(screen.queryByText(/Asked by:/)).not.toBeInTheDocument()
+    expect(screen.queryByTestId('speaker-transition')).not.toBeInTheDocument()
+  })
+
   it('counts characters and enables submit only for non-blank text', async () => {
     await open()
     await userEvent.type(answerBox(), '   ')

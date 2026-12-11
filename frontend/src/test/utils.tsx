@@ -26,12 +26,13 @@ export function renderApp(ui: ReactElement, { route = '/', path = '*' }: { route
 }
 
 export const interviewOut = (over: Partial<InterviewOut> = {}): InterviewOut => ({
-  id: 1, subject: 'English', difficulty: 'mixed', num_questions: 3, duration_minutes: 30, mode: 'mock', status: 'in_progress',
+  id: 1, subject: 'English', difficulty: 'mixed', num_questions: 3, duration_minutes: 30, mode: 'mock', session_type: 'subject_practice', status: 'in_progress',
   current_index: 0, answered_count: 0, started_at: new Date().toISOString().replace('Z', ''), completed_at: null, overall_score: null, ...over,
 })
 
 export const question = (over: Partial<QuestionPublic> = {}): QuestionPublic => ({
-  id: 10, subject: 'English', topic: 'Grammar', difficulty: 'easy', text: 'What are the parts of speech?', ...over,
+  id: 10, subject: 'English', topic: 'Grammar', difficulty: 'easy', text: 'What are the parts of speech?',
+  category: 'compulsory_subject', board_member: null, speaker_transition: null, ...over,
 })
 
 export const detail = (over: Partial<InterviewDetail> = {}): InterviewDetail => ({

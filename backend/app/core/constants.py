@@ -11,6 +11,10 @@ SUBJECTS = [
 QUESTION_DIFFICULTIES = ["easy", "medium", "hard"]
 INTERVIEW_DIFFICULTIES = QUESTION_DIFFICULTIES + ["mixed"]
 INTERVIEW_MODES = ["mock", "practice"]
+# specs/agent.md §3: how an interview's questions are chosen. "subject_practice" is today's unchanged
+# single-subject flow; "board_panel" mixes viva + subject categories, routed to board members by
+# category (app.agents.panel). Unrelated to INTERVIEW_MODES above (mock/practice), which stays as-is.
+SESSION_TYPES = ["subject_practice", "board_panel"]
 
 # Dataset schema v2 (specs/dataset.md §3)
 DOMAINS = ["css"]

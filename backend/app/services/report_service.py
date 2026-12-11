@@ -3,12 +3,14 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.agents import coaching_agent
+from app.agents.panel import load_panel, member_for_category
 from app.agents.progress_agent import ProgressAgent
 from app.agents.rubric import dimension_meta_for_ids, load_rubrics
 from app.core.constants import AI_EVAL_NOTICE, DEV_EVAL_NOTICE, MIXED_EVAL_NOTICE
 from app.models.interview import Interview
 from app.models.question import Question
 from app.models.user import User
+from app.schemas.question import BoardMemberPublic
 from app.schemas.report import FollowUpEvaluation, QuestionResult, ReportOut
 from app.services import observation_service
 from app.services.common import get_owned_interview, interview_out
@@ -59,12 +61,17 @@ def _follow_up_evaluation(fu) -> FollowUpEvaluation | None:
 def question_results(db: Session, interview: Interview) -> list[QuestionResult]:
     questions = {q.id: q for q in db.scalars(select(Question).where(Question.id.in_(interview.question_ids)))}
     by_index = {a.order_index: a for a in interview.answers}
+    board_panel = interview.session_type == "board_panel"
     results: list[QuestionResult] = []
     for idx, qid in enumerate(interview.question_ids):
         q = questions[qid]
         a = by_index.get(idx)
         ev = a.evaluation if a else None
         fu = a.follow_up if a else None
+        board_member = None
+        if board_panel:
+            m = member_for_category(q.category, q.subject)
+            board_member = BoardMemberPublic(id=m.id, name=m.name, role=m.role, title=m.title)
         results.append(
             QuestionResult(
                 order_index=idx,
@@ -72,6 +79,8 @@ def question_results(db: Session, interview: Interview) -> list[QuestionResult]:
                 question=q.text,
                 topic=q.topic,
                 difficulty=q.difficulty,
+                category=q.category,
+                board_member=board_member,
                 skipped=a is None,
                 answer_text=a.answer_text if a else None,
                 scores=_scores(ev),
@@ -180,6 +189,10 @@ def build_report(db: Session, interview: Interview) -> ReportOut:
         notice = MIXED_EVAL_NOTICE.format(model=model or "Gemini")
     else:
         notice = DEV_EVAL_NOTICE
+    closing_remark = None
+    if interview.session_type == "board_panel":
+        chair = load_panel().chair
+        closing_remark = chair.closing_template.format(name=chair.name, title=chair.title)
     return ReportOut(
         interview=interview_out(interview),
         overall_score=interview.overall_score or 0.0,
@@ -204,6 +217,7 @@ def build_report(db: Session, interview: Interview) -> ReportOut:
         follow_up_average=(round(sum(r.follow_up_evaluation.overall for r in fus) / len(fus), 1) if fus else None),
         coaching=coaching_agent.build(db, results, interview.subject),
         observations=observation_service.build_report(interview.observations),
+        closing_remark=closing_remark,
     )
 
 

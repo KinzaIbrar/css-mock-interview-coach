@@ -5,11 +5,11 @@ import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import type { z } from 'zod'
 import { PlayCircle } from 'lucide-react'
-import { getQuestionMeta, listQuestions } from '@/api/content'
+import { getPanelOverview, getQuestionMeta, listQuestions } from '@/api/content'
 import { toApiError } from '@/api/client'
 import { getHealth } from '@/api/auth'
 import { startInterview } from '@/api/interviews'
-import type { InterviewDifficulty, InterviewMode } from '@/api/types'
+import type { InterviewDifficulty, InterviewMode, SessionType } from '@/api/types'
 import { Button } from '@/components/ui/Button'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
 import { Alert, ErrorState, Skeleton } from '@/components/ui/Feedback'
@@ -29,6 +29,10 @@ const DIFFICULTIES: Array<{ value: InterviewDifficulty; label: string; help: str
 const MODES: Array<{ value: InterviewMode; label: string; help: string }> = [
   { value: 'mock', label: 'Mock interview', help: 'Treat it like the real thing' },
   { value: 'practice', label: 'Practice', help: 'Relaxed, learn as you go' },
+]
+const SESSION_TYPES: Array<{ value: SessionType; label: string; help: string }> = [
+  { value: 'subject_practice', label: 'Subject practice', help: 'One subject, your choice' },
+  { value: 'board_panel', label: 'Board panel', help: 'Chair + 2 members, mixed categories' },
 ]
 
 type Values = z.infer<typeof setupSchema>
@@ -73,22 +77,31 @@ export default function InterviewSetup() {
 
   const { register, handleSubmit, control, setValue, setError, formState: { errors } } = useForm<Values>({
     resolver: zodResolver(setupSchema),
-    defaultValues: { subject: searchParams.get('subject') ?? '', topic: '', difficulty: 'mixed', num_questions: 5, duration_minutes: 30, mode: 'mock' },
+    defaultValues: {
+      session_type: 'subject_practice', subject: searchParams.get('subject') ?? '', topic: '',
+      difficulty: 'mixed', num_questions: 5, duration_minutes: 30, mode: 'mock',
+    },
   })
-  const [subjectName, topic, difficulty, mode, numQuestions] = useWatch({ control, name: ['subject', 'topic', 'difficulty', 'mode', 'num_questions'] })
+  const [sessionType, subjectName, topic, difficulty, mode, numQuestions] = useWatch({
+    control, name: ['session_type', 'subject', 'topic', 'difficulty', 'mode', 'num_questions'],
+  })
+  const isBoardPanel = sessionType === 'board_panel'
 
   const subject = useMemo(() => meta.data?.subjects.find((s) => s.subject === subjectName), [meta.data, subjectName])
 
+  const panel = useQuery({ queryKey: ['panel-overview'], queryFn: getPanelOverview, enabled: isBoardPanel, staleTime: 5 * 60_000 })
+
   // The metadata has no topic x difficulty split, so for that combination ask the server for the exact count (it uses the
   // same filters as "start"), instead of letting the user submit a request that is certain to be refused.
-  const needsExactCount = Boolean(subjectName && topic && difficulty !== 'mixed')
+  // Board panel composes its own multi-category session server-side; this per-subject guard doesn't apply to it.
+  const needsExactCount = !isBoardPanel && Boolean(subjectName && topic && difficulty !== 'mixed')
   const exact = useQuery({
     queryKey: ['question-count', subjectName, topic, difficulty],
     queryFn: () => listQuestions({ subject: subjectName, topic, difficulty, limit: 1 }).then((r) => r.total),
     enabled: needsExactCount,
     staleTime: 5 * 60_000,
   })
-  const available = needsExactCount ? (exact.data ?? null) : availableQuestions(subject, topic, difficulty)
+  const available = isBoardPanel ? null : needsExactCount ? (exact.data ?? null) : availableQuestions(subject, topic, difficulty)
   const checkingCount = needsExactCount && exact.isPending
 
   // A refused request must be seen: on small screens the Start button is far below the top of the form.
@@ -124,7 +137,9 @@ export default function InterviewSetup() {
       return
     }
     start.mutate(
-      { subject: v.subject, difficulty: v.difficulty, num_questions: v.num_questions, duration_minutes: v.duration_minutes, mode: v.mode, topic: v.topic || null, with_introduction: true },
+      v.session_type === 'board_panel'
+        ? { session_type: 'board_panel', difficulty: v.difficulty, num_questions: v.num_questions, duration_minutes: v.duration_minutes, mode: v.mode, with_introduction: true }
+        : { session_type: 'subject_practice', subject: v.subject, difficulty: v.difficulty, num_questions: v.num_questions, duration_minutes: v.duration_minutes, mode: v.mode, topic: v.topic || null, with_introduction: true },
       {
         onError: (e) => setServerError(toApiError(e).message),
       },
@@ -147,21 +162,49 @@ export default function InterviewSetup() {
           <CardBody>
             <form onSubmit={onSubmit} noValidate className="space-y-6">
 
-              <div className="grid gap-5 sm:grid-cols-2">
-                <SelectField
-                  label="Subject"
-                  error={errors.subject?.message}
-                  {...register('subject', { onChange: () => setValue('topic', '') })}
-                >
-                  <option value="">Select a subject…</option>
-                  {meta.data.subjects.map((s) => <option key={s.subject} value={s.subject}>{s.subject} ({s.count})</option>)}
-                </SelectField>
+              <RadioCards
+                legend="Interview format"
+                name="session_type"
+                value={sessionType}
+                onChange={(v) => setValue('session_type', v, { shouldValidate: true })}
+                options={SESSION_TYPES}
+              />
 
-                <SelectField label="Topic (optional)" disabled={!subject} hint={subject ? 'Narrow the interview to one topic.' : 'Choose a subject first.'} {...register('topic')}>
-                  <option value="">Any topic</option>
-                  {subject?.topics.map((t) => <option key={t.topic} value={t.topic}>{t.topic} ({t.count})</option>)}
-                </SelectField>
-              </div>
+              {isBoardPanel ? (
+                <div className="space-y-2">
+                  {panel.isPending && <Skeleton className="h-24" />}
+                  {panel.error && <Alert tone="danger" live="off">{toApiError(panel.error).message}</Alert>}
+                  {panel.data && (
+                    <div className="rounded-control border border-line-strong bg-surface-2 p-3.5 space-y-2.5">
+                      <p className="text-sm font-semibold text-ink">Board composition</p>
+                      {[panel.data.chair, ...panel.data.members].map((m) => (
+                        <div key={m.id} className="text-sm">
+                          <span className="font-medium text-ink">{m.name}</span>
+                          <span className="text-muted"> — {m.role}: {[...m.categories.filter((c) => c !== 'compulsory_subject'), ...m.subjects].join(', ')}</span>
+                          <span className="text-muted"> ({m.available_questions} available)</span>
+                        </div>
+                      ))}
+                      <p className="text-xs text-muted">{panel.data.notice}</p>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <SelectField
+                    label="Subject"
+                    error={errors.subject?.message}
+                    {...register('subject', { onChange: () => setValue('topic', '') })}
+                  >
+                    <option value="">Select a subject…</option>
+                    {meta.data.subjects.map((s) => <option key={s.subject} value={s.subject}>{s.subject} ({s.count})</option>)}
+                  </SelectField>
+
+                  <SelectField label="Topic (optional)" disabled={!subject} hint={subject ? 'Narrow the interview to one topic.' : 'Choose a subject first.'} {...register('topic')}>
+                    <option value="">Any topic</option>
+                    {subject?.topics.map((t) => <option key={t.topic} value={t.topic}>{t.topic} ({t.count})</option>)}
+                  </SelectField>
+                </div>
+              )}
 
               <RadioCards legend="Difficulty" name="difficulty" value={difficulty} onChange={(v) => setValue('difficulty', v, { shouldValidate: true })} options={DIFFICULTIES} />
 
@@ -203,7 +246,9 @@ export default function InterviewSetup() {
 
               <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-xs text-muted">
-                  {subjectName ? `${numQuestions || 0} × ${titleCase(difficulty)} · ${subjectName}` : 'Select a subject to continue'}
+                  {isBoardPanel
+                    ? `${numQuestions || 0} × ${titleCase(difficulty)} · Board panel`
+                    : subjectName ? `${numQuestions || 0} × ${titleCase(difficulty)} · ${subjectName}` : 'Select a subject to continue'}
                 </p>
                 <Button type="submit" size="lg" loading={start.isPending} icon={<PlayCircle className="size-5" aria-hidden />}>
                   {start.isPending ? 'Preparing your interview' : 'Start interview'}

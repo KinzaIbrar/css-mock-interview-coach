@@ -32,8 +32,9 @@ from the question's dataset category.
 Today there are two rubrics: `css_subject_v1` (the 4 dimensions every subject-practice interview has always
 used: `constitutional_understanding`, `analytical_depth`, `subject_expertise`, `policy_awareness`) for the
 subject categories (`compulsory_subject`, `governance`, `ir`, `optional_subject`), and `css_viva_v1` (`clarity`,
-`honesty_consistency`, `reasoning`, `awareness`) for `viva_personal`/`viva_situational` — not reachable by any
-interview yet; board panel mode (Phase 4b) is what will route questions to those categories.
+`honesty_consistency`, `reasoning`, `awareness`) for `viva_personal`/`viva_situational` — reachable only through
+board panel mode (Phase 4b, below); subject-practice setup still never offers them (`test_questions_api.py::
+test_meta_never_lists_a_subject_that_start_would_reject`).
 
 Each rubric that is actually sent to Gemini needs a concrete pydantic response schema in `schemas.py`
 (`EvaluationLLMOutput` for `css_subject_v1`, `VivaEvaluationLLMOutput` for `css_viva_v1`) — `evaluation_agent.SCHEMA_BY_RUBRIC`
@@ -60,6 +61,36 @@ Follow-up reply      same graph, re-evaluating answer + follow-up together, foll
 Completion step      START -> score -> feedback -> finalise -> progress -> END      then the report is built
 ```
 The conditional edge after `evaluate` routes to `follow_up_decision` only when follow-ups are allowed *and* Gemini proposed one. There are no loops.
+
+## Board panel mode (Phase 4b, `specs/agent.md` §3)
+A second interview `session_type` alongside today's unchanged `subject_practice`: `"board_panel"`. The board
+(Chair + 2 members) is data, `data/domains/css/panel.json`, loaded and validated by `app/agents/panel.py`
+(`PanelError`, never a silent fallback, if a category or `SUBJECTS` value is owned by zero or more than one
+member — mirrors `rubric.py`). Each member `owns` a slice of `CATEGORIES`, and for `compulsory_subject` (the
+one category with a further subject axis) a slice of `SUBJECTS`:
+- **Chair** — `viva_personal`, `viva_situational` (scored `css_viva_v1`).
+- **Member A** — `ir` + compulsory subjects "Pakistan Affairs", "Current Affairs", "English".
+- **Member B** — `governance`, `optional_subject` + compulsory subjects "Islamic Studies", "General Knowledge".
+
+`select_board_panel_questions` (`app/agents/question_agent.py`) composes the session by a pure round-robin
+over `[Member A, Member B, Chair]`, each turn pulling from that participant's next owned category/subject via
+the retriever (`RetrievalQuery.category`, new in this phase) — an empty slot (today only `optional_subject`
+has zero questions) is skipped, not fatal. **No LLM call is involved in question selection, routing, greeting,
+inter-speaker transitions or the closing remark** — all four are either retrieval/rules or fixed templates
+from `panel.json` (`greeting_template`, `transition_template`, `closing_template`), filled with `str.format`.
+Who asked a question is never stored separately: it is derived at read time from the question's own
+`category`/`subject` via `member_for_category`, so `Interview` only grows one new column, `session_type`
+(migration 0009; additive, defaulted to `"subject_practice"`).
+
+**Call budget is identical to subject_practice**: 1 evaluation call per main answer (whichever rubric the
+question's category resolves to) and 1 feedback call per completed interview — proven by
+`tests/test_call_budget.py`, which runs a 5-question interview of each session type against the same
+`FakeProvider` and asserts `len(fake.calls) == 6` in both cases.
+
+UI is intentionally minimal (full redesign is Phase 7): the question response carries `category`,
+`board_member` (id/name/role/title) and an optional `speaker_transition` line; the report's per-question
+results carry `category`/`board_member` too, plus a top-level `closing_remark`. All four are `null` for
+subject_practice, unchanged from before this phase.
 
 ## Data saved
 Existing tables are reused: `answers` (candidate text), `evaluations` (`scores` JSON keyed by dimension id - see "Evaluation rubrics as data" above, `overall`, strengths/weaknesses/missing info, `source`, `is_ai_generated`, `model`), `feedback` (`source`, `is_ai_generated`, `model`), `progress`. Migration `0003` adds the `follow_ups` table (question, reply) and the `model` columns.

@@ -130,7 +130,7 @@ describe('InterviewSetup', () => {
   })
 
   it('starts the interview with the chosen settings and opens the room', async () => {
-    iv.startInterview.mockResolvedValue({ interview: interviewOut({ id: 42 }), question: { id: 1, subject: 'English', topic: 'Grammar', difficulty: 'easy', text: 'Q?' }, question_number: 1, total_questions: 3, notice: '', introduction_required: false, introduction_prompt: null, contains_draft_questions: false, practice_drafts_notice: null, ai_availability: null })
+    iv.startInterview.mockResolvedValue({ interview: interviewOut({ id: 42 }), question: { id: 1, subject: 'English', topic: 'Grammar', difficulty: 'easy', text: 'Q?', category: 'compulsory_subject', board_member: null, speaker_transition: null }, question_number: 1, total_questions: 3, notice: '', introduction_required: false, introduction_prompt: null, contains_draft_questions: false, practice_drafts_notice: null, ai_availability: null })
     await open()
     await userEvent.selectOptions(screen.getByLabelText('Subject'), 'English')
     await userEvent.selectOptions(screen.getByLabelText('Topic (optional)'), 'Grammar')
@@ -139,7 +139,7 @@ describe('InterviewSetup', () => {
     await userEvent.clear(n); await userEvent.type(n, '3')
     await userEvent.click(screen.getByRole('button', { name: /start interview/i }))
     await waitFor(() => expect(iv.startInterview).toHaveBeenCalledTimes(1))
-    expect(iv.startInterview.mock.calls[0][0]).toEqual({ subject: 'English', difficulty: 'mixed', num_questions: 3, duration_minutes: 30, mode: 'practice', topic: 'Grammar', with_introduction: true })
+    expect(iv.startInterview.mock.calls[0][0]).toEqual({ session_type: 'subject_practice', subject: 'English', difficulty: 'mixed', num_questions: 3, duration_minutes: 30, mode: 'practice', topic: 'Grammar', with_introduction: true })
     await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/interviews/42'))
   })
 
@@ -162,6 +162,32 @@ describe('InterviewSetup', () => {
     renderApp(<InterviewSetup />)
     await userEvent.click(await screen.findByRole('button', { name: 'Try again' }))
     expect(await screen.findByText('Interview settings')).toBeInTheDocument()
+  })
+
+  it('board panel: hides subject/topic, shows the board composition, and starts without a subject', async () => {
+    c.getPanelOverview.mockResolvedValue({
+      chair: { id: 'chair', name: 'Dr. Saima Qureshi', role: 'Chair', title: 'Chairperson', categories: ['viva_personal', 'viva_situational'], subjects: [], available_questions: 60 },
+      members: [
+        { id: 'member_a', name: 'Mr. Imran Qazi', role: 'Member', title: 'Board Member', categories: ['ir'], subjects: ['Pakistan Affairs', 'Current Affairs', 'English'], available_questions: 80 },
+        { id: 'member_b', name: 'Ms. Nadia Farooq', role: 'Member', title: 'Board Member', categories: ['governance', 'optional_subject'], subjects: ['Islamic Studies', 'General Knowledge'], available_questions: 60 },
+      ],
+      notice: 'This session includes unverified sample questions.',
+    })
+    iv.startInterview.mockResolvedValue({
+      interview: interviewOut({ id: 7, session_type: 'board_panel', subject: 'CSS Board Panel' }),
+      question: { id: 1, subject: 'Viva voce — personal', topic: 'Background', difficulty: 'easy', text: 'Q?', category: 'viva_personal', board_member: { id: 'chair', name: 'Dr. Saima Qureshi', role: 'Chair', title: 'Chairperson' }, speaker_transition: null },
+      question_number: 1, total_questions: 5, notice: '', introduction_required: false, introduction_prompt: null,
+      contains_draft_questions: true, practice_drafts_notice: null, ai_availability: null,
+    })
+    await open()
+    await userEvent.click(screen.getByText('Board panel'))
+    expect(screen.queryByLabelText('Subject')).not.toBeInTheDocument()
+    expect(await screen.findByText('Dr. Saima Qureshi')).toBeInTheDocument()
+    expect(screen.getByText('Mr. Imran Qazi')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: /start interview/i }))
+    await waitFor(() => expect(iv.startInterview).toHaveBeenCalledTimes(1))
+    expect(iv.startInterview.mock.calls[0][0]).toEqual({ session_type: 'board_panel', difficulty: 'mixed', num_questions: 5, duration_minutes: 30, mode: 'mock', with_introduction: true })
+    await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/interviews/7'))
   })
 })
 

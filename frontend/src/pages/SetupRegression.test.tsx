@@ -25,7 +25,7 @@ const meta: QuestionMeta = {
 }
 const listOf = (total: number): QuestionList => ({ items: [], total, limit: 1, offset: 0, notice: '' })
 
-const started = () => ({ interview: interviewOut({ id: 9 }), question: { id: 1, subject: 'English', topic: 'Grammar', difficulty: 'hard', text: 'Q?' }, question_number: 1, total_questions: 1, notice: '', introduction_required: false, introduction_prompt: null, contains_draft_questions: false, practice_drafts_notice: null, ai_availability: null })
+const started = () => ({ interview: interviewOut({ id: 9 }), question: { id: 1, subject: 'English', topic: 'Grammar', difficulty: 'hard', text: 'Q?', category: 'compulsory_subject', board_member: null, speaker_transition: null }, question_number: 1, total_questions: 1, notice: '', introduction_required: false, introduction_prompt: null, contains_draft_questions: false, practice_drafts_notice: null, ai_availability: null })
 
 beforeEach(() => {
   vi.resetAllMocks()

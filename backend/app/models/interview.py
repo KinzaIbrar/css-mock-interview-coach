@@ -17,6 +17,9 @@ class Interview(Base, TimestampMixin):
     num_questions: Mapped[int] = mapped_column(Integer)
     duration_minutes: Mapped[int] = mapped_column(Integer)
     mode: Mapped[str] = mapped_column(String(16), default="mock")  # mock | practice
+    # specs/agent.md §3: subject_practice (today's single-subject flow) | board_panel (Chair + 2
+    # members, category-routed). Unrelated to `mode` above.
+    session_type: Mapped[str] = mapped_column(String(16), default="subject_practice", server_default="subject_practice")
     status: Mapped[str] = mapped_column(String(16), default="in_progress", index=True)  # in_progress | completed
     current_index: Mapped[int] = mapped_column(Integer, default=0)
     question_ids: Mapped[list] = mapped_column(JSON, default=list)

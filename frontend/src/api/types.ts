@@ -3,6 +3,9 @@
 export type Difficulty = 'easy' | 'medium' | 'hard'
 export type InterviewDifficulty = Difficulty | 'mixed'
 export type InterviewMode = 'mock' | 'practice'
+/** subject_practice: today's single-subject flow. board_panel: Chair + 2 members, category-routed
+ * (specs/agent.md §3). Unrelated to InterviewMode above. */
+export type SessionType = 'subject_practice' | 'board_panel'
 export type InterviewStatus = 'in_progress' | 'completed' | 'abandoned'
 /** Where an evaluation came from. The backend sends a string; these are the values it uses. */
 export type EvaluationSource = 'gemini' | 'dev_heuristic' | 'mixed'
@@ -41,8 +44,29 @@ export interface AiAvailability { available: boolean; reason: string | null; ret
 /** `ai_mode` says whether a key is configured; `ai_availability` says whether Gemini can be used right now. */
 export interface Health { status: string; environment: string; ai_mode: string; ai_availability: AiAvailability | null }
 
-export interface QuestionPublic { id: number; subject: string; topic: string; difficulty: string; text: string }
-export interface QuestionOut extends QuestionPublic {
+/** Board panel mode only (specs/agent.md §3): who is asking this question. */
+export interface BoardMemberPublic { id: string; name: string; role: string; title: string }
+
+export interface QuestionPublic {
+  id: number
+  subject: string
+  topic: string
+  difficulty: string
+  text: string
+  category: string
+  /** Board panel mode only; null for subject_practice. */
+  board_member: BoardMemberPublic | null
+  /** A fixed template line shown when the asking member changed since the previous question. */
+  speaker_transition: string | null
+}
+/** The question-bank view (GET /questions, /questions/{id}) -- a different backend schema from
+ * QuestionPublic; it never carries category/board_member (board panel mode doesn't apply here). */
+export interface QuestionOut {
+  id: number
+  subject: string
+  topic: string
+  difficulty: string
+  text: string
   reference_answer: string
   keywords: string[]
   evaluation_criteria: string[]
@@ -67,6 +91,7 @@ export interface InterviewOut {
   num_questions: number
   duration_minutes: number
   mode: string
+  session_type: SessionType
   status: InterviewStatus
   current_index: number
   answered_count: number
@@ -75,7 +100,8 @@ export interface InterviewOut {
   overall_score: number | null
 }
 export interface StartInterviewRequest {
-  subject: string
+  /** Required for session_type="subject_practice"; omitted/ignored for "board_panel". */
+  subject?: string | null
   difficulty: InterviewDifficulty
   num_questions: number
   duration_minutes: number
@@ -83,6 +109,8 @@ export interface StartInterviewRequest {
   topic?: string | null
   /** Conversational opening: greeting + "Tell me about yourself" before question 1. */
   with_introduction?: boolean
+  /** subject_practice (default, today's single-subject flow) | board_panel. */
+  session_type?: SessionType
 }
 export interface IntroductionPrompt { greeting: string; question: string }
 export interface StartInterviewResponse {
@@ -157,7 +185,14 @@ export interface AgentInfo {
   available: boolean; unavailable_reason: string | null
 }
 export type TurnKind = 'greeting' | 'introduction_question' | 'introduction' | 'question' | 'answer' | 'follow_up' | 'follow_up_answer'
-export interface ConversationTurn { role: 'interviewer' | 'candidate'; kind: TurnKind; text: string; question_number: number | null }
+export interface ConversationTurn {
+  role: 'interviewer' | 'candidate'
+  kind: TurnKind
+  text: string
+  question_number: number | null
+  /** Board panel mode only: the board member's display name for a "question" turn. */
+  asked_by: string | null
+}
 
 /** Aggregate numbers computed in the browser. Raw video, frames and landmarks are never sent. */
 export interface CameraAggregates {
@@ -192,6 +227,9 @@ export interface QuestionResult {
   question: string
   topic: string
   difficulty: string
+  category: string
+  /** Board panel mode only; null for subject_practice. */
+  board_member: BoardMemberPublic | null
   skipped: boolean
   answer_text: string | null
   scores: Record<string, number> | null
@@ -231,6 +269,26 @@ export interface Report {
   follow_up_average: number | null
   coaching: Coaching | null
   observations: NonVerbalReport | null
+  /** Board panel mode only (specs/agent.md §3): the Chair's fixed closing line, shown once. Template
+   * text, not AI-generated. Null for subject_practice. */
+  closing_remark: string | null
+}
+
+/** Setup-page preview of the board's composition (GET /panel). Read-only: the candidate does not pick
+ * categories, the panel fixes them. */
+export interface PanelMemberOverview {
+  id: string
+  name: string
+  role: string
+  title: string
+  categories: string[]
+  subjects: string[]
+  available_questions: number
+}
+export interface PanelOverview {
+  chair: PanelMemberOverview
+  members: PanelMemberOverview[]
+  notice: string
 }
 
 export interface SubjectPerformance {
