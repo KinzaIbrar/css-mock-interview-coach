@@ -1,3 +1,6 @@
+from app.core.config import settings
+from app.rag import load_dataset
+
 from tests.conftest import GOOD_ANSWER, auth, register, run_full_interview, start
 
 
@@ -5,15 +8,29 @@ def headers(client):
     return auth(register(client, "q@example.com", "Q User"))
 
 
+def _dataset_records():
+    return load_dataset(settings.questions_path)
+
+
+def _subject_count(subject: str, difficulty: str | None = None) -> int:
+    records = _dataset_records()
+    return sum(1 for r in records if r.subject == subject and (difficulty is None or r.difficulty == difficulty))
+
+
 def test_meta_describes_the_bank(full_client):
     h = headers(full_client)
+    records = _dataset_records()
+    expected_total = len(records)
+    expected_subject_count = len({r.subject for r in records})
+    eng_count = _subject_count("English")
+
     m = full_client.get("/api/questions/meta", headers=h)
     assert m.status_code == 200
     body = m.json()
-    assert body["total"] == 212 and len(body["subjects"]) == 7
+    assert body["total"] == expected_total and len(body["subjects"]) == expected_subject_count
     eng = next(s for s in body["subjects"] if s["subject"] == "English")
-    assert eng["count"] == 16 and sum(eng["difficulties"].values()) == 16
-    assert sum(t["count"] for t in eng["topics"]) == 16
+    assert eng["count"] == eng_count and sum(eng["difficulties"].values()) == eng_count
+    assert sum(t["count"] for t in eng["topics"]) == eng_count
     assert "kashmir" in body["tags"] and body["tags"] == sorted(body["tags"])
     assert "sample" in body["notice"].lower()
 
@@ -35,8 +52,8 @@ def test_new_fields_are_returned(full_client):
 def test_filters_subject_topic_difficulty_tag(full_client):
     h = headers(full_client)
     get = lambda **p: full_client.get("/api/questions", params={"limit": 100, **p}, headers=h).json()  # noqa: E731
-    assert get(subject="Islamic Studies")["total"] == 41
-    assert get(subject="Islamic Studies", difficulty="easy")["total"] == 13
+    assert get(subject="Islamic Studies")["total"] == _subject_count("Islamic Studies")
+    assert get(subject="Islamic Studies", difficulty="easy")["total"] == _subject_count("Islamic Studies", "easy")
     assert get(topic="Seerah")["total"] >= 2
     assert get(tag="kashmir")["total"] >= 2
     assert get(subject="English", topic="Grammar", difficulty="easy")["total"] >= 2
@@ -55,12 +72,13 @@ def test_search_is_ranked_and_scored(full_client):
 
 def test_pagination_through_the_api(full_client):
     h = headers(full_client)
+    total = len(_dataset_records())
     seen = []
-    for offset in range(0, 212, 40):
+    for offset in range(0, total, 40):
         page = full_client.get("/api/questions", params={"limit": 40, "offset": offset}, headers=h).json()
-        assert page["total"] == 212 and page["limit"] == 40 and page["offset"] == offset
+        assert page["total"] == total and page["limit"] == 40 and page["offset"] == offset
         seen += [i["id"] for i in page["items"]]
-    assert len(seen) == len(set(seen)) == 212
+    assert len(seen) == len(set(seen)) == total
     assert full_client.get("/api/questions", params={"limit": 101}, headers=h).status_code == 422
     assert full_client.get("/api/questions", params={"offset": -1}, headers=h).status_code == 422
 

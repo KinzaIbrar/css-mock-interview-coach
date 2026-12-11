@@ -4,14 +4,15 @@ import pytest
 
 from app.core.config import settings
 from app.models.question import Question
-from app.rag import DatasetError
+from app.rag import DatasetError, load_dataset
 from app.services.question_service import seed_questions
 from tests.test_dataset_validation import good
 
 
 def test_seed_loads_every_record_with_all_fields(full_db_session):
+    expected_total = len(load_dataset(settings.questions_path))
     with full_db_session() as db:
-        assert db.query(Question).count() == 212
+        assert db.query(Question).count() == expected_total
         q = db.query(Question).filter_by(source_id="pa-002").one()
         assert q.subject == "Pakistan Affairs" and q.difficulty == "medium"
         assert q.reference_answer.startswith("Passed by the first Constituent Assembly")  # expected_answer
@@ -71,11 +72,12 @@ def test_expired_time_sensitive_row_downgrades_to_draft_at_seed_time(db_session,
 
 
 def test_seed_is_idempotent(full_db_session):
+    expected_total = len(load_dataset(settings.questions_path))
     with full_db_session() as db:
-        assert seed_questions(db, settings.questions_path) == 212
-        assert seed_questions(db, settings.questions_path) == 212
-        assert db.query(Question).count() == 212
-        assert db.query(Question.source_id).distinct().count() == 212
+        assert seed_questions(db, settings.questions_path) == expected_total
+        assert seed_questions(db, settings.questions_path) == expected_total
+        assert db.query(Question).count() == expected_total
+        assert db.query(Question.source_id).distinct().count() == expected_total
 
 
 def test_reseed_updates_changed_records_in_place(db_session, tmp_path):

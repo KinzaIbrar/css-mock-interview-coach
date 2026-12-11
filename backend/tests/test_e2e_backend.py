@@ -19,6 +19,7 @@ from app.models.evaluation import Evaluation
 from app.models.feedback import Feedback
 from app.models.followup import FollowUp
 from app.models.interview import Interview
+from app.rag import load_dataset
 from app.services.question_service import seed_questions
 from tests.fakes import FakeProvider, eval_output
 
@@ -34,7 +35,7 @@ def env(tmp_path, monkeypatch):
     enable_sqlite_foreign_keys(engine)
     Session = sessionmaker(bind=engine, autoflush=False, autocommit=False)
     with Session() as s:
-        assert seed_questions(s, settings.questions_path) == 212
+        assert seed_questions(s, settings.questions_path) == len(load_dataset(settings.questions_path))
 
     def override():
         db = Session()

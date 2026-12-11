@@ -11,6 +11,7 @@ from app.models.feedback import Feedback
 from app.models.interview import Interview
 from app.models.question import Question
 from app.models.user import User
+from app.rag import load_dataset
 from app.services import report_service
 from app.services.interview_service import get_detail
 from app.services.question_service import seed_questions
@@ -77,7 +78,7 @@ def test_interview_and_report_survive_a_reseed(full_db_session):
 
         # Simulate what happens on every app startup: the dataset is reseeded (app/main.py::init_db).
         reseeded = seed_questions(db, settings.questions_path)
-        assert reseeded == 212
+        assert reseeded == len(load_dataset(settings.questions_path))
 
         # The same question row, same primary key -- never deleted/recreated.
         same_question = db.query(Question).filter_by(source_id="pa-001").one()
