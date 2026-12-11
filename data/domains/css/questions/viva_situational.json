@@ -1,0 +1,1274 @@
+{
+  "meta": {
+    "subject": "Viva voce — situational & ethics",
+    "status": "SAMPLE / UNVERIFIED interview-style scenario questions, not an FPSC written-paper syllabus. These are not official FPSC questions. expected_answer describes the reasoning a strong officer shows (law, ethics, public interest, proportionality, accountability) and common weak-answer patterns, not a single correct answer; evaluate with judgement."
+  },
+  "questions": [
+    {
+      "id": "vs-001",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Integrity Dilemmas",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "easy",
+      "question": "As a young officer, a close relative asks you to 'speed up' a routine file through your office that would normally take its usual time. How would you handle this request?",
+      "expected_answer": "A strong answer declines to jump the queue, explains the normal process to the relative honestly and without rudeness, and treats the relative no differently from any other applicant, showing awareness that this protects both fairness and personal integrity. A weak answer agrees to expedite informally 'just this once', claims it is harmless because nothing illegal happens, or is defensive and evasive about having been asked at all.",
+      "important_concepts": [
+        "impartiality",
+        "nepotism avoidance",
+        "equal treatment",
+        "transparency",
+        "boundaries with family"
+      ],
+      "evaluation_criteria": [
+        "Refuses to grant preferential treatment to the relative",
+        "Explains the normal process honestly rather than being vague",
+        "Shows awareness that even 'harmless' favours erode equal treatment"
+      ],
+      "tags": [
+        "integrity",
+        "nepotism",
+        "impartiality"
+      ],
+      "explanation": "Tests the officer's willingness to resist informal pressure from personal networks, one of the most common real integrity tests in Pakistani administration.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "What would you say to the relative if they got upset at being treated like anyone else?",
+        "Would your answer change if the relative were a senior government official instead of family?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-002",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Integrity Dilemmas",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "medium",
+      "question": "You discover that a subordinate official has been accepting small 'facilitation' payments from the public to process routine applications faster, and the public seems to accept this as normal. What should you do?",
+      "expected_answer": "A strong answer treats this as corruption regardless of public normalisation, takes it seriously through a proportionate rule-based response (counselling, warning, or referral for disciplinary action depending on severity), and also addresses the process delay that creates the incentive, rather than punishing the individual alone. A weak answer shrugs it off as a harmless custom, delays acting because it is uncomfortable, or punishes the subordinate without acknowledging the systemic delay that enables it.",
+      "important_concepts": [
+        "corruption vs custom",
+        "proportionate disciplinary response",
+        "addressing root causes",
+        "moral courage"
+      ],
+      "evaluation_criteria": [
+        "Names the practice as corruption rather than minimising it as custom",
+        "Proposes a proportionate, rule-based response rather than ignoring or overreacting",
+        "Also addresses the process delay that creates the incentive"
+      ],
+      "tags": [
+        "corruption",
+        "supervision",
+        "accountability"
+      ],
+      "explanation": "Tests whether a candidate can resist 'everyone does it' rationalisations and think about systemic as well as individual responses.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "How would you address the underlying delay that makes people willing to pay?",
+        "What if the subordinate argues their salary alone is not enough to live on?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-003",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Integrity Dilemmas",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "medium",
+      "question": "A senior officer whom you respect asks you to overlook a minor irregularity in a colleague's file as a personal favour. How would you respond?",
+      "expected_answer": "A strong answer respectfully declines to overlook the irregularity regardless of the requester's seniority or personal regard, may offer to discuss the matter openly or escalate through proper channels if pressed further, and separates personal respect for a person from compliance with an improper request. A weak answer complies to avoid conflict with a respected senior, or responds so bluntly that it damages a working relationship unnecessarily when a calmer approach would do.",
+      "important_concepts": [
+        "integrity under seniority pressure",
+        "professional courage",
+        "separating respect from compliance",
+        "tact"
+      ],
+      "evaluation_criteria": [
+        "Declines the improper request regardless of the requester's seniority",
+        "Handles the refusal with tact rather than needless confrontation",
+        "Shows willingness to escalate if the pressure continues"
+      ],
+      "tags": [
+        "integrity",
+        "hierarchy",
+        "moral-courage"
+      ],
+      "explanation": "Tests the hardest version of an integrity dilemma: resisting pressure from someone the candidate genuinely respects, not just a stranger.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "What would you do if the senior officer pressed the point again after you declined?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-004",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Integrity Dilemmas",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "hard",
+      "question": "You are asked to sign off on a procurement file that is technically compliant on paper but that you strongly suspect was engineered to favour one bidder, with no hard proof, only pattern recognition from experience. What do you do?",
+      "expected_answer": "A strong answer does not sign off on mere suspicion but also does not ignore it: it raises the concern formally in writing, requests further scrutiny or a second opinion, and uses whatever internal review or audit mechanism exists, rather than either blindly approving the file or unilaterally blocking it without basis. It is honest that suspicion without evidence creates a genuine dilemma that must be handled procedurally. A weak answer either signs off because the file is compliant on paper, or unilaterally blocks it on a gut feeling alone, risking an unfair accusation against the bidder.",
+      "important_concepts": [
+        "due process",
+        "proceduralising suspicion",
+        "avoiding complicity and unfounded accusation",
+        "documentation"
+      ],
+      "evaluation_criteria": [
+        "Does not approve the file purely because it is compliant on paper",
+        "Does not act unilaterally on suspicion alone without evidence",
+        "Uses a documented, procedural route to raise and resolve the concern"
+      ],
+      "tags": [
+        "corruption",
+        "procurement",
+        "due-process"
+      ],
+      "explanation": "A genuinely hard dilemma with no clean answer: tests whether the candidate understands the difference between acting on evidence through process and either complicity or vigilantism.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "What specifically would you put in writing, and to whom?",
+        "How would you handle it if your concern was overruled by a superior?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-005",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Public-Service Scenarios",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "easy",
+      "question": "An elderly, frail applicant has come to your office without the complete documents required for a service, and the rules do not allow an exception. How do you handle the situation?",
+      "expected_answer": "A strong answer applies the rule consistently without fabricating an exception, but treats the applicant with patience and dignity, clearly explains what is missing, and helps them understand the fastest legitimate way to complete it. A weak answer either bends the rule informally out of sympathy, or is correct on the rule but cold and dismissive in manner, leaving the applicant confused and humiliated.",
+      "important_concepts": [
+        "consistent rule application",
+        "dignity and courtesy",
+        "practical guidance",
+        "avoiding favouritism and callousness"
+      ],
+      "evaluation_criteria": [
+        "Applies the documentation rule consistently without fabricating an exception",
+        "Treats the applicant with patience and dignity",
+        "Gives clear, practical guidance on how to complete the requirement"
+      ],
+      "tags": [
+        "public-service",
+        "courtesy",
+        "consistency"
+      ],
+      "explanation": "Tests whether rule-consistency and basic human decency can coexist, a daily reality of frontline administration.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "What would you do differently if this happened during a very busy day with a long queue behind the applicant?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-006",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Public-Service Scenarios",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "medium",
+      "question": "Two neighbouring communities both urgently need a limited public resource, such as a water-supply repair crew, and you can only serve one first. How would you decide, and how would you explain the decision to the community that waits?",
+      "expected_answer": "A strong answer uses a defensible, objective criterion (severity of need, order of request, available capacity) rather than personal preference, and is willing to explain that criterion transparently and sympathetically to the community that must wait. A weak answer decides arbitrarily or based on which community has more political connections, or avoids explaining the decision at all, leaving the losing community feeling ignored.",
+      "important_concepts": [
+        "transparent prioritisation criteria",
+        "equitable allocation",
+        "communication with the public",
+        "avoiding politically-driven choices"
+      ],
+      "evaluation_criteria": [
+        "Names an objective, defensible criterion for the choice",
+        "Does not let political connections silently decide the outcome",
+        "Commits to explaining the decision transparently to the community that waits"
+      ],
+      "tags": [
+        "public-service",
+        "resource-allocation",
+        "equity"
+      ],
+      "explanation": "Tests fair-allocation reasoning under genuine scarcity, a routine but high-stakes administrative judgement call.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "What would you say if the delayed community accused you of favouritism?",
+        "How would you handle it if a local political figure pressured you to reverse the order?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-007",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Public-Service Scenarios",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "hard",
+      "question": "During a public hearing, a crowd becomes agitated and starts shouting over each other about a service failure that is only partly your department's fault. How do you manage the hearing and still get something useful out of it?",
+      "expected_answer": "A strong answer prioritises de-escalation first, acknowledging the frustration without being defensive, separates the parts of the complaint within the officer's control from those that are not, and states honestly what can and cannot be fixed and by when, avoiding unrealistic promises. A weak answer gets defensive or argumentative with the crowd, makes vague promises to calm people down regardless of feasibility, or ends the hearing abruptly without addressing anything substantively.",
+      "important_concepts": [
+        "de-escalation",
+        "honest scoping of responsibility",
+        "realistic commitments",
+        "composure in public confrontation"
+      ],
+      "evaluation_criteria": [
+        "Prioritises calming the situation without becoming defensive",
+        "Honestly distinguishes what is and is not within their control",
+        "Avoids unrealistic promises just to end the confrontation"
+      ],
+      "tags": [
+        "public-service",
+        "crisis-communication",
+        "composure"
+      ],
+      "explanation": "Tests crisis composure in a live public setting where both substance and tone must be managed simultaneously.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "What would you say if the crowd demanded an immediate, impossible fix?",
+        "How would you follow up afterward to maintain trust?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-008",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Crisis and Disaster Response",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "easy",
+      "question": "A flood warning has been issued for your area with only a few hours' notice. What are your first priorities as the responsible officer?",
+      "expected_answer": "A strong answer prioritises life safety first, warning and evacuating people in the most at-risk areas, then coordination with relevant emergency and rescue agencies and clear public communication, roughly in that order, rather than jumping to secondary tasks. A weak answer is vague about priorities, lists tasks with no sense of sequence or urgency, or focuses on administrative process before life-safety action.",
+      "important_concepts": [
+        "life-safety-first sequencing",
+        "coordination with emergency agencies",
+        "clear public communication",
+        "urgency"
+      ],
+      "evaluation_criteria": [
+        "Puts life safety and evacuation of at-risk people first",
+        "Names coordination with the relevant emergency/rescue agencies",
+        "Keeps paperwork and secondary tasks clearly after the urgent priorities"
+      ],
+      "tags": [
+        "disaster-response",
+        "flood",
+        "priorities"
+      ],
+      "explanation": "A foundational disaster-response question testing basic sequencing of priorities under short notice.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "Who specifically would you need to coordinate with in the first hour?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-009",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Crisis and Disaster Response",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "medium",
+      "question": "In the aftermath of a disaster, relief supplies are limited and arriving slower than demand. How would you decide distribution priorities fairly, and how would you communicate this to an anxious crowd?",
+      "expected_answer": "A strong answer uses a transparent, needs-based criterion, such as vulnerability of children, the elderly, the injured, and those with no shelter, communicated clearly and repeatedly, and acknowledges that scarcity itself is the problem rather than letting people believe supplies are being deliberately withheld. A weak answer distributes inconsistently or based on who is loudest or best connected, or fails to communicate the criteria, allowing rumour and suspicion to spread.",
+      "important_concepts": [
+        "needs-based prioritisation",
+        "transparent communication under scarcity",
+        "crowd management",
+        "preventing rumour"
+      ],
+      "evaluation_criteria": [
+        "Uses a clear, needs-based criterion for distribution",
+        "Communicates the criterion openly and repeatedly to reduce suspicion",
+        "Does not let scarcity look like deliberate favouritism through poor communication"
+      ],
+      "tags": [
+        "disaster-response",
+        "relief-distribution",
+        "communication"
+      ],
+      "explanation": "Tests fair-allocation judgement under genuine scarcity combined with the communication skill needed to prevent panic or unrest.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "What would you do if a local leader demanded supplies be redirected to their area first?",
+        "How would you verify need quickly without creating long delays?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-010",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Crisis and Disaster Response",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "medium",
+      "question": "Mid-way through managing a crisis response, you realise your initial plan is not working as expected and conditions have changed. What would you do?",
+      "expected_answer": "A strong answer is willing to reassess and adjust the plan honestly based on new information, communicates the change to the team and relevant stakeholders without pretending the original plan was flawless, and avoids persisting with a failing plan purely to save face. A weak answer rigidly sticks to the original plan out of pride or fear of looking indecisive, or changes direction so often that the team loses confidence and coordination collapses.",
+      "important_concepts": [
+        "adaptive decision-making",
+        "honest reassessment",
+        "avoiding sunk-cost thinking",
+        "maintaining team confidence through change"
+      ],
+      "evaluation_criteria": [
+        "Shows willingness to revise the plan based on genuinely new information",
+        "Communicates the change honestly rather than hiding the original plan's shortcomings",
+        "Avoids both rigid persistence and erratic, confidence-destroying flip-flopping"
+      ],
+      "tags": [
+        "disaster-response",
+        "decision-making",
+        "adaptability"
+      ],
+      "explanation": "Tests whether a candidate understands good crisis leadership as adaptive rather than simply decisive-looking.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "How would you explain the change of plan to a team that had already committed effort to the first approach?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-011",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Crisis and Disaster Response",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "hard",
+      "question": "During a fast-moving emergency, you must choose between following the standard operating procedure exactly, which will be too slow for the situation, and improvising a faster response that carries real risk if it goes wrong. How do you decide, and how do you protect yourself and your team afterward?",
+      "expected_answer": "A strong answer weighs the actual stakes of delay against the actual risk of improvisation, favouring whichever genuinely reduces harm in that specific situation rather than defaulting automatically to either option, and stresses documenting the reasoning and seeking whatever real-time approval or after-the-fact reporting is possible, so the decision is defensible rather than an unaccountable personal call. A weak answer either rigidly insists procedure must always be followed regardless of cost, or casually endorses improvising with no documentation or accountability.",
+      "important_concepts": [
+        "proportionate deviation from procedure",
+        "stakes-based judgement",
+        "documentation and accountability",
+        "protecting the decision with a clear record"
+      ],
+      "evaluation_criteria": [
+        "Weighs the real stakes of delay against the real risk of improvisation rather than defaulting mechanically",
+        "Stresses documenting the reasoning and seeking approval or reporting where possible",
+        "Avoids presenting the deviation as an unaccountable personal call"
+      ],
+      "tags": [
+        "disaster-response",
+        "sop-deviation",
+        "accountability"
+      ],
+      "explanation": "A genuinely hard operational-ethics dilemma: tests judgement about when and how procedure can be deviated from, and how to remain accountable for that choice.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "What would you say in your after-action report if the improvised response partly failed?",
+        "Would your answer change if lives were not immediately at risk, only property?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-012",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Political Pressure on Officers",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "easy",
+      "question": "A local political figure calls you directly and asks you to prioritise a particular area's development work ahead of the officially approved schedule. How do you respond?",
+      "expected_answer": "A strong answer listens respectfully, explains the existing approved schedule and criteria clearly, and does not silently reorder priorities just because of the call, while offering to escalate the request through the proper channel if there is a genuine case for revisiting the schedule. A weak answer either caves and reorders work informally to avoid friction, or is dismissive to an elected representative instead of engaging respectfully while still holding the line.",
+      "important_concepts": [
+        "respectful firmness",
+        "procedural correctness",
+        "proper escalation channel",
+        "political neutrality"
+      ],
+      "evaluation_criteria": [
+        "Explains the existing schedule and criteria rather than silently complying",
+        "Does not reorder priorities informally just because of the call",
+        "Remains respectful rather than dismissive toward the elected representative"
+      ],
+      "tags": [
+        "political-pressure",
+        "scheduling",
+        "neutrality"
+      ],
+      "explanation": "Tests the basic, very common version of political pressure: a direct informal request to jump the administrative queue.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "What would you do if the same request came with an implied threat about your next posting?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-013",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Political Pressure on Officers",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "medium",
+      "question": "A powerful political figure pressures you to approve a transfer or appointment that does not meet the normal merit criteria. What would you do?",
+      "expected_answer": "A strong answer declines to approve something that fails merit criteria regardless of the pressure's source, documents the request and the reasoning for refusal, and is prepared to face professional consequences for holding the line, while remaining civil rather than openly confrontational. A weak answer quietly complies to protect their own position, or refuses in a way so confrontational that it needlessly escalates the conflict without any documented, professional refusal.",
+      "important_concepts": [
+        "merit-based decision-making",
+        "documentation as self-protection",
+        "professional courage",
+        "civility under pressure"
+      ],
+      "evaluation_criteria": [
+        "Refuses to approve a non-meritorious action regardless of the pressure's source",
+        "Documents the request and the reasoning for refusal",
+        "Stays civil and professional rather than needlessly confrontational"
+      ],
+      "tags": [
+        "political-pressure",
+        "merit",
+        "appointments"
+      ],
+      "explanation": "A core civil-service integrity question: whether merit can survive direct political pressure, and how an officer protects themselves while resisting it.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "What would you do if refusing this request risked your own transfer to a less desirable post?",
+        "How would you document the pressure you faced?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-014",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Political Pressure on Officers",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "medium",
+      "question": "You are instructed by a superior to implement a decision that you believe was made for political rather than administrative reasons, but the decision is not clearly illegal. What would you do?",
+      "expected_answer": "A strong answer distinguishes a decision that is merely politically motivated but lawful, which an officer generally must implement under the chain of command while recording professional reservations through proper channels if appropriate, from one that is actually illegal or unconstitutional, which must be resisted or escalated. It avoids both blind compliance with everything and unilateral refusal of anything that merely seems politically motivated. A weak answer either refuses to implement any decision it personally disagrees with politically, or implements anything with no internal reservation even when something feels procedurally wrong.",
+      "important_concepts": [
+        "legality vs political motivation",
+        "chain of command",
+        "recording professional reservations",
+        "the line for lawful refusal"
+      ],
+      "evaluation_criteria": [
+        "Distinguishes a politically motivated but lawful decision from an actually illegal one",
+        "Does not refuse implementation merely due to personal political disagreement",
+        "Knows that actual illegality, not just distaste, is the threshold for resistance"
+      ],
+      "tags": [
+        "political-pressure",
+        "legality",
+        "chain-of-command"
+      ],
+      "explanation": "Tests a nuanced but critical distinction in civil-service ethics: political motivation alone does not make a lawful order refusable, but illegality does.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "Where exactly is the line between 'I disagree with this' and 'this is illegal and I must refuse'?",
+        "What channel would you use to record a professional reservation?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-015",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Political Pressure on Officers",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "hard",
+      "question": "A minister publicly announces a policy commitment in your area that conflicts with existing law or regulation. As the officer responsible for implementation, how do you proceed?",
+      "expected_answer": "A strong answer raises the legal conflict through proper internal channels promptly and in writing, seeks clarification or a formal decision on how to reconcile the announcement with the law, which may require a rule change rather than just implementation, and does not implement something that is actually illegal just because it was announced publicly, handling the situation with tact rather than public contradiction of the minister. A weak answer either implements the illegal commitment to avoid embarrassing the minister, publicly contradicts the minister, or does nothing and leaves the conflict unresolved.",
+      "important_concepts": [
+        "legality over public announcement",
+        "internal escalation in writing",
+        "tact without public contradiction",
+        "resolving conflict through proper process"
+      ],
+      "evaluation_criteria": [
+        "Does not implement a commitment that is actually illegal, regardless of public announcement",
+        "Raises the conflict through proper internal channels in writing",
+        "Avoids publicly contradicting the minister while still not complying with an illegal order"
+      ],
+      "tags": [
+        "political-pressure",
+        "legality",
+        "ministerial-directive"
+      ],
+      "explanation": "A high-stakes version of the legality-vs-politics dilemma, with a public dimension and reputational pressure on a minister attached.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "What would you write in your note to seniors flagging the conflict?",
+        "How would you handle media questions about the gap between the announcement and the law?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-016",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Corruption Situations",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "easy",
+      "question": "A member of the public offers you a gift of modest value after you have completed a service for them, out of genuine gratitude. How do you respond?",
+      "expected_answer": "A strong answer politely declines any gift connected to official duties, regardless of how genuine the gratitude seems or how small the gift is, explaining courteously that this is not something they can accept, without being rude about the person's kind intention. A weak answer accepts the gift because it seems harmless or the person seems sincere, or responds so bluntly that it embarrasses the well-meaning citizen unnecessarily.",
+      "important_concepts": [
+        "gift-acceptance boundaries",
+        "courteous refusal",
+        "consistency regardless of perceived harmlessness"
+      ],
+      "evaluation_criteria": [
+        "Declines the gift regardless of its modest value",
+        "Explains the refusal courteously rather than bluntly",
+        "Is consistent rather than making exceptions for 'genuine' cases"
+      ],
+      "tags": [
+        "corruption",
+        "gifts",
+        "integrity"
+      ],
+      "explanation": "Tests the baseline discipline of declining gifts, framed through genuine gratitude rather than an obvious bribe, which is the harder real-world version of this test.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "Would your answer differ for a gift from a foreign dignitary versus an ordinary citizen?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-017",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Corruption Situations",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "medium",
+      "question": "You suspect that a colleague in a parallel department is involved in corrupt practices, but it is outside your own jurisdiction to investigate. What would you do?",
+      "expected_answer": "A strong answer does not ignore the suspicion but also does not overstep jurisdiction by personally investigating; it reports the concern through the appropriate channel, such as the relevant anti-corruption or vigilance mechanism, or by informing a superior, with whatever specific information is available, while being careful not to make unsubstantiated public accusations. A weak answer either does nothing because it is not their department, or takes matters into their own hands by confronting the colleague directly or spreading the suspicion informally outside any proper channel.",
+      "important_concepts": [
+        "reporting through proper channels",
+        "respecting jurisdiction",
+        "avoiding inaction and vigilantism",
+        "careful handling of unproven suspicion"
+      ],
+      "evaluation_criteria": [
+        "Does not dismiss the concern just because it is outside their own jurisdiction",
+        "Reports it through an appropriate official channel rather than acting alone",
+        "Avoids making unsubstantiated accusations outside proper process"
+      ],
+      "tags": [
+        "corruption",
+        "reporting",
+        "jurisdiction"
+      ],
+      "explanation": "Tests whether a candidate understands that institutional responsibility for corruption does not stop at department boundaries, while still respecting proper process.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "What specific channel would you use to report this?",
+        "What would you do if nothing seemed to happen after your report?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-018",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Corruption Situations",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "medium",
+      "question": "A contractor who has previously done good, honest work offers to make a 'contribution' toward a charitable cause you personally care about, around the same time they are bidding for a new contract with your office. How do you handle this?",
+      "expected_answer": "A strong answer recognises the conflict of interest even though the contribution is framed charitably and the contractor's past record is good, and declines any connection between the contribution and an active or upcoming procurement process, disclosing the relationship and considering recusal if the bid proceeds. A weak answer accepts the contribution because it seems to go to a good cause and the contractor seems honest, missing that the timing itself creates an improper appearance regardless of intent.",
+      "important_concepts": [
+        "conflict of interest",
+        "appearance of impropriety",
+        "disclosure and recusal",
+        "timing sensitivity around procurement"
+      ],
+      "evaluation_criteria": [
+        "Recognises the conflict of interest despite the charitable framing",
+        "Declines or separates the contribution from any active procurement relationship",
+        "Considers disclosure or recusal if the bid proceeds"
+      ],
+      "tags": [
+        "corruption",
+        "conflict-of-interest",
+        "procurement"
+      ],
+      "explanation": "Tests recognition of a subtler corruption risk disguised as generosity, where the contractor's honest reputation and the charitable framing are both designed to lower the candidate's guard.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "Would your answer change if the contribution were made well before any bid was announced?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-019",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Corruption Situations",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "hard",
+      "question": "You uncover solid evidence that a senior, well-connected colleague has committed a serious financial irregularity, and you know that reporting it may damage your own career prospects. What would you do, and how would you weigh that personal cost?",
+      "expected_answer": "A strong answer is honest that there is a genuine personal cost and does not pretend the decision is easy, but commits to reporting the irregularity through the proper channel because institutional integrity and the rule of law outweigh personal career risk, while taking sensible precautions such as documenting evidence carefully and following correct procedure. A weak answer either claims there would be no hesitation at all, which sounds overly rehearsed, or decides to stay silent to protect their own career, rationalising the irregularity as not their problem.",
+      "important_concepts": [
+        "personal cost of integrity",
+        "honest acknowledgment of difficulty",
+        "proper reporting procedure",
+        "protecting oneself through documentation"
+      ],
+      "evaluation_criteria": [
+        "Commits to reporting despite acknowledging genuine personal risk",
+        "Does not claim an unrealistically easy, costless decision",
+        "Mentions documenting evidence and following correct procedure as self-protection"
+      ],
+      "tags": [
+        "corruption",
+        "whistleblowing",
+        "accountability"
+      ],
+      "explanation": "The hardest form of the integrity-vs-self-interest dilemma: tests honesty about the real cost of doing the right thing, not just a clean, rehearsed commitment to virtue.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "What specific steps would you take to protect yourself while reporting this?",
+        "How would you respond if your report was quietly ignored by seniors?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-020",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Conduct and Efficiency Rules",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "easy",
+      "question": "In general terms, why do civil servants in Pakistan operate under formal conduct rules restricting things like political activity, gift acceptance and unauthorised disclosure of official information, rather than being left to personal judgement alone?",
+      "expected_answer": "A strong answer explains that formal, written conduct rules exist to make expectations consistent and predictable across a large workforce, protect officers from informal pressure by giving them a clear, citable standard to point to, and maintain public trust in the neutrality of the administration, rather than relying on each officer's individual judgement, which would vary and could be more easily pressured. A weak answer treats the rules as arbitrary bureaucratic red tape with no real purpose, or cannot explain any rationale beyond 'because they're the rules'.",
+      "important_concepts": [
+        "consistency across a large workforce",
+        "rules as protection against pressure",
+        "public trust in neutrality",
+        "predictability"
+      ],
+      "evaluation_criteria": [
+        "Explains that formal rules provide a citable standard that protects officers from pressure",
+        "Connects the rules to consistency and public trust rather than calling them arbitrary",
+        "Does not merely restate that rules exist 'because they're rules'"
+      ],
+      "tags": [
+        "conduct-rules",
+        "accountability",
+        "public-trust"
+      ],
+      "explanation": "Tests basic understanding of why administrative conduct rules exist at all, before any specific rule is discussed.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "Can you name one specific restriction these rules typically impose?"
+      ],
+      "source_refs": [
+        {
+          "title": "Govt introduces sweeping new civil service conduct rules after 62 years",
+          "publisher": "Geo News",
+          "url": "https://www.geo.tv/latest/664675-govt-introduces-sweeping-new-civil-service-conduct-rules-after-62-years",
+          "page": "",
+          "accessed": "2026-12-11"
+        }
+      ],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Checked contemporary news coverage confirming Pakistan's civil service conduct framework restricts political activity, gift/hospitality acceptance and unauthorised disclosure of official information under both the long-standing 1964 conduct rules and the new rules reported to have replaced them in 2026. The question is phrased generically (purpose of conduct rules, not a specific rule citation) precisely because the exact rules in force changed in 2026 per news reporting, and no official gazette text was opened to confirm the precise current citation -- the underlying rationale stated holds true under either version."
+    },
+    {
+      "id": "vs-021",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Conduct and Efficiency Rules",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "medium",
+      "question": "Pakistan's civil service has conduct rules and separate efficiency-and-discipline rules governing misconduct and performance. In general terms, what is the practical difference between the two, and why does that distinction matter for how an officer is treated?",
+      "expected_answer": "A strong answer explains, without claiming an exact rule number or year, that conduct rules set out standing standards of behaviour an officer must follow at all times, such as restrictions on political activity, gifts and outside business, while efficiency-and-discipline rules set out the process used to investigate and penalise a breach of those standards or poor performance, such as an inquiry, a show-cause notice and penalties. It matters because a conduct breach does not automatically mean a penalty: due process under the disciplinary framework has to be followed first. A weak answer treats the two as the same thing, or cannot explain why due process under a separate disciplinary framework matters before any penalty is applied.",
+      "important_concepts": [
+        "conduct standards vs disciplinary process",
+        "due process before penalty",
+        "distinct purposes of the two frameworks"
+      ],
+      "evaluation_criteria": [
+        "Correctly distinguishes standing conduct standards from the disciplinary process used to enforce them",
+        "Explains why due process matters before any penalty",
+        "Does not claim a specific rule citation it has not verified"
+      ],
+      "tags": [
+        "conduct-rules",
+        "efficiency-and-discipline",
+        "due-process"
+      ],
+      "explanation": "Tests whether the candidate understands the architecture of accountability, standards versus enforcement process, a distinction many candidates blur.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "What would happen procedurally if an officer is accused of a conduct breach -- does a penalty follow automatically?"
+      ],
+      "source_refs": [
+        {
+          "title": "Civil Servants Efficiency and Discipline Rules 2020 Are Now in Full Effect",
+          "publisher": "ProPakistani",
+          "url": "https://propakistani.pk/2020/12/18/civil-servants-efficiency-and-discipline-rules-2020-are-now-in-full-effect/",
+          "page": "",
+          "accessed": "2026-12-11"
+        }
+      ],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Verified via ProPakistani's December 2020 coverage that Pakistan's federal civil servants are governed by a distinct 'Civil Servants Efficiency and Discipline Rules 2020' framework (correct name is 'Civil Servants', not 'Government Servants'), separate from the conduct rules, covering inquiry process and penalties such as compulsory retirement, removal and dismissal. The article itself is secondary news coverage and does not reproduce the official gazette text, so the question avoids citing an exact rule number and states only the general architectural distinction, which holds regardless of the 2026 conduct-rules update."
+    },
+    {
+      "id": "vs-022",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Conduct and Efficiency Rules",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "medium",
+      "question": "You learn that a new set of conduct rules has recently replaced a decades-old version, changing some specific restrictions. As a serving officer, how would you make sure you stay compliant with the change, rather than continuing to follow outdated assumptions?",
+      "expected_answer": "A strong answer describes concrete steps: reading the actual notification or circular from the Establishment Division or equivalent authority rather than relying on hearsay or news summaries, attending or seeking any official briefing, and checking specific areas most likely to have changed, such as political activity, social media and gifts, rather than assuming nothing important changed. A weak answer assumes informally that 'the basics are probably the same' without checking, or relies only on news articles rather than the official text.",
+      "important_concepts": [
+        "staying current with regulatory change",
+        "verifying against official sources",
+        "not relying on secondhand summaries",
+        "proactive compliance"
+      ],
+      "evaluation_criteria": [
+        "Names checking the actual official notification or circular, not just news coverage",
+        "Identifies specific areas likely to need re-checking",
+        "Avoids assuming continuity without verification"
+      ],
+      "tags": [
+        "conduct-rules",
+        "regulatory-change",
+        "compliance"
+      ],
+      "explanation": "A forward-looking, process-oriented question testing how a careful officer handles a real, recently reported regulatory change, rather than relying on an exact rule-number answer that could go stale.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "Where specifically would you go to find the official text of a rule change?"
+      ],
+      "source_refs": [
+        {
+          "title": "Govt introduces sweeping new civil service conduct rules after 62 years",
+          "publisher": "Geo News",
+          "url": "https://www.geo.tv/latest/664675-govt-introduces-sweeping-new-civil-service-conduct-rules-after-62-years",
+          "page": "",
+          "accessed": "2026-12-11"
+        }
+      ],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "Grounded in verified contemporary news coverage that Pakistan's civil service conduct rules were reported replaced in 2026 after roughly six decades; the scenario deliberately stays generic about what changed (no specific rule number claimed) since the news coverage summarises but does not reproduce the official gazette text."
+    },
+    {
+      "id": "vs-023",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Balancing Law and Public Sentiment",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "easy",
+      "question": "A local custom conflicts with a clear legal requirement you are responsible for enforcing. How would you approach the situation?",
+      "expected_answer": "A strong answer applies the law as the governing standard, but does so with sensitivity, explaining the legal requirement respectfully and seeking the least confrontational way to achieve compliance, rather than either ignoring the law to avoid friction or enforcing it in a needlessly harsh, culturally tone-deaf way. A weak answer either quietly lets the custom override the clear legal requirement, or enforces the law abruptly with no attempt at sensitive communication.",
+      "important_concepts": [
+        "law as the governing standard",
+        "sensitive enforcement",
+        "avoiding capitulation and heavy-handedness"
+      ],
+      "evaluation_criteria": [
+        "Upholds the legal requirement rather than quietly deferring to custom",
+        "Approaches enforcement with cultural sensitivity rather than heavy-handedness",
+        "Seeks the least confrontational path to compliance"
+      ],
+      "tags": [
+        "law-and-custom",
+        "enforcement",
+        "sensitivity"
+      ],
+      "explanation": "A common, lower-stakes version of the law-versus-sentiment tension that still tests the basic principle clearly.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "What would you do if the community organised visible resistance to the legal requirement?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-024",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Balancing Law and Public Sentiment",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "medium",
+      "question": "Public opinion is strongly in favour of a quick, informal resolution to a dispute, but following the proper legal process would take much longer and disappoint people in the short term. What would guide your decision?",
+      "expected_answer": "A strong answer explains that proper legal process should still be followed because it protects fairness, consistency and the rights of all parties, including the possibility that popular sentiment is wrong or incomplete, while actively managing public expectations by communicating honestly about why the process takes the time it does. A weak answer bends the process to satisfy popular sentiment quickly, or follows the process correctly but makes no effort to communicate or manage public frustration, leaving people feeling unheard.",
+      "important_concepts": [
+        "process protects fairness over expedient popularity",
+        "honest expectation management",
+        "risk of popular sentiment being incomplete or wrong"
+      ],
+      "evaluation_criteria": [
+        "Does not bypass proper process to satisfy popular impatience",
+        "Actively communicates reasons for the process's timeline",
+        "Recognises that popular sentiment can be incomplete or mistaken"
+      ],
+      "tags": [
+        "law-and-sentiment",
+        "due-process",
+        "communication"
+      ],
+      "explanation": "Tests the core tension of this topic directly: whether procedural fairness survives real pressure from impatient, well-intentioned public opinion.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "How would you respond if a local leader threatened protest over the delay?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-025",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Balancing Law and Public Sentiment",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "hard",
+      "question": "You are enforcing a law that is technically still valid but that most of the local population, and arguably changing social norms, now consider outdated or unjust, and you have discretion in how strictly to enforce it. How do you exercise that discretion?",
+      "expected_answer": "A strong answer explains that discretion in enforcement intensity or prioritisation can reasonably account for context and proportionality, but an officer cannot simply refuse to enforce a valid law based on personal or even widespread public disagreement with its fairness; the proper channel for changing an unjust law is the legislative or policy process, not selective non-enforcement by an individual officer, though the officer can and should raise the concern through appropriate policy channels. A weak answer either enforces the law rigidly with no sense of proportionate discretion, or decides unilaterally to stop enforcing a law they personally consider unjust, substituting their own judgement for the legislature's.",
+      "important_concepts": [
+        "discretion in enforcement intensity vs refusal to enforce",
+        "legislative process as the proper route for changing unjust law",
+        "proportionality",
+        "avoiding rigidity and unilateral non-enforcement"
+      ],
+      "evaluation_criteria": [
+        "Distinguishes proportionate enforcement discretion from outright refusal to enforce a valid law",
+        "Identifies the legislative or policy process, not individual discretion, as the proper route to change an unjust law",
+        "Avoids both rigid over-enforcement and unilateral non-enforcement"
+      ],
+      "tags": [
+        "law-and-sentiment",
+        "discretion",
+        "legislative-process"
+      ],
+      "explanation": "One of the hardest and most genuinely debated tensions in administrative ethics: the limits of an individual officer's discretion when a valid law conflicts with evolving public morality.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "Through what specific channel would you raise your concern that the law itself needs to change?",
+        "Would your answer differ if the law caused clear, serious harm rather than just being unpopular?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-026",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Handling the Media",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "easy",
+      "question": "A journalist calls you directly asking for an on-the-record comment about an ongoing, sensitive matter in your department. What would you do?",
+      "expected_answer": "A strong answer follows the department's established protocol for media contact, such as referring the journalist to the designated spokesperson or public relations channel, or seeking authorisation before commenting, rather than improvising a personal response to a sensitive matter, while remaining courteous to the journalist rather than simply refusing to engage. A weak answer either freelances a personal opinion on a sensitive matter without authorisation, or is unresponsive to the journalist with no attempt to direct them to the proper channel.",
+      "important_concepts": [
+        "following media protocol",
+        "courteous redirection",
+        "avoiding unauthorised personal comment on sensitive matters"
+      ],
+      "evaluation_criteria": [
+        "Follows the department's media protocol rather than improvising a personal comment",
+        "Redirects the journalist courteously rather than refusing to engage",
+        "Avoids commenting on a sensitive matter without authorisation"
+      ],
+      "tags": [
+        "media-relations",
+        "protocol",
+        "communication"
+      ],
+      "explanation": "Tests the baseline discipline of respecting institutional media protocol, the most common real version of this topic.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "What would you do if the journalist pressed hard for an immediate, off-the-record answer?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-027",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Handling the Media",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "medium",
+      "question": "A news report has published an inaccurate claim about a failure in your department, and it is spreading quickly. How would you respond?",
+      "expected_answer": "A strong answer corrects the inaccuracy promptly and factually through the proper official channel, with specific evidence rather than a vague denial, while avoiding a defensive or combative tone toward the press that could make the story worse. A weak answer either ignores the inaccurate report hoping it goes away, or responds angrily or defensively in a way that escalates the story rather than correcting it.",
+      "important_concepts": [
+        "prompt factual correction",
+        "proper official channel",
+        "calm non-defensive tone",
+        "evidence-based response"
+      ],
+      "evaluation_criteria": [
+        "Issues a prompt, factual, evidence-based correction rather than ignoring the report",
+        "Uses the proper official channel rather than reacting personally and informally",
+        "Keeps a calm, non-defensive tone that does not escalate the story"
+      ],
+      "tags": [
+        "media-relations",
+        "crisis-communication",
+        "accuracy"
+      ],
+      "explanation": "Tests crisis media-handling: correcting a real inaccuracy without either passivity or a damaging overreaction.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "What specific evidence would you want ready before responding publicly?",
+        "How would you handle it if the journalist refused to issue a correction?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-028",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Handling the Media",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "hard",
+      "question": "During a sensitive investigation that is still ongoing, the media is demanding details that, if released, could compromise the investigation or unfairly damage someone's reputation before any finding is made. How do you balance transparency with these risks?",
+      "expected_answer": "A strong answer explains that transparency does not require releasing every detail immediately; it is appropriate to communicate honestly about the fact that an investigation is underway and its general process and timeline, while withholding specific details that could compromise the investigation's integrity or prejudge an individual's guilt before due process concludes, and to explain this distinction to the media rather than simply stonewalling. A weak answer either releases sensitive details prematurely to appear transparent, risking the investigation and someone's reputation, or refuses to say anything at all, which looks like a cover-up and damages public trust.",
+      "important_concepts": [
+        "transparency without compromising due process",
+        "presumption against prejudging guilt",
+        "explaining the withholding rather than stonewalling",
+        "honest communication about process and timeline"
+      ],
+      "evaluation_criteria": [
+        "Avoids releasing details that could compromise the investigation or prejudge guilt",
+        "Avoids total silence that looks like a cover-up",
+        "Explains the reason for withholding specifics rather than simply refusing to engage"
+      ],
+      "tags": [
+        "media-relations",
+        "due-process",
+        "transparency"
+      ],
+      "explanation": "A genuinely hard transparency-versus-due-process tension, common in real investigations where premature disclosure can itself cause harm.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "What general information could you safely share without compromising the investigation?",
+        "How would you respond if the media accused you of hiding something by withholding details?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-029",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Working with Elected Representatives",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "easy",
+      "question": "A newly elected local representative, unfamiliar with administrative procedure, asks you to explain why a project they promised during their campaign cannot be started immediately. How would you explain this to them?",
+      "expected_answer": "A strong answer explains the actual procedural requirements, such as approvals, budget allocation and technical process, clearly and respectfully, without being condescending about the representative's unfamiliarity, and offers to help them understand the realistic timeline and what can be communicated to their constituents. A weak answer is dismissive or condescending toward the elected representative's inexperience, or vaguely says 'it's complicated' without actually explaining the real procedural steps.",
+      "important_concepts": [
+        "respectful explanation of procedure",
+        "avoiding condescension",
+        "practical help with realistic expectations",
+        "working relationship with elected officials"
+      ],
+      "evaluation_criteria": [
+        "Explains the actual procedural steps clearly rather than vaguely",
+        "Avoids condescension toward the representative's inexperience",
+        "Offers practical help in setting a realistic timeline"
+      ],
+      "tags": [
+        "elected-representatives",
+        "procedure",
+        "communication"
+      ],
+      "explanation": "Tests the basic, respectful working relationship between permanent administration and newly elected officials, a routine feature of local governance.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "How would you help the representative communicate the delay to their constituents without it looking like broken promises?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    },
+    {
+      "id": "vs-030",
+      "domain": "css",
+      "category": "viva_situational",
+      "subject": "Viva voce — situational & ethics",
+      "topic": "Working with Elected Representatives",
+      "syllabus_ref": "Viva voce (no written-paper syllabus)",
+      "difficulty": "medium",
+      "question": "An elected representative wants to be closely involved in decisions that fall within your administrative authority, such as staff transfers or contract awards, which are legally meant to be decided on administrative criteria. How would you manage this working relationship?",
+      "expected_answer": "A strong answer keeps the representative genuinely informed and consulted on matters where public input or political accountability is legitimate, such as broad priorities or public concerns, while being clear, respectfully but firmly, that specific administrative decisions like transfers or contract awards must follow merit-based or legal criteria and cannot simply be decided by political preference. It manages the relationship through regular, transparent communication rather than either shutting the representative out entirely or ceding administrative authority. A weak answer either defers administrative decisions entirely to the representative's preference to keep the relationship smooth, or shuts the representative out of all communication, damaging a working relationship that is supposed to continue for years.",
+      "important_concepts": [
+        "legitimate political input vs administrative authority",
+        "respectful firmness",
+        "maintaining a long-term working relationship",
+        "transparency as a relationship tool"
+      ],
+      "evaluation_criteria": [
+        "Distinguishes matters where political input is legitimate from matters that must follow administrative or merit criteria",
+        "Maintains respectful, regular communication rather than shutting the representative out",
+        "Does not cede administrative decisions to political preference merely to preserve the relationship"
+      ],
+      "tags": [
+        "elected-representatives",
+        "administrative-authority",
+        "merit"
+      ],
+      "explanation": "Tests the mature, sustained version of balancing elected political authority with protected administrative/merit-based decision-making, a defining tension of local governance.",
+      "is_sample": true,
+      "follow_up_seeds": [
+        "What would you do if the representative threatened to complain to your seniors about being excluded from a decision?",
+        "How would you keep the relationship constructive over a multi-year term despite this tension?"
+      ],
+      "source_refs": [],
+      "time_sensitive": false,
+      "valid_as_of": null,
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "generated_with_ai": true,
+      "ai_checked_on": "2026-12-11",
+      "ai_check_notes": "No specific factual claim requiring a source check: this is a situational-judgement / ethics scenario with criteria-based evaluation, not a claim about the exam, an institution or an external fact."
+    }
+  ]
+}

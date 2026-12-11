@@ -1,6 +1,77 @@
 # Project Status
 
-## Upgrade Phase 3 — Viva voce (personal) batch 1, draft + AI fact-check (latest, 2026-12-11)
+## Upgrade Phase 3 — Viva voce (situational & ethics) batch 1, draft + AI fact-check (latest, 2026-12-11)
+
+Ran `python -m app.rag.coverage` first: `viva_situational` stood at 0/120, the last of the three Phase-3
+content categories at 0% after the `viva_personal` batch (optional_subject is still untouched). Wrote 30 new
+hand-authored scenario questions (`vs-001`-`vs-030`, no Gemini call, new file
+`data/domains/css/questions/viva_situational.json`) across the nine topics in this session's task: Integrity
+Dilemmas, Public-Service Scenarios, Crisis and Disaster Response, Political Pressure on Officers, Corruption
+Situations, Conduct and Efficiency Rules, Balancing Law and Public Sentiment, Handling the Media, and Working
+with Elected Representatives (4 questions each for the first five, 3 each for the next three, 2 for the last).
+Difficulty exactly 9 easy / 14 medium / 7 hard (30%/47%/23%, target ~30/45/25) — matches the `viva_personal`
+batch's mix exactly, deliberately, since that batch's note flagged the mix as slightly medium-heavy and asked
+to keep it in mind. Brings `viva_situational` from 0/120 to 30/120.
+
+Same schema conventions as `viva_personal`: `category="viva_situational"`, `subject="Viva voce — situational &
+ethics"` (free text; not in `SUBJECT_RESTRICTED_CATEGORIES`), `syllabus_ref="Viva voce (no written-paper
+syllabus)"` on every record, schema v2, `review_status="draft"`, `generated_with_ai=true`, `is_sample=true`,
+`domain="css"`. Per the task's instruction, `expected_answer` on every record describes the reasoning a strong
+officer shows (law, ethics, public interest, proportionality, accountability) and the common weak-answer
+pattern, not a single correct answer — these are opinion/judgement questions by nature (`specs/dataset.md`
+§3). Scenarios are written to be realistic for Pakistan's civil service and neutral on party politics: no
+real politician, party or living person is named, and no scenario assumes the candidate's own religion,
+ethnicity, gender or province. 1-3 `follow_up_seeds` per question.
+
+- **AI fact-check pass, same session**: all 30 questions were checked before being written. Most of this
+  batch is situational-judgement content evaluated on reasoning quality, not an external factual claim, so
+  most records' `ai_check_notes` say so explicitly (same pattern as `viva_personal`). Three questions
+  (`vs-020`, `vs-021`, `vs-022`, the "Conduct and Efficiency Rules" topic) do reference real Pakistani civil-
+  service accountability law by name, so those claims were checked this session via web search before
+  writing, not from memory: initial draft intent (from the task prompt) was to cite "Government Servants
+  (Conduct) Rules" and "Efficiency & Discipline Rules" — both names turned out to be imprecise/stale. Checked
+  against a ProPakistani report (`propakistani.pk`, 2020-12-18) confirming the correct current name is **Civil
+  Servants (Efficiency and Discipline) Rules, 2020** (not "Government Servants"), gazetted end of 2020, with a
+  two-tier authority/inquiry-officer structure and a 90-day inquiry timeline — and a Geo News report
+  (`geo.tv`, dated 2026-04-17) that Pakistan's older **Civil Servants (Conduct) Rules, 1964** were reported
+  *replaced* in April 2026 by new **Civil Servants Conduct Rules, 2026**, retaining the same core restrictions
+  (political activity, gift/hospitality limits, unauthorised disclosure of official information). Because
+  neither source reproduces the official gazette text and the governing conduct rules changed mid-2026, none
+  of the three questions states a specific rule number/year as fact in the question content itself — they ask
+  about the *general purpose/structure* of conduct vs. efficiency-and-discipline rules and about *how an
+  officer stays compliant with a recent rule change*, which are true under either the 1964/2020 or the 2026
+  version. `source_refs` cite the two articles actually opened; `ai_checked_on="2026-12-11"` and detailed
+  `ai_check_notes` on all three (and the shorter standard note on the other 27).
+- **No test changes needed**: the `viva_personal` batch's session already reworked every hardcoded dataset-
+  count assertion (`test_backward_compat.py`, `test_e2e_backend.py`, `test_question_loading.py`,
+  `test_questions_api.py`, `test_retrieval.py`) to derive expected counts from `load_dataset(...)` at test
+  time, and `test_start_validation.py`'s `_combos()` already restricts to `SUBJECT_RESTRICTED_CATEGORIES`, so
+  adding a second non-restricted-subject category (`viva_situational`) required zero test edits — confirmed by
+  running the full suite unchanged.
+- **Verification performed this session**: `python -m app.rag.validate` → **272 valid records, 0 errors** (0
+  duplicates/near-duplicates against the whole bank, including against `viva_personal`'s 30). `python -m
+  app.rag.coverage` → `viva_situational` 30/120; overall 272/890 (31%); difficulty mix 31%/43%/26% (target
+  30/45/25). Exported `research/review/viva_situational_batch_review.csv` (30 rows). Backend `pytest -q` →
+  **807 passed, 2 skipped**. Frontend not touched, so not re-run. All 30 `viva_situational` questions remain
+  `review_status="draft"`; no existing subject file was touched.
+
+**Low-confidence / needs a human look:**
+1. `vs-020`/`vs-021`/`vs-022` lean on two news articles (ProPakistani 2020, Geo News 2026), not the official
+   gazette text for either the 2020 Efficiency & Discipline Rules or the 2026 Conduct Rules — worth a human
+   fetching the actual Establishment Division notification before these move past `draft`, especially since
+   the governing conduct-rules citation changed mid-2026 and may change again.
+2. The Geo News report that the 1964 Conduct Rules were replaced in April 2026 is the single source found for
+   that claim this session; it was not cross-checked against a second independent outlet or an official
+   notification, so treat "replaced in 2026" as reported, not confirmed from primary law.
+3. Scenario realism (crisis/disaster response, media handling, working with elected representatives) was
+   written from general civil-administration reasoning, not against a specific documented Pakistani case —
+   worth a human with real district/field experience sanity-checking a handful of the harder scenarios
+   (`vs-011`, `vs-015`, `vs-025`, `vs-028`) for realism before they leave `draft`.
+4. `optional_subject` (target 250) is still the only Phase-3 content category at 0% after this batch; it is
+   also the largest remaining gap by far and will need the ~10-subject phase-1 list from `specs/dataset.md`
+   §2 decided before it can start.
+
+## Upgrade Phase 3 — Viva voce (personal) batch 1, draft + AI fact-check (2026-12-11)
 
 Ran `python -m app.rag.coverage` first: `viva_personal` stood at 0/120 against the `specs/dataset.md` §2
 target, one of three categories (with `viva_situational` and `optional_subject`) at 0%. Wrote 30 new
