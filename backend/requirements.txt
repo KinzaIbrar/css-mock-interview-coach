@@ -10,3 +10,4 @@ email-validator
 alembic
 google-genai>=3.0,<4
 langgraph>=1.0,<2
+numpy>=2,<3
